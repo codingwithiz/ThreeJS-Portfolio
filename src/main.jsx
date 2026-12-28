@@ -8,6 +8,7 @@ import Work from './pages/Work.jsx';
 import Home from './pages/Home.jsx';
 import WorkIndex from './pages/WorkIndex.jsx';
 import About from './pages/About.jsx';
+import NotFound from './pages/NotFound.jsx';
 import '@fontsource/bricolage-grotesque/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
@@ -17,7 +18,6 @@ import './live/table.css';
 // Blog pages (and the markdown renderer) load only when visited
 const BlogIndex = lazy(() => import('./pages/BlogIndex.jsx'));
 const Post = lazy(() => import('./pages/Post.jsx'));
-const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 // While a lazy page loads on the first visit, keep showing the prerendered copy of that page (index.html's
 // static block) rather than "Loading…": the reader is already looking at it.
@@ -68,14 +68,7 @@ function mount() {
             <Route path="/work" element={<WorkIndex />} />
             <Route path="/work/:slug" element={<Work />} />
             <Route path="/about" element={<About />} />
-            <Route
-              path="*"
-              element={
-                <Suspense fallback={<PageFallback />}>
-                  <NotFound />
-                </Suspense>
-              }
-            />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
         <Analytics />

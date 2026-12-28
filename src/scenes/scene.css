@@ -1,0 +1,150 @@
+/* Drawings: the street (Street.jsx), the kopitiam (Kopitiam.jsx) and the project pictures (Posters.jsx).
+   Everything here is scenery. Text a visitor reads is real HTML, placed in drawing units. */
+.scene{position:relative;overflow:hidden;container-type:size;isolation:isolate;--px:0;--sy:0;background:#a9def2}
+.scene > *{--u:max(100cqw / var(--vw),100cqh / var(--vh))}
+.ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ly,.spot{transform:translate3d(calc(var(--px) * var(--d) * 1px),calc(var(--sy) * var(--d) * 1px),0);transition:transform .35s ease-out,filter 1.2s}
+.spot{position:absolute;left:calc(50% + (var(--x) - var(--cx)) * var(--u));top:calc(50% + (var(--y) - var(--cy)) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
+
+/* ---------- the light ---------- */
+.scene{--far:#a8cfe0;--far-l:#c6e2ec;--blk:#86b7cf;--blk-d:#6fa2bd;--win:#d8f1f5;--win-far:#b9dbe6;--room:#e9b877;--room-d:#d99a63;--sign:#8f2d22;--lit:0;transition:--far 1.2s,--far-l 1.2s,--blk 1.2s,--blk-d 1.2s,--win 1.2s,--win-far 1.2s,--room 1.2s,--room-d 1.2s}
+.scene.dusk{--far:#b0609a;--far-l:#d98aa8;--blk:#7d4590;--blk-d:#5f3380;--win:#ffe08a;--win-far:#ffcf7a;--room:#ffc46b;--room-d:#ef9a52;--lit:.75}
+.scene.night{--far:#29327a;--far-l:#3f4b9e;--blk:#1c2462;--blk-d:#131a4d;--win:#ffd75e;--win-far:#d9b45a;--room:#ffbb5c;--room-d:#e08a45;--lit:1}
+@property --far{syntax:'<color>';inherits:true;initial-value:#a8cfe0}
+@property --far-l{syntax:'<color>';inherits:true;initial-value:#c6e2ec}
+@property --blk{syntax:'<color>';inherits:true;initial-value:#86b7cf}
+@property --blk-d{syntax:'<color>';inherits:true;initial-value:#6fa2bd}
+@property --win{syntax:'<color>';inherits:true;initial-value:#d8f1f5}
+@property --win-far{syntax:'<color>';inherits:true;initial-value:#b9dbe6}
+@property --room{syntax:'<color>';inherits:true;initial-value:#e9b877}
+@property --room-d{syntax:'<color>';inherits:true;initial-value:#d99a63}
+.sky,.sky i{position:absolute;inset:0}
+.sky i{opacity:0;transition:opacity 1.2s}
+.sky i:nth-child(1){background:linear-gradient(#5fbdec,#a9def2 45%,#fdf0d2 75%)}
+.sky i:nth-child(2){background:linear-gradient(#3c2f86,#a8488f 28%,#f27d72 50%,#ffc06a 72%)}
+.sky i:nth-child(3){background:linear-gradient(#0a0f36,#1a2160 45%,#3b3f8c 80%)}
+.day .sky i:nth-child(1),.dusk .sky i:nth-child(2),.night .sky i:nth-child(3){opacity:1}
+.dusk .st-near{filter:brightness(.86) saturate(1.08) sepia(.12) hue-rotate(-8deg)}
+.dusk .st-front{filter:brightness(.72) saturate(1.1) sepia(.2) hue-rotate(-22deg)}
+.night .st-near{filter:brightness(.62) saturate(.95) hue-rotate(6deg)}
+.night .st-front{filter:brightness(.5) saturate(.9)}
+.st-stars,.st-moon,.st-lit{opacity:0;transition:opacity 1.2s}
+.night .st-stars,.night .st-moon{opacity:1}
+.dusk .st-stars{opacity:.25}
+.st-moon-c{fill:#111747}
+.st-lit{opacity:var(--lit)}
+.st-sun{fill:#fff6c9;transition:translate 1.2s cubic-bezier(.3,.7,.2,1),fill 1.2s}
+.dusk .st-sun{fill:#ffe08a;translate:14px 96px}
+.night .st-sun{translate:-120px 420px}
+.st-clouds{opacity:.9;transition:opacity 1.2s}
+.dusk .st-clouds{opacity:.35}
+.night .st-clouds{opacity:.08}
+
+/* ---------- the street ---------- */
+.st{height:max(clamp(440px,62svh,660px),46vw);max-height:900px}
+.scene.walk{animation:st-walk .5s cubic-bezier(.6,0,.9,.6) both}
+@keyframes st-walk{to{transform:scale(3.2);opacity:0}}
+.st-sign{font:700 38px/1 var(--display);fill:#fff7e6;text-anchor:middle;letter-spacing:.01em}
+.st-road{font:600 17px/1 var(--body);fill:#fff;text-anchor:middle;stroke:none}
+.st-chalk{font:700 17px/1 var(--display);fill:#fff7e6;text-anchor:middle;stroke:none}
+.spot.st-name{display:grid;align-content:center;justify-items:center;text-align:center;color:#ffe9b8;pointer-events:none;background:var(--sign);border:calc(3 * var(--u)) solid var(--night);outline:calc(3 * var(--u)) solid var(--amber);outline-offset:calc(-14 * var(--u))}
+.st-name h1{font-size:calc(74 * var(--u))!important;line-height:.9!important;letter-spacing:-.01em!important;white-space:nowrap}
+.night .st-name h1,.dusk .st-name h1{color:#fff2c4;text-shadow:0 0 .08em #ffcf5a,0 0 .28em #ff9d3c,0 0 .6em rgba(255,120,60,.7)}
+.st-hand{transition:rotate 1.2s cubic-bezier(.3,.7,.2,1)}
+.st-bar{position:absolute;right:max(16px,env(safe-area-inset-right));top:12px;z-index:2;display:flex;gap:8px;font:500 14px/1 var(--body);color:#fff}
+.st-bar > *{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:rgb(20 17 15/.78);padding:0 12px;border-radius:99px}
+.st-bar button{position:relative}
+.st-bar button::after{content:'';position:absolute;inset:-6px 0}
+.st-bar button:hover{background:rgb(20 17 15)}
+.st-bar button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
+
+.spot{z-index:1;color:inherit;text-decoration:none!important;cursor:pointer}
+.spot:focus-visible{outline:3px solid #fff;outline-offset:-2px;box-shadow:0 0 0 6px var(--accent);border-radius:8px}
+.spot > span{position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 6px;opacity:0;padding:9px 13px;border-radius:99px;background:#fff;color:var(--night);border:2px solid var(--night);font:600 14px/1 var(--body);white-space:nowrap;transition:opacity .15s,translate .2s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.st-door > span{bottom:auto;top:38%}
+.spot:is(:hover,:focus-visible) > span{opacity:1;translate:-50% 0}
+.st-door{border-radius:calc(6 * var(--u));transition:background-color .15s,transform .35s ease-out}
+.st-door:hover{background:rgb(255 247 200/.2)}
+.st-clock{border-radius:50%!important}
+.st-clock:hover{background:rgb(255 210 63/.4)}
+
+/* ---------- things that move by themselves, only while on screen (.live) ---------- */
+.st-train{translate:-520px 0}
+.st-lan{transform-origin:calc(590px + var(--i) * 0px) 540px}
+.st-heart,.st-eye2{opacity:0}
+.st-eye,.st-eye2,.st-tail,.st-heart,.st-wheel,.st-arm,.st-wash,.st-blink{transform-box:fill-box}
+.live .st-train{animation:st-train 26s linear 3s infinite}
+.live .st-clouds path{animation:st-cloud 60s ease-in-out infinite alternate}
+.live .st-clouds path:nth-child(2){animation-duration:80s;animation-direction:alternate-reverse}
+.live .st-lan{animation:st-sway 4s ease-in-out calc(var(--i) * -.9s) infinite alternate}
+.live .st-steam{animation:st-steam 3.2s ease-in-out infinite}
+.live .st-tail{animation:st-tail 3.6s ease-in-out infinite}
+.live .st-arm{animation:st-arm 6s ease-in-out infinite}
+.live .st-wash{animation:st-wash 5s ease-in-out infinite alternate}
+.live .st-blink{animation:st-blink 5s infinite}
+.st-lan{transform-box:fill-box;transform-origin:50% 0}
+.st-tail{transform-origin:0 100%}
+.st-arm{transform-origin:70% 100%}
+.st-wash{transform-origin:50% 0}
+.st-blink{transform-origin:50% 50%}
+@keyframes st-train{0%{translate:-520px 0}38%,100%{translate:1720px 0}}
+@keyframes st-cloud{from{translate:-30px 0}to{translate:60px 0}}
+@keyframes st-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes st-steam{0%{opacity:0;translate:0 6px}40%{opacity:.9}100%{opacity:0;translate:0 -8px}}
+@keyframes st-tail{0%,60%,100%{transform:none}75%{transform:rotate(-12deg)}88%{transform:rotate(6deg)}}
+@keyframes st-arm{0%,20%,100%{transform:none}45%,70%{transform:rotate(16deg)}}
+@keyframes st-wash{from{transform:skewX(-3deg)}to{transform:skewX(4deg)}}
+@keyframes st-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+
+/* the street is put up from the back to the front */
+.scene:not(.seen) .rise{opacity:0}
+.scene.seen .rise{animation:st-rise .8s cubic-bezier(.22,1.2,.36,1) backwards}
+.scene.seen .r1{animation-delay:.05s}.scene.seen .r2{animation-delay:.15s}.scene.seen .r3{animation-delay:.28s}.scene.seen .r4{animation-delay:.42s}
+@keyframes st-rise{from{opacity:0;translate:0 14%}40%{opacity:1}}
+.lv .lv-h{padding-bottom:20px}
+.lv-h h2{font-size:28px}
+.scene:has(.st-pet:is(:hover,:focus-visible)) .st-eye,.purr .st-eye{opacity:0}
+.scene:has(.st-pet:is(:hover,:focus-visible)) .st-eye2,.purr .st-eye2{opacity:1}
+.purr .st-heart{animation:st-heart 1.4s ease-out both}
+@keyframes st-heart{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}70%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+
+/* a shop as the picture beside its page's heading */
+.shop-h{display:grid;gap:24px;padding:28px var(--in) 8px}
+.shop-h h1{font-size:40px;line-height:1.1}
+.shop-h p{font-size:20px;line-height:1.45;color:var(--sky);max-width:44ch;margin-top:12px}
+.st.st-shop{height:auto;max-height:none;aspect-ratio:5/4;border:2px solid var(--night);border-radius:14px}
+.poster{border:2px solid var(--night);border-radius:14px}
+@container proto (min-width:720px){
+  .shop-h{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:48px;padding-block:40px 12px}
+  .st.st-shop{aspect-ratio:3/2}
+}
+
+/* the skyline that closes every page */
+.scene.roofs{height:150px;margin-top:40px;border-bottom:2px solid var(--night)}
+
+/* ---------- the terrace: one shophouse per job (Terrace.jsx) ---------- */
+.tr-w{overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut) * -1);padding:0 var(--gut) 12px;scroll-padding-inline:var(--gut);scrollbar-width:thin}
+.tr{display:grid;grid-auto-flow:column;grid-auto-columns:224px;width:max-content}
+.tr li{scroll-snap-align:start}
+.scene.house{aspect-ratio:240/530;background:none;margin-bottom:16px}
+.tr li > :not(.scene){margin-right:20px}
+.tr time{font-size:14px;color:var(--sky)}
+.tr h3{font-size:20px;margin-top:2px}
+.tr p{font-size:16px;line-height:1.5;color:var(--sky);margin-top:6px}
+.tr .tr-r{color:var(--ink);font-weight:500;margin-top:2px}
+.tr-let{font:700 26px/1 var(--display);fill:#b8402a;stroke:none;text-anchor:middle}
+@container proto (min-width:1040px){.tr{grid-auto-columns:minmax(0,1fr);width:auto}}
+
+/* every project, on /work */
+.gal{display:grid;gap:36px 32px}
+.gal h2{font-size:20px;margin-top:16px}
+.feat:hover :is(h2,h3){text-decoration:underline;text-underline-offset:4px}
+.feat .poster{transition:transform .25s cubic-bezier(.34,1.4,.64,1),box-shadow .25s}
+.feat:is(:hover,:focus-visible) .poster{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--night)}
+@container proto (min-width:720px){
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal li:first-child{grid-column:1/-1}
+  .gal li:first-child .feat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:center}
+  .gal li:first-child h2{font-size:28px;margin-top:0}
+}
+@container proto (min-width:1040px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}

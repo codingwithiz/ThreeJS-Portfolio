@@ -75,28 +75,43 @@
         <nav class="pnav" aria-label="Site"><div class="pnav-in"><a class="pnav-m" href="/" aria-label="IZ, Lee Ing Zhen, home">IZ</a><div class="pnav-l"><a href="/work">Work</a><a href="/blog">Writing</a><a href="/#life">Life</a><a href="/about">About</a></div><div class="pnav-r"><a class="btn sm" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé</a></div></div></nav>
         <main>
           <div class="home">
-            <header class="hero">
-              <div>
-                <p class="hero-k">Software Engineer, AI &amp; Automation, at Maxis in Malaysia</p>
-                <h1 class="hero-n">Ing Zhen Lee</h1>
-                <p class="hero-t">I build systems that take the manual work out.</p>
-                <p class="hero-b">By day I ship AI agents that run in production. The rest of the time I build my own apps and enter hackathons.</p>
+            <header>
+              <div class="scene day st" style="--vw:1600;--vh:900;--cx:800;--cy:450">
+                <div class="sky"><i></i><i></i><i></i></div>
+                <div class="spot st-name" style="--x:516;--y:436;--w:568;--h:106;--d:0"><h1>Ing Zhen Lee</h1></div>
+              </div>
+              <div class="hero">
+                <div>
+                  <p class="hero-k">Software Engineer, AI &amp; Automation, at Maxis</p>
+                  <p class="hero-t">I build systems that take the manual work out.</p>
+                  <p class="hero-b">By day I ship AI agents that run in production. The rest of the time I build my own apps and enter hackathons.</p>
+                  <div class="hero-cta">
+                    <a class="btn" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé (PDF)</a>
+                    <a class="btn quiet" href="mailto:ingzhen2003@gmail.com">Email me</a>
+                  </div>
+                </div>
                 <ul class="hero-g">
                   <li><b>30 → 5 minutes</b> a case, with the agents I built at Maxis</li>
-                  <li><b>AI First Innovation Award</b>, Maxis, Q2 2026</li>
+                  <li><b>AI First Innovation Award</b> Maxis, Q2 2026</li>
                   <li><b>2nd of 264 teams</b> on Kaggle, with a published paper</li>
                 </ul>
-                <div class="hero-cta">
-                  <a class="btn" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé (PDF)</a>
-                  <a class="btn quiet" href="mailto:ingzhen2003@gmail.com">Email me</a>
-                </div>
               </div>
-              <div class="hand"><div class="deck"></div><p class="hand-h">Every card is a project. The joker answers questions.</p></div>
             </header>
           </div>
         </main>
       </div>
     <!--/static--></div>
+    <!-- The same light as src/scenes/phase.js, so the sky does not change colour when React arrives. -->
+    <script>
+      (function () {
+        var m = (new Date().getTime() / 60000 + 480) % 1440; // Kuala Lumpur is UTC+8 all year
+        var p = (m >= 390 && m < 450) || (m >= 1080 && m < 1185) ? 'dusk' : m >= 450 && m < 1080 ? 'day' : 'night';
+        document.querySelectorAll('.scene').forEach(function (e) { e.classList.remove('day'); e.classList.add(p); });
+        // An address without its own file is served this page. Leave it empty instead of showing the wrong one first.
+        var own = new URL(document.querySelector('link[rel=canonical]').href).pathname;
+        if (own !== (location.pathname.replace(/\/$/, '') || '/')) document.querySelector('main').innerHTML = '';
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

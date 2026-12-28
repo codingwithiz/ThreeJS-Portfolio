@@ -1,6 +1,32 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+import Scene, { Layer } from '../scenes/Scene.jsx';
+import { Cat, Facade, Far, Front, Mid, NB, range } from '../scenes/Street.jsx';
+
+const INK = 'var(--night)';
+
+const Shut = () => (
+  <g>
+    <Facade x={-20} w={240} {...NB} wall="#cbb6f2" trim="#fbf3ff" shut="#e06a92" />
+    <Facade x={220} w={360} {...NB} n={4} wall="#f58f73" trim="#fff1de" shut="#2f7f86">
+      <g stroke={INK} strokeWidth="2.5">
+        <path d="M238 616h324v174H238z" fill="#aeb6c6" />
+        <path d={range(13).map((i) => `M238 ${628 + i * 13}h324`).join('')} strokeWidth="2" />
+        <path d="M312 646h176v84H312z" fill="#fff7e6" />
+        <path d="M250 552h300v48H250z" fill="var(--sign)" strokeWidth="3" />
+      </g>
+      <text x="400" y="588" className="st-sign">
+        404
+      </text>
+      <text x="400" y="700" className="tr-let">
+        Tutup
+      </text>
+    </Facade>
+    <Facade x={580} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b" />
+  </g>
+);
+
 const NotFound = () => {
   useEffect(() => {
     const prev = document.title;
@@ -11,29 +37,46 @@ const NotFound = () => {
   }, []);
 
   return (
-    <section className="section-shell flex min-h-[80vh] flex-col items-center justify-center text-center">
-      <p className="label">Error 404</p>
-      <h1
-        className="mt-4 font-display text-5xl font-bold text-ink">
-        404
-      </h1>
-      <p className="mt-2 max-w-md text-ink-muted">
-        Nothing runs at this address.
-      </p>
-
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          to="/"
-          className="btn">
-          Back home
-        </Link>
-        <Link
-          to="/blog"
-          className="btn quiet">
-          Read the blog
-        </Link>
-      </div>
-    </section>
+    <div className="home">
+      <header className="shop-h">
+        <div>
+          <h1>This shop is closed</h1>
+          <p>Nobody has moved in at this address yet. The rest of the street is open.</p>
+          <div className="hero-cta">
+            <Link to="/" className="btn">
+              Back to the street
+            </Link>
+            <Link to="/work" className="btn quiet">
+              See my work
+            </Link>
+          </div>
+        </div>
+        <Scene view={[150, 330, 500, 500]} className="st st-shop" aria-hidden="true">
+          {(box) => (
+            <>
+              <div className="sky">
+                <i />
+                <i />
+                <i />
+              </div>
+              <Layer box={box} depth={-6}>
+                <Far />
+                <Mid />
+              </Layer>
+              <Layer box={box} depth={-14} className="st-near">
+                <Shut />
+              </Layer>
+              <Layer box={box} depth={-20} className="st-front">
+                <Front bare />
+                <g transform="translate(-520 4)">
+                  <Cat />
+                </g>
+              </Layer>
+            </>
+          )}
+        </Scene>
+      </header>
+    </div>
   );
 };
 

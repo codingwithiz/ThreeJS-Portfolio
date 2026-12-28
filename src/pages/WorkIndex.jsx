@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
 import { profile } from '../constants/index.js';
 import { PROJECTS } from '../live/projects.js';
+import Poster from '../scenes/Posters.jsx';
+import ShopHead from '../scenes/ShopHead.jsx';
 
 /* All the projects, running. React draws the page; live/site.js (loaded after first paint) builds the demos
    and wires the dealer, Play and the command menu to the ids and classes below. */
@@ -53,20 +55,47 @@ const WorkIndex = () => {
 
   return (
     <div className="home">
-      {/* mirrored in scripts/prerender.mjs */}
-      <header className="page-h">
-        <h1>Work</h1>
-        <p>
-          {PROJECTS.length} projects, each with a demo that runs on this page. Pick one, watch it, then change the
-          input.
-        </p>
-      </header>
+      <ShopHead shop="work" title="Work">
+        {PROJECTS.length} projects, each with a demo that runs on this page. Pick one to read how it was built.
+      </ShopHead>
+
+      <section className="sec" aria-label="Projects">
+        <ul className="gal">
+          {PROJECTS.map((p) => {
+            const inside = (
+              <>
+                <Poster slug={p.slug ?? 'akarswarm'} />
+                <span>
+                  <h2>{p.name}</h2>
+                  <p>{p.usp}</p>
+                  {!p.slug && <p className="feat-s">Demo only, no write-up yet</p>}
+                </span>
+              </>
+            );
+            return (
+              <li key={p.id}>
+                {p.slug ? (
+                  <Link to={`/work/${p.slug}`} className="feat">
+                    {inside}
+                  </Link>
+                ) : (
+                  // A plain link: live/site.js catches it and opens that demo below.
+                  <a href={`#m-${p.id}`} className="feat">
+                    {inside}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="sec" id="machines" aria-labelledby="demos-h">
-        <h2 id="demos-h" className="sr-only">
-          Demos
-        </h2>
-        <div className="wbar sec-h">
+        <div className="sec-h">
+          <h2 id="demos-h">Demos</h2>
+          <p className="sec-l">Each project, running on this page. Watch it, then change the input.</p>
+        </div>
+        <div className="wbar">
           <button className="btn sm quiet js-play" type="button">
             ▶ Play all demos
           </button>

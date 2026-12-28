@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import ShopHead from '../scenes/ShopHead.jsx';
 import Contact from '../sections/Contact.jsx';
 import {
   clientReviews,
@@ -48,10 +49,9 @@ const About = () => {
 
   return (
     <div className="home">
-      {/* mirrored in scripts/prerender.mjs */}
-      <header className="page-h">
-        <h1>About</h1>
-      </header>
+      <ShopHead shop="about" title="About">
+        I’m Ing Zhen, a software engineer in Kuala Lumpur.
+      </ShopHead>
 
       <section className="sec who" aria-label="Bio">
         <img src="/assets/iz-portrait.webp" width="168" height="168" alt="Portrait of Ing Zhen" />

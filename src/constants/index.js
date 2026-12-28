@@ -355,6 +355,7 @@ export const technicalExperience = [
     company: 'Maxis',
     role: 'Software Engineer · AI & Automation',
     duration: 'May 2026 — Present',
+    shop: { sign: 'Maxis', art: 'robots' }, // its house in the terrace on the home page
     brief: 'Two multi-agent systems on Amazon Bedrock that take a case from about 30 minutes to about 5. I lead 5 vendor engineers and 2 interns.',
     location: 'Kuala Lumpur, MY',
     icon: '/assets/Maxis_Communications_logo.svg',
@@ -371,6 +372,7 @@ export const technicalExperience = [
     company: 'Maxis',
     role: 'Innovation Software Intern',
     duration: 'Aug 2024 — Jan 2025',
+    shop: { sign: 'Maxis', art: 'plants' },
     brief: 'An HR platform for about 1,300 workers that saves about RM370k a year, and a live dashboard for 2,000+ routers.',
     location: 'Kuala Lumpur, MY',
     icon: '/assets/Maxis_Communications_logo.svg',
@@ -389,6 +391,7 @@ export const leadershipExperience = [
     org: 'AIESEC in Universiti Malaya',
     role: 'Local Committee President',
     duration: 'Feb 2024 — Feb 2025',
+    shop: { sign: 'AIESEC', art: 'globe' },
     brief: 'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia.',
     featured: true,
     points: [
@@ -432,6 +435,7 @@ export const education = [
     credential: 'B.CS. (Hons) Software Engineering',
     detail: 'First-Class Honours · CGPA 3.81 · Dean’s List ×5',
     duration: 'Oct 2022 — Feb 2026',
+    shop: { sign: 'UM', art: 'books' },
     brief: 'First-class honours, CGPA 3.81, on the Dean’s List five times.',
   },
   {

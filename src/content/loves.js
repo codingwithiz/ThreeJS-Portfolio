@@ -1,5 +1,5 @@
-// The shelf in the Life section of the home page: one object per kind of thing, one row per pick.
-//   art     which drawing sits on the shelf (see components/ShelfArt.jsx)
+// The kopitiam on the home page: one thing on the table per kind of thing, one row per pick.
+//   art     which drawing it is (scenes/things.jsx) and where it stands (PLACE in scenes/Kopitiam.jsx)
 //   colour  one of the card colours: amber, aqua, clay, lilac, pink, sage, cream
 //   picks   { title, by, why, link: { name, href } }; only `title` is required
 //   ask     shown as blank rows until there are picks
@@ -13,7 +13,7 @@ export const loves = [
     ask: ['A book you tell people to read', 'A post or paper you keep going back to'],
   },
   {
-    art: 'headphones',
+    art: 'radio',
     colour: 'amber',
     label: 'Listen',
     line: 'What is playing while I work.',
@@ -29,7 +29,7 @@ export const loves = [
     ask: ['A series you finished too fast', 'A film you quote'],
   },
   {
-    art: 'cup',
+    art: 'kopi',
     colour: 'pink',
     label: 'Eat and drink',
     line: 'Where to take me if you are in town.',
@@ -37,7 +37,7 @@ export const loves = [
     ask: ['A dish you could eat every week', 'A place you take friends to'],
   },
   {
-    art: 'pad',
+    art: 'caps',
     colour: 'sage',
     label: 'Play',
     line: 'Sports and games, on or off a screen.',
@@ -45,7 +45,7 @@ export const loves = [
     ask: ['A sport or game you play', 'Who you play it with'],
   },
   {
-    art: 'camera',
+    art: 'case',
     colour: 'clay',
     label: 'Places',
     line: 'Places I would go back to.',

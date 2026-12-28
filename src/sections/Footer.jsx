@@ -1,4 +1,6 @@
 import { profile } from '../constants/index.js';
+import Roofs from '../scenes/Roofs.jsx';
+import StillButton from '../scenes/StillButton.jsx';
 
 const links = [
   ['GitHub', profile.socials.github],
@@ -8,18 +10,22 @@ const links = [
 ];
 
 const Footer = () => (
-  <footer className="pfoot">
-    <p>
-      {profile.fullName}, {profile.location}
-    </p>
-    <p className="pfoot-l">
-      {links.map(([name, href]) => (
-        <a key={name} href={href} target="_blank" rel="noopener noreferrer">
-          {name}
-        </a>
-      ))}
-      <a href={`mailto:${profile.email}`}>Email</a>
-    </p>
+  <footer>
+    <Roofs />
+    <div className="pfoot">
+      <p>
+        {profile.fullName}, {profile.location}
+      </p>
+      <p className="pfoot-l">
+        {links.map(([name, href]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+            {name}
+          </a>
+        ))}
+        <a href={`mailto:${profile.email}`}>Email</a>
+        <StillButton />
+      </p>
+    </div>
   </footer>
 );
 

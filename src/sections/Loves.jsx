@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
-import ShelfArt from '../components/ShelfArt.jsx';
+import Kopitiam from '../scenes/Kopitiam.jsx';
+import { calm } from '../scenes/Scene.jsx';
+import { Cat } from '../scenes/Street.jsx';
+import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
-import './loves.css';
 
-const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPRING = 'cubic-bezier(.34,1.36,.64,1)';
 
-/* An object, taken off the shelf. It flies from its place to the corner of its card while the card grows out of
+/* A thing, taken off the table. It flies from its place to the corner of its card while the card grows out of
    the same spot. Closing plays the same thing backwards, from wherever it is. */
 const Taken = ({ entry, from, onDone }) => {
   const box = useRef(null);
@@ -28,7 +29,7 @@ const Taken = ({ entry, from, onDone }) => {
   useEffect(() => {
     const d = box.current;
     d.showModal();
-    if (still()) return undefined;
+    if (calm()) return undefined;
     const [card, fly] = [d.querySelector('.lv-card'), d.querySelector('.lv-fly')];
     const [s, c, f] = [from, card, fly].map((el) => el.getBoundingClientRect());
     const x = s.left + s.width / 2;
@@ -118,56 +119,24 @@ const Taken = ({ entry, from, onDone }) => {
           <X size={20} aria-hidden="true" />
         </button>
       </div>
-      <ShelfArt name={entry.art} className="lv-fly" />
+      <Thing name={entry.art} className="lv-fly" />
     </dialog>
   );
 };
 
 const Loves = () => {
-  const shelf = useRef(null);
   const [taken, setTaken] = useState(null);
-
-  // The shelf fills itself once, the first time it is seen.
-  useEffect(() => {
-    const el = shelf.current;
-    if (still() || !('IntersectionObserver' in window)) return undefined;
-    el.classList.add('wait');
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        el.classList.replace('wait', 'fill');
-        io.disconnect();
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      el.classList.remove('wait', 'fill');
-    };
-  }, []);
+  const done = useCallback(() => setTaken(null), []);
 
   return (
-    <div className="lv">
-      <h3>Things I love</h3>
-      <p className="sec-l">Take something off the shelf.</p>
-      <ul className="lv-shelf" ref={shelf}>
-        {loves.map((entry, i) => (
-          <li key={entry.art} style={{ '--i': i }}>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              className={taken?.entry === entry ? 'gone' : undefined}
-              onClick={(e) => setTaken({ entry, from: e.currentTarget.querySelector('svg') })}
-            >
-              <ShelfArt name={entry.art} className="lv-o" />
-              <span>{entry.label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {taken && <Taken key={taken.entry.art} {...taken} onDone={() => setTaken(null)} />}
-    </div>
+    <section className="lv" id="things" aria-labelledby="lv-h">
+      <div className="sec lv-h">
+        <h2 id="lv-h">Things I love</h2>
+        <p className="sec-l">Come in and sit down. Everything with a story is on or around the table.</p>
+      </div>
+      <Kopitiam entries={loves} open={taken?.entry} onOpen={(entry, from) => setTaken({ entry, from })} Cat={Cat} />
+      {taken && <Taken key={taken.entry.art} {...taken} onDone={done} />}
+    </section>
   );
 };
 

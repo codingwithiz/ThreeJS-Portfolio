@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
+import Poster from '../scenes/Posters.jsx';
+import Street from '../scenes/Street.jsx';
+import Terrace from '../scenes/Terrace.jsx';
 import Loves from '../sections/Loves.jsx';
 import Writing from '../sections/Writing.jsx';
 import { education, leadershipExperience, profile, technicalExperience } from '../constants/index.js';
@@ -45,77 +48,39 @@ const Hand = ({ onJoker }) => (
         <span className="card-n">{profile.name}</span>
       </button>
     </div>
-    <p className="hand-h">Every card is a project. The joker answers questions.</p>
+    <p className="hand-h">Or pick a card. Every card is a project, and the joker answers questions.</p>
   </div>
 );
 
-// What each picture shows is a result, drawn from the numbers on the case page.
 const FEATURED = [
   {
-    to: '/work/maxis-agents',
-    color: 'clay',
+    slug: 'maxis-agents',
     title: 'Document agents at Maxis',
-    text: 'Five agents and a master agent read the documents on a case, check them and update Salesforce.',
+    text: 'Five agents and a master agent read the documents on a case, check them and update Salesforce. About 30 minutes became about 5.',
     stack: 'Amazon Bedrock, Step Functions, Lambda',
-    visual: (
-      <>
-        {[
-          ['By hand, 30 minutes', 1],
-          ['With the agents, 5 minutes', 5 / 30],
-        ].map(([label, f]) => (
-          <span className="fv-b" key={label}>
-            {label}
-            <i style={{ '--f': f }} />
-          </span>
-        ))}
-      </>
-    ),
   },
   {
-    to: '/work/urbanfloodbench',
-    color: 'pink',
+    slug: 'urbanfloodbench',
     title: 'UrbanFloodBench',
-    text: 'A graph network that forecasts which manholes flood, and when. 2nd of 264 teams, with a published paper.',
+    text: 'A graph network that forecasts which manholes flood, and when. 2nd of 264 teams.',
     stack: 'Python, PyTorch, graph neural networks',
-    visual: (
-      <>
-        <span className="fv-s">
-          {[0.3275, 0.2689, 0.083, 0.0157].map((v) => (
-            <span key={v}>
-              {v.toFixed(3)}
-              <i style={{ '--f': v / 0.3275 }} />
-            </span>
-          ))}
-        </span>
-        <span className="fv-c">Our error score, first try to final. Lower is better.</span>
-      </>
-    ),
   },
   {
-    to: '/work/iz-finance',
-    color: 'amber',
+    slug: 'iz-finance',
     title: 'IZ Finance',
     text: 'A money app for Malaysia. It reads your payment alerts and logs the spending for you.',
     stack: 'Next.js, TypeScript, Supabase, Kotlin',
-    phone: true,
-    visual: (
-      <>
-        <img src="/assets/work/iz-home.webp" width="320" height="440" alt="" loading="lazy" />
-        <img src="/assets/work/iz-after.webp" width="320" height="440" alt="" loading="lazy" />
-      </>
-    ),
   },
 ];
 
-const EXPERIENCE = [
-  ...technicalExperience.map((e) => ({ when: e.duration, role: e.role, org: e.company, brief: e.brief })),
-  ...leadershipExperience
-    .filter((e) => e.brief)
-    .map((e) => ({ when: e.duration, role: e.role, org: e.org, brief: e.brief })),
-  ...education
-    .filter((e) => e.brief)
-    .map((e) => ({ when: e.duration, role: e.credential, org: e.school, brief: e.brief })),
-];
+// Oldest first: the terrace is walked from left to right.
+const TERRACE = [
+  ...technicalExperience.map((e) => ({ ...e, when: e.duration, org: e.company })),
+  ...leadershipExperience.map((e) => ({ ...e, when: e.duration })),
+  ...education.map((e) => ({ ...e, when: e.duration, role: e.credential, org: e.school })),
+]
+  .filter((e) => e.shop)
+  .sort((a, b) => new Date(a.when.split(' — ')[0]) - new Date(b.when.split(' — ')[0]));
 
 const Home = () => {
   const { openChat } = useOutletContext();
@@ -129,37 +94,38 @@ const Home = () => {
 
   return (
     <div className="home">
-      {/* The text of this header is mirrored in index.html, which paints first. */}
-      <header className="hero">
-        <div>
-          <p className="hero-k">Software Engineer, AI &amp; Automation, at Maxis in Malaysia</p>
-          <h1 className="hero-n">Ing Zhen Lee</h1>
-          <p className="hero-t">{profile.tagline}</p>
-          <p className="hero-b">
-            By day I ship AI agents that run in production. The rest of the time I build my own apps and enter
-            hackathons.
-          </p>
+      {/* The sign and the text below it are mirrored in index.html, which paints first. */}
+      <header>
+        <Street name="Ing Zhen Lee" onAsk={openChat} />
+        <div className="hero">
+          <div>
+            <p className="hero-k">Software Engineer, AI &amp; Automation, at Maxis</p>
+            <p className="hero-t">{profile.tagline}</p>
+            <p className="hero-b">
+              By day I ship AI agents that run in production. The rest of the time I build my own apps and enter
+              hackathons.
+            </p>
+            <div className="hero-cta">
+              <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">
+                Résumé (PDF)
+              </a>
+              <a className="btn quiet" href={`mailto:${profile.email}`}>
+                Email me
+              </a>
+            </div>
+          </div>
           <ul className="hero-g">
             <li>
               <b>30 → 5 minutes</b> a case, with the agents I built at Maxis
             </li>
             <li>
-              <b>AI First Innovation Award</b>, Maxis, Q2 2026
+              <b>AI First Innovation Award</b> Maxis, Q2 2026
             </li>
             <li>
               <b>2nd of 264 teams</b> on Kaggle, with a published paper
             </li>
           </ul>
-          <div className="hero-cta">
-            <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">
-              Résumé (PDF)
-            </a>
-            <a className="btn quiet" href={`mailto:${profile.email}`}>
-              Email me
-            </a>
-          </div>
         </div>
-        <Hand onJoker={openChat} />
       </header>
 
       <section className="sec" id="work">
@@ -169,14 +135,15 @@ const Home = () => {
         </div>
         <div className="feats">
           {FEATURED.map((f) => (
-            <Link key={f.to} to={f.to} className={`feat c-${f.color}`}>
-              <div className={f.phone ? 'feat-v fv-p' : 'feat-v'}>{f.visual}</div>
+            <Link key={f.slug} to={`/work/${f.slug}`} className="feat">
+              <Poster slug={f.slug} />
               <h3>{f.title}</h3>
               <p>{f.text}</p>
               <p className="feat-s">{f.stack}</p>
             </Link>
           ))}
         </div>
+        <Hand onJoker={openChat} />
       </section>
 
       <section className="sec" id="experience">
@@ -184,18 +151,7 @@ const Home = () => {
           <h2>Experience</h2>
           <Link to="/about">Full story, awards and references →</Link>
         </div>
-        <ol className="rows brief">
-          {EXPERIENCE.map((e) => (
-            <li key={e.role + e.when}>
-              <time>{e.when}</time>
-              <h3>
-                {e.org}
-                <span>{e.role}</span>
-              </h3>
-              <p>{e.brief}</p>
-            </li>
-          ))}
-        </ol>
+        <Terrace entries={TERRACE} />
       </section>
 
       <section className="sec" id="life">
@@ -221,8 +177,9 @@ const Home = () => {
             )}
           </ol>
         </div>
-        <Loves />
       </section>
+
+      <Loves />
 
       <div className="sec duo">
         <Writing />

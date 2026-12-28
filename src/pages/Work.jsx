@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
+import Poster from '../scenes/Posters.jsx';
 import Pipeline from '../components/Pipeline.jsx';
 import { systems } from '../content/systems.js';
 
@@ -70,8 +71,8 @@ const Work = () => {
         <Link to="/work" className="label inline-flex min-h-11 items-center gap-1.5">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All work
         </Link>
-        <div className="mt-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <div className="min-w-0 max-w-3xl">
+        <div className="case-g">
+          <div className="min-w-0">
             <p className="label">{system.kicker}</p>
             <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">{system.title}</h1>
             <p className="mt-5 max-w-2xl text-lg font-medium">{system.summary}</p>
@@ -85,10 +86,12 @@ const Work = () => {
               </p>
             )}
           </div>
-          <p className="shrink-0">
-            <span className="block font-display text-5xl font-bold tracking-tight">{card.big}</span>
-            <span className="mt-2 block max-w-[14rem] font-medium">{card.cap}</span>
-          </p>
+          <div>
+            <Poster slug={slug} />
+            <p className="case-n">
+              <b>{card.big}</b> {card.cap}
+            </p>
+          </div>
         </div>
       </header>
 

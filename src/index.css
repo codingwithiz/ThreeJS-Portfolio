@@ -133,6 +133,36 @@ h3 {
   padding: 12px 20px 24px;
   view-transition-name: card;
 }
+.case-g {
+  display: grid;
+  gap: 24px;
+  margin-top: 8px;
+}
+.case-g > :last-child {
+  order: -1;
+}
+.case-n {
+  margin-top: 12px;
+  font-weight: 500;
+}
+.case-n b {
+  font: 700 28px/1 var(--display);
+  letter-spacing: -0.02em;
+  margin-right: 6px;
+}
+@media (min-width: 900px) {
+  .case-card {
+    padding: 16px 28px 28px;
+  }
+  .case-g {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 44px;
+  }
+  .case-g > :last-child {
+    order: 0;
+    margin-top: -36px;
+  }
+}
 .next-card {
   display: inline-flex;
   min-height: 56px;

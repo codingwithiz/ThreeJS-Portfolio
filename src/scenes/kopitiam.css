@@ -1,0 +1,67 @@
+/* The inside of the kopitiam, and the cards its things open into (sections/Loves.jsx). */
+.kp{height:max(clamp(440px,60svh,640px),48.5vw);max-height:900px;--kwall:#fbeed2}
+.kp.dusk{--kwall:#f6d7b0}
+.kp.night{--kwall:#eabf82}
+.dusk .kp-out{filter:brightness(.7) saturate(1.1) sepia(.2) hue-rotate(-22deg)}
+.night .kp-out{filter:brightness(.4) saturate(.9) hue-rotate(8deg)}
+.dusk .kp-room{filter:brightness(.88) saturate(1.05)}
+.night .kp-room{filter:brightness(.86) saturate(1.1)}
+.kp-menu text{font:700 23px/1 var(--display);fill:#fff1d8;stroke:none}
+.kp-fan{transform-origin:0 0}
+.kp.live .kp-fan{animation:kp-fan 3.6s linear infinite}
+.kp.live .kp-steam{animation:st-steam 3.2s ease-in-out infinite}
+.kp.live .tv-car{animation:kp-car 1.6s ease-in-out infinite alternate}
+@keyframes kp-fan{to{transform:rotate(360deg)}}
+@keyframes kp-car{from{translate:-7px 0}to{translate:8px 1px}}
+.gone{visibility:hidden}
+
+/* everything lands on the table the first time it is seen */
+.scene.kp:not(.seen) .kp-t{opacity:0}
+.kp.seen .kp-t{animation:kp-land .55s cubic-bezier(.34,1.5,.64,1) backwards}
+.kp.seen .kp-radio{animation-delay:.1s}.kp.seen .kp-books{animation-delay:.2s}.kp.seen .kp-kopi{animation-delay:.3s}.kp.seen .kp-caps{animation-delay:.4s}.kp.seen .kp-case{animation-delay:.5s}
+@keyframes kp-land{from{opacity:0;translate:0 -70px;scale:.8 1.1}60%{opacity:1}}
+
+/* pointed at: it leans, gets a paper edge, and one part of it moves once */
+.kp-t{transform-box:fill-box;transform-origin:50% 100%;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.kp-t.on{transform:translateY(-8px) rotate(-3deg) scale(1.08);filter:drop-shadow(0 0 1px #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+.m-lift,.m-hop,.m-fly,.m-needle{transform-box:fill-box;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.m-lift{transform-origin:50% 100%}
+.on .m-lift{transform:translateY(-10px) rotate(-5deg)}
+.m-note{opacity:0}
+.on .m-note{animation:kp-note 1s ease-out both}
+.on .m-needle{transform:translateX(26px)}
+.on .m-hop{animation:kp-hop .5s ease-out both}
+.on .m-fly{animation:kp-plane .7s ease-in-out both}
+.on .m-steam{animation:st-steam 1.2s ease-out both}
+.m-late{animation-delay:.14s!important}
+@keyframes kp-note{0%{opacity:0;translate:0 12px}30%,70%{opacity:1}100%{opacity:0;translate:0 -18px}}
+@keyframes kp-hop{40%{transform:translate(12px,-26px)}100%{transform:translate(23px,-12px)}}
+@keyframes kp-plane{50%{transform:translate(12px,-12px) scale(1.25)}}
+.kp-spot{z-index:2}
+.kp-spot[data-art=caps]{z-index:3}
+
+/* ---------- a thing, on its card ---------- */
+.lv-d{width:min(680px,100vw - 40px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--night);overflow:visible}
+.lv-d::backdrop{background:rgb(21 23 28/.55);animation:lv-dim .2s ease-out;transition:opacity .2s}
+.lv-d.out::backdrop{opacity:0}
+@keyframes lv-dim{from{opacity:0}}
+.lv-card{position:relative;display:grid;max-height:min(560px,100dvh - 80px);overflow:hidden;border:2px solid var(--night);border-radius:14px;background:#fff}
+.lv-side{padding:20px 150px 24px 20px;background:var(--c);border-bottom:2px solid var(--night)}
+.lv-side h3{font:700 28px/1.1 var(--display);letter-spacing:-.02em}
+.lv-side p{margin-top:8px;font-size:16px;line-height:1.4}
+.lv-list{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 12px}
+.lv-row{padding:14px 0;border-top:1px solid var(--edge);font-size:16px;line-height:1.45}
+.lv-row:first-child{border-top:0}
+.lv-row b{font-weight:600}
+.lv-row :is(span,p){color:var(--sky)}
+.lv-row a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
+.lv-blank b{font-weight:500}
+.lv-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--night);cursor:pointer}
+.lv-x:hover{background:rgb(20 17 15/.1)}
+.lv-fly{position:absolute;top:58px;right:24px;width:116px;overflow:visible;pointer-events:none;transform:rotate(-7deg)}
+@container proto (min-width:720px){
+  .lv-card{grid-template-columns:230px minmax(0,1fr);min-height:330px}
+  .lv-side{padding:24px 24px 160px;border:0;border-right:2px solid var(--night)}
+  .lv-list{padding:16px 60px 16px 28px}
+  .lv-fly{top:auto;right:auto;bottom:2px;left:-18px;width:190px}
+}

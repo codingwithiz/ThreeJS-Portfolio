@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import process from 'node:process';
 
 import { renderOgCard } from './lib/og.mjs';
-import { postStatic, indexStatic } from './lib/post-static.mjs';
+import { postStatic, indexStatic, shopStatic } from './lib/post-static.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -57,43 +57,29 @@ const STATIC_NAV = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<nav cl
 // (and what a crawler reads) matches the URL.
 function patchStatic(html, { label, heading, text, card, post, posts }) {
   // A post opens as the whole article, the blog as its full list (scripts/lib/post-static.mjs mirrors the pages).
-  const page = post ? postStatic(post) : posts ? indexStatic(posts) : '';
+  const page = post ? postStatic(post) : posts ? indexStatic(posts) : card ? '' : shopStatic(heading, text);
   if (page) return html.replace(/<!--static-->[\s\S]*?<!--\/static-->/, () => `<!--static--><div class="proto">${STATIC_NAV}<main>${page}</main></div><!--/static-->`);
   // A case page opens as its card. This mirrors the header in src/pages/Work.jsx so nothing moves when React mounts.
-  const block = card
-    ? `<!--static-->
+  const block = `<!--static-->
       <div class="proto">
         ${STATIC_NAV}
       <main>
         <article class="section-shell" style="--c:${esc(card.color)}">
           <header class="case-card">
             <a href="/work" class="label inline-flex min-h-11 items-center gap-1.5">← All work</a>
-            <div class="mt-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-              <div class="min-w-0 max-w-3xl">
+            <div class="case-g">
+              <div class="min-w-0">
                 <p class="label">${esc(label)}</p>
                 <h1 class="mt-3 font-display text-4xl font-bold tracking-tight">${esc(heading)}</h1>
                 <p class="mt-5 max-w-2xl text-lg font-medium">${esc(text)}</p>
               </div>
-              <p class="shrink-0">
-                <span class="block font-display text-5xl font-bold tracking-tight">${esc(card.big)}</span>
-                <span class="mt-2 block max-w-[14rem] font-medium">${esc(card.cap)}</span>
-              </p>
+              <div>
+                <div class="poster"></div>
+                <p class="case-n"><b>${esc(card.big)}</b> ${esc(card.cap)}</p>
+              </div>
             </div>
           </header>
         </article>
-      </main>
-      </div>
-    <!--/static-->`
-    : `<!--static-->
-      <div class="proto">
-        ${STATIC_NAV}
-      <main>
-        <div class="home">
-          <header class="page-h">
-            <h1>${esc(heading)}</h1>
-            ${text ? `<p>${esc(text)}</p>` : ''}
-          </header>
-        </div>
       </main>
       </div>
     <!--/static-->`;
@@ -206,13 +192,13 @@ async function run() {
       path: 'work',
       title: 'Work — Ing Zhen Lee',
       description: `${PROJECTS.length} projects by Ing Zhen Lee, each with a demo that runs in the browser: production AI agents, a flood forecast that placed 2nd of 264, and apps.`,
-      page: { heading: 'Work', text: `${PROJECTS.length} projects, each with a demo that runs on this page. Pick one, watch it, then change the input.` },
+      page: { heading: 'Work', text: `${PROJECTS.length} projects, each with a demo that runs on this page. Pick one to read how it was built.` },
     },
     {
       path: 'about',
       title: 'About — Ing Zhen Lee',
       description: 'Experience, leadership, education, awards and references of Ing Zhen Lee, Software Engineer (AI & Automation) at Maxis.',
-      page: { heading: 'About' },
+      page: { heading: 'About', text: 'I’m Ing Zhen, a software engineer in Kuala Lumpur.' },
     },
   ];
   for (const p of pages) {
