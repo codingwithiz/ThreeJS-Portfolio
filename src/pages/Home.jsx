@@ -268,7 +268,7 @@ const Home = () => {
               </div>
               <div className="tile wide">
                 <Num to={20} suf="+" />
-                <span className="tl">attended bots watched by the Control Tower</span>
+                <span className="tl">bots scheduled by the Control Tower</span>
                 <div className="fleet" data-live aria-hidden="true">
                   {Array.from({ length: 20 }, (_, i) => (
                     <i key={i} style={{ '--d': (-((i * 37) % 20) / 8).toFixed(2) + 's' }} />
@@ -277,8 +277,8 @@ const Home = () => {
                 <small>Illustration, not live data</small>
               </div>
               <div className="tile wide">
-                <b className="num">$120K–180K</b>
-                <span className="tl">estimated saving a year from the Control Tower</span>
+                <b className="num">95%+</b>
+                <span className="tl">accuracy every month from the document agents</span>
               </div>
               <div className="tile wide half">
                 <b className="num">

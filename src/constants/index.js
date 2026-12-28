@@ -362,7 +362,7 @@ export const technicalExperience = [
     points: [
       'Built two production multi-agent systems on Amazon Bedrock, orchestrated by AWS Step Functions: specialised agents classify, verify, extract and cross-compare documents, then update Salesforce with their reasoning.',
       'Cut case handling from ~30 to ~5 minutes at 30–40 cases a day per agent. One of the two won Maxis’s AI First Innovation Award (Q2 2026).',
-      'Architected a Control Tower on AWS Lambda that runs 20+ attended bots on its own from a single desktop agent: unattended-level scheduling without unattended licences (est. $120K–180K a year saved).',
+      'Architected a Control Tower on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots from one place.',
       'Lead 5 vendor engineers and 2 interns. Resolved 90+ production issues in 2 months and took an 11-item, 3-month change backlog to 4 shipped and 5 in build within 2 weeks.',
       'Run a webform-to-Salesforce pipeline handling 200+ transactions a day, and delivered 30+ production UiPath automations.',
     ],
