@@ -57,7 +57,7 @@ export const loves = [
     label: 'Play',
     line: 'I’m taking care of my health now, so most of these make me sweat.',
     picks: [
-      { title: 'The gym', why: 'With friends at Red Fitness, and two or three early mornings a week before work.', card: 'gym' },
+      { title: 'The gym', why: 'With friends at Red Fitness, and some mornings on my own before work.', card: 'gym' },
       { title: 'Badminton', card: 'badminton' },
       { title: 'FC Mobile', why: 'The one that doesn’t make me sweat.', card: 'fcmobile' },
     ],
