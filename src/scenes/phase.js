@@ -33,6 +33,11 @@ const subscribe = (f) => {
   };
 };
 
+export const resetPhase = () => {
+  chosen = null;
+  tell();
+};
+
 export const usePhase = () => {
   const min = useSyncExternalStore(subscribe, () => (chosen ? HOUR[chosen] : klMinutes()));
   const phase = chosen ?? at(min);

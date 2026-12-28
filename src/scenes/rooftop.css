@@ -1,5 +1,4 @@
-/* The roof (Rooftop.jsx) and the fireworks (Fireworks.jsx). */
-.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The roof (Rooftop.jsx). */
 .st-w.rf-w{--road:#4d3d63;padding-bottom:0}
 .rf .sky i:nth-child(3){background:linear-gradient(#070a28,#141a55 42%,#3f3c8e 66%,#8a4f92 84%)}
 .rf-sky{z-index:0!important;cursor:crosshair}

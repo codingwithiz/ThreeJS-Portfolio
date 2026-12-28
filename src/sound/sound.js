@@ -159,6 +159,14 @@ const SOUNDS = {
     noise(0.55, 700, 0.5, { f2: 180, v: 0.4, q: 0.5 });
     many(14, (i) => noise(0.75 + i * 0.05 + Math.random() * 0.04, 3200 + Math.random() * 2600, 0.03, { v: 0.09, q: 2 }));
   },
+  // the lion dance: a big drum, its rim, and the cymbals
+  drums() {
+    [0, 0.18, 0.36, 0.45, 0.54, 0.72, 0.9, 1.08, 1.17, 1.26, 1.44].forEach((at, i) => {
+      tone(at, i % 3 === 2 ? 210 : 118, 0.16, { f2: i % 3 === 2 ? 150 : 62, v: 0.42 });
+      if (i % 2 === 0) noise(at, 6200, 0.16, { v: 0.13, q: 0.7 });
+    });
+    noise(1.44, 5200, 0.9, { v: 0.2, q: 0.6 });
+  },
   // a rubber stamp on a card, on a table
   stamp() {
     tone(0, 150, 0.14, { f2: 62, v: 0.6 });

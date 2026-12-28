@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
 import { play } from '../sound/sound.js';
 import SoundButton from '../sound/SoundButton.jsx';
@@ -11,9 +11,13 @@ import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
 import { usePastime } from './pastime.js';
-import { usePhase } from './phase.js';
+import { resetPhase, usePhase } from './phase.js';
 import { range } from './range.js';
+import { resetSeason, useSeason } from './season.js';
 import { THINGS } from './things.jsx';
+
+// The decorations load only when the street is dressed for something.
+const Festive = lazy(() => import('./Festive.jsx'));
 
 const INK = 'var(--night)';
 const G = 790; // the ground
@@ -210,6 +214,27 @@ const Home0 = () => (
   </g>
 );
 
+/* The wall calendar every kopitiam has: a page a day. Pressing it turns to the next festival. */
+const Calendar = ({ date, season }) => (
+  <g stroke={INK} strokeWidth="2.5">
+    <path d="M818 588l-20 10h40z" fill="none" strokeWidth="2" />
+    <path d="M788 596h60v84h-60z" fill="#fff" />
+    <path d="M788 596h60v20h-60z" fill="#d42a1e" />
+    <path d="M791 683h54M793 686h50" strokeWidth="1.6" />
+    <g key={`${date.getTime()}${season}`} className="st-page">
+      <path d="M790 617h56v61h-56z" fill="#fff" stroke="none" />
+      <text x="818" y="611" className="st-mon">
+        {MONTHS[date.getUTCMonth()]}
+      </text>
+      <text x="818" y="660" className="st-date" fill={season ? '#d42a1e' : INK}>
+        {date.getUTCDate()}
+      </text>
+      <path d="M800 670h36" stroke={season ? '#d42a1e' : '#8b93a3'} strokeWidth="3" />
+    </g>
+  </g>
+);
+const MONTHS = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGOS', 'SEP', 'OKT', 'NOV', 'DIS'];
+
 const Lantern = ({ x, i }) => (
   <g className="st-lan" style={{ '--i': i }} stroke={INK} strokeWidth="2.2">
     <path d={`M${x} 540v14`} />
@@ -220,7 +245,7 @@ const Lantern = ({ x, i }) => (
 );
 
 /* The shop in the middle. Its sign is the page's heading. */
-const Kopitiam = ({ pose, music }) => (
+const Kopitiam = ({ pose, music, calendar }) => (
   <g>
     <g stroke={INK} strokeWidth="2.5">
       <path d="M540 556h520v234H540z" fill="var(--room)" />
@@ -249,6 +274,7 @@ const Kopitiam = ({ pose, music }) => (
       <path d="M940 716v-28h30v28zM970 696h10l6-8M944 688h22l-4-8h-14z" fill="#c8ccd6" />
       <path className="st-steam" d="M893 680c-5-7 5-10 0-18M955 674c-5-7 5-10 0-18" fill="none" stroke="#fff7e6" strokeWidth="3" />
     </g>
+    {calendar}
     <Iz pose={pose} x={717} y={752} music={music} />
     {/* the radio on the counter */}
     <g transform="translate(988 674) scale(.42)" stroke={INK} strokeWidth="5" fill="none" className={music ? 'tuned' : undefined}>
@@ -266,7 +292,7 @@ const Kopitiam = ({ pose, music }) => (
   </g>
 );
 
-const Near = ({ pose, music }) => (
+const Near = ({ pose, music, calendar }) => (
   <g>
     <Facade x={-190} w={210} {...NB} wall="#f3b8c6" trim="#fff1de" shut="#4a6fc4" />
     <Facade x={20} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b">
@@ -285,7 +311,7 @@ const Near = ({ pose, music }) => (
     {/* the tall one */}
     <g>
       <Facade x={500} w={600} ridge={206} eave={256} up={430} open={548} wall="#f58f73" trim="#fff1de" shut="#2f7f86" n={7} winH={92}>
-        <Kopitiam pose={pose} music={music} />
+        <Kopitiam pose={pose} music={music} calendar={calendar} />
       </Facade>
       <path d="M700 258c0-16 14-18 24-20 2-32 32-54 76-54s74 22 76 54c10 2 24 4 24 20z" fill="#fff1de" stroke={INK} strokeWidth="3" />
       <path d="M738 252c2-32 26-54 62-54s60 22 62 54" fill="none" stroke="#f58f73" strokeWidth="5" />
@@ -480,6 +506,9 @@ const VIEW = [0, 0, 1600, 900];
 // What he does at the table: hello first, then mostly work.
 const DAY = ['wave', 'type', 'kopi', 'type', 'stretch', 'type', 'game', 'lift', 'read'];
 
+// The sound a festival arrives with. The others turn a page.
+const CHEER = { cny: 'drums', newyear: 'firework' };
+
 const hands = (min) => [((min / 60) % 12) * 30, (min % 60) * 6];
 const clock = (min) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`;
 
@@ -502,6 +531,22 @@ const Street = ({ name, onAsk }) => {
     setTimeout(() => navigate(to), 430);
   };
   const { min, turn, next, live, phase } = usePhase();
+  const cal = useSeason();
+  const { season } = cal;
+  const year = new Date(cal.date.getTime() + 3 * 86_400_000).getUTCFullYear();
+  const dress = (part) =>
+    season && (
+      <Suspense fallback={null}>
+        <Festive season={season} part={part} year={year} />
+      </Suspense>
+    );
+  // Whatever the visitor has turned by hand, in words. Nothing means the street is as it is in Kuala Lumpur.
+  const turned = [!live && phase, !cal.live && cal.name].filter(Boolean).join(', ');
+  const now = () => {
+    play('page');
+    resetPhase();
+    resetSeason();
+  };
   const [h, m] = hands(min);
   const [pose, , setPose] = usePastime(DAY, 7000);
   const music = useRadio() === 'playing';
@@ -509,7 +554,7 @@ const Street = ({ name, onAsk }) => {
   return (
     <div className={`st-w ${phase}`}>
     <div className="st-pan" ref={pan}>
-    <Scene view={VIEW} className="st">
+    <Scene view={VIEW} className={`st in-${season}`}>
       {(box) => (
         <>
           <div className="sky" aria-hidden="true">
@@ -547,6 +592,7 @@ const Street = ({ name, onAsk }) => {
               <path d="M800 124a14 14 0 0 1 24-10 22 22 0 0 1 40 3 15 15 0 0 1 18 15h-90a9 9 0 0 1 8-8z" />
             </g>
           </Layer>
+          {dress('sky')}
           <Layer box={box} depth={-9} className="rise r1">
             <Far />
           </Layer>
@@ -557,7 +603,7 @@ const Street = ({ name, onAsk }) => {
             <Train />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
-            <Near pose={pose} music={music} />
+            <Near pose={pose} music={music} calendar={<Calendar date={cal.date} season={season} />} />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
             {[590, 700, 900, 1010].map((x, i) => (
@@ -570,16 +616,26 @@ const Street = ({ name, onAsk }) => {
               <path d="M0 0v-17" strokeWidth="2.5" className="st-hand" style={{ rotate: `${m}deg` }} />
             </g>
           </Layer>
+          <Layer box={box} depth={-20} className="rise r3 st-near">
+            {dress('wall')}
+          </Layer>
           <Layer box={box} depth={-20} className="rise r3">
             <Signs />
+            {dress('light')}
           </Layer>
           <Layer box={box} depth={-28} className="rise r4 st-front">
             <Front />
+            {dress('floor')}
             <Cat />
+            {dress('wear')}
             <Scooter />
           </Layer>
           <Layer box={box} depth={-24} className="rise r4">
             <Lights />
+          </Layer>
+          <Layer box={box} depth={-28} className="rise r4">
+            {dress('flames')}
+            {dress('over')}
           </Layer>
 
                         <Spot as="div" at={[516, 436, 568, 106]} depth={-20} className="st-name">
@@ -598,6 +654,18 @@ const Street = ({ name, onAsk }) => {
                 play(next);
                 turn();
               }} aria-label={`Turn the clock to ${next}`} />
+              <Spot
+                at={[788, 594, 60, 92]}
+                depth={-20}
+                className="st-cal"
+                onClick={() => {
+                  play(CHEER[cal.next.id] ?? 'page');
+                  cal.turn();
+                }}
+                aria-label={`Turn the calendar to ${cal.next.name}`}
+              >
+                <span>{cal.next.name}</span>
+              </Spot>
               <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen" onPointerEnter={() => setPose('wave')} onFocus={() => setPose('wave')}>
                 <span>That’s me</span>
               </Spot>
@@ -618,7 +686,13 @@ const Street = ({ name, onAsk }) => {
               <div className="st-bar">
                 <SoundButton />
                 <StillButton />
-                <p>{live ? `${clock(min)} in Kuala Lumpur` : `${phase[0].toUpperCase()}${phase.slice(1)} on Jalan IZ`}</p>
+                {turned ? (
+                  <button type="button" onClick={now} aria-label={`${turned} on Jalan IZ. Back to now, in Kuala Lumpur`}>
+                    {turned[0].toUpperCase() + turned.slice(1)} on Jalan IZ <RotateCcw width="14" height="14" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <p>{clock(min)} in Kuala Lumpur</p>
+                )}
               </div>
     </div>
   );

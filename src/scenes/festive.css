@@ -1,0 +1,39 @@
+/* The decorations (Festive.jsx). */
+.fx{animation:fx-in .6s cubic-bezier(.34,1.3,.64,1) backwards}
+.fx-light,.fx-flames{animation-delay:.12s}
+.fx-floor,.fx-over{animation-name:fx-up;animation-delay:.18s}
+@keyframes fx-in{from{opacity:0;translate:0 -36px}}
+@keyframes fx-up{from{opacity:0;translate:0 30px}}
+/* one moon is enough */
+.in-raya .st-moon{opacity:0}
+.fx-halo{opacity:var(--lit)}
+.fx-han{font:700 24px/1 'Noto Serif CJK SC','Songti SC','STSong','SimSun','Noto Serif SC',serif;fill:#ffd23f;stroke:none;text-anchor:middle}
+.fx-year text{font:700 118px/1 var(--display);letter-spacing:.02em;fill:#ffd23f;stroke:var(--night);stroke-width:10px;paint-order:stroke;text-anchor:middle}
+
+.fx-sway,.fx-flame,.fx-jaw,.fx-nod,.fx-leg{transform-box:fill-box}
+.fx-sway{transform-origin:50% 0}
+.fx-flame{transform-origin:50% 100%}
+.live .fx-sway{animation:fx-sway 3.2s ease-in-out calc(var(--i) * -.73s) infinite alternate}
+.live .fx-flame{animation:fx-flame .9s ease-in-out calc(var(--i) * -.31s) infinite alternate}
+.fx-bulb .fx-halo{transform-box:fill-box;transform-origin:50% 50%}
+.live .fx-bulb .fx-halo{animation:fx-glow 1.2s ease-in-out calc(var(--i) * -.55s) infinite alternate}
+.live .fx-wave{animation:fx-wave 1.8s ease-in-out calc(var(--i) * -.4s) infinite alternate}
+@keyframes fx-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes fx-flame{from{transform:scale(.92,.86) skewX(-5deg)}to{transform:scale(1.04,1.12) skewX(5deg)}}
+@keyframes fx-glow{from{transform:scale(.45)}to{transform:scale(1.35)}}
+@keyframes fx-wave{from{transform:skewY(-3deg)}to{transform:skewY(4deg) scaleX(.97)}}
+
+/* the lion comes in from the right, dances past the kopitiam, and goes out on the left */
+.live .fx-lion{animation:fx-walk 26s linear infinite}
+.live .fx-jump{animation:fx-jump .5s cubic-bezier(.3,.6,.4,1) infinite alternate}
+.live .fx-nod{animation:fx-nod .75s ease-in-out infinite alternate}
+.live .fx-jaw{animation:fx-jaw .38s ease-in-out infinite alternate}
+.live .fx-leg{animation:fx-leg .5s ease-in-out infinite alternate}
+.live .fx-leg.odd{animation-direction:alternate-reverse}
+.fx-nod{transform-origin:80% 80%}
+.fx-leg{transform-origin:50% 0}
+@keyframes fx-walk{0%{translate:440px 0}22%,34%{translate:-90px 0}52%,68%{translate:-560px 0}96%,100%{translate:-1560px 0}}
+@keyframes fx-jump{from{translate:0 0}to{translate:0 -7px}}
+@keyframes fx-nod{from{transform:rotate(-7deg)}to{transform:rotate(8deg) translateY(-5px)}}
+@keyframes fx-jaw{from{transform:none}to{transform:translateY(8px)}}
+@keyframes fx-leg{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
