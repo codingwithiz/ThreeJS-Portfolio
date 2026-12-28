@@ -9,7 +9,7 @@ export const systems = [
     title: 'Document agents and a bot control tower',
     kicker: 'Maxis · 2026 · production',
     summary:
-      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read the documents on a case and update Salesforce. Plus a control tower that runs 20+ bots without anyone starting them.',
+      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read the documents on a case and update Salesforce. Plus a control tower that routes jobs to idle VMs and schedules 20+ bots.',
     metric: '~30 → ~5 min per case',
     card: {
       name: 'Maxis agents',
@@ -23,8 +23,8 @@ export const systems = [
     numbers: [
       { value: '~30 → ~5 min', label: 'handling time per case' },
       { value: '30–40', label: 'cases a day through each system' },
-      { value: '20+', label: 'bots the control tower runs on its own' },
-      { value: '$120K–180K', label: 'estimated licence cost avoided a year' },
+      { value: '20+', label: 'bots scheduled by the control tower' },
+      { value: '95%+', label: 'accuracy every month' },
     ],
     pipeline: {
       input: 'A case with documents attached',
@@ -67,7 +67,7 @@ The system is integrated with Salesforce, so the outcome lands on the case with 
 
 ## The control tower
 
-The same idea applied to the bots themselves. Maxis runs attended UiPath bots, which normally need a person to start them. The control tower schedules 20+ of them from AWS Lambda through a single desktop agent, so they run on their own. That gives unattended-level scheduling without unattended licences: an estimated $120K to $180K a year.
+The same idea applied to the bots themselves. The control tower runs on AWS Lambda. It schedules 20+ UiPath bots from one place and routes each job to a VM that is idle.
 
 ## What this page leaves out
 
