@@ -42,6 +42,12 @@ export const POSES = {
     const hit = hold(t, 1.7, 0.36, 0.5, 0.56, 0.86);
     return { lx: -26, ly: -14 - 14 * hit, rx: 36 + 8 * hit, ry: -52 - 34 * hit, re: 0.4, rk: -34 + 62 * hit, sx: 68 + 46 * far, sy: -132 - 44 * far * (1.25 - far) - 8 * far, sr: p < 0.5 ? 60 : -120, ex: 2, ey: -1.4, hr: 5 - 6 * hit, by: -3 * hit, m: 4 + 3 * hit };
   },
+  // the rally (pages/Rally.jsx): on the toes, and one swing
+  ready: (t) => ({ lx: -28, ly: -20, rx: 38, ry: -54, re: 0.4, rk: -30, ey: 1, hr: 2, by: -3 * Math.abs(wave(t, 0.7)), m: 5 }),
+  swing: (t) => {
+    const hit = step(t / 0.12) * (1 - step((t - 0.24) / 0.3));
+    return { lx: -28 - 8 * hit, ly: -20 - 12 * hit, rx: 38 + 8 * hit, ry: -54 - 34 * hit, re: 0.4, rk: -30 + 66 * hit, ey: 1 - 2 * hit, hr: 2 - 4 * hit, by: -14 * hit, m: 5 + 3 * hit };
+  },
   read: (t) => {
     const p = (t / 3.2) % 1;
     return { lx: -25, ly: -24, rx: 25, ry: -24, ey: 1.8, ex: 2.2 * (p * 2 - 1), hr: 2 * wave(t, 6.4), hy: 1.5, m: 3.4 };
@@ -56,6 +62,7 @@ export const POSES = {
     const up = hold(t, 4, 0.05, 0.25, 0.7, 0.92);
     return { lx: -22 - 22 * up, ly: -6 - 106 * up, rx: 22 + 22 * up, ry: -6 - 110 * up, le: 1 - 2 * up, re: 1 - 2 * up, lid: up, by: -5 * up, hr: -5 * up, m: 4 - 9 * up };
   },
+  cheer: (t) => ({ lx: -46 + 3 * wave(t, 0.7), ly: -112, rx: 46 + 3 * wave(t, 0.7), ry: -114, le: -1, re: -1, by: -7 * Math.abs(wave(t, 0.9)), hr: 3 * wave(t, 1.4), hy: -1, m: 9 }),
   fix: (t) => ({ lx: 34, ly: -30, rx: 66 + 4 * wave(t, 0.5), ry: -40 + 4 * cos((t / 0.5) * 2 * PI), ex: 2.4, ey: 0.8, hr: 5, hx: 3, m: 4.5 }),
   stand: (t) => ({ lx: -40, ly: -2, rx: 40, ry: -2, le: 0.8, re: 0.8, by: 0.8 * wave(t, 3), m: 6 }),
   peace: (t) => ({ lx: -40, ly: -4, le: 0.8, rx: 47, ry: -74, re: 0.6, hr: 7 + wave(t, 2.2), hx: 2, m: 8 }),

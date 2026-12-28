@@ -8,11 +8,12 @@ play, a chat assistant who is an orange cat, a blog, and a table of things I lov
 
 ## What is in it
 - **The street.** Hand-drawn inline SVG in React. No image files, no 3D and no animation library. The light follows the
-  time in Kuala Lumpur.
+  time in Kuala Lumpur, and so do the weather and the festival decorations.
 - **Demos.** Each project page has a stall with a demo. A label says whether it runs the real logic, replays real data or
   uses sample data.
 - **Oyen, the chat.** Answers stream from OpenAI through `api/chat.js`. The facts come from the same files the pages use.
 - **Blog.** Posts are written in Sanity. The build writes each post to its own HTML file with a share picture.
+- **Things to find.** A kopi card with six stamps and a secret at the end, my 2026 as a story, and a 20-second badminton game.
 - **Sound and music.** Effects are made in the browser and stay off until the visitor turns them on. The radio is Spotify's
   own player and loads only when pressed.
 
@@ -23,14 +24,18 @@ Vercel for hosting and analytics. Satori and resvg draw the share pictures.
 ## Where things are
 ```
 api/chat.js            the chat's server function, and what it is allowed to say
+api/weather.js         the weather in Kuala Lumpur, from Open-Meteo
 scripts/               run after every build: checks, static pages, share pictures
 src/
   constants/index.js   profile, jobs, leadership, education, awards, references
   content/systems.js   the text of each project page
   content/loves.js     the things I love
+  content/wrapped.js   my year, card by card
   content/posts.js     copies of the blog posts, used when Sanity cannot be reached
   live/                the demos, and projects.js with one entry per project
   scenes/              every drawing: street, rooms, buildings, posters, and me
+  stamps/              the kopi card
+  wrapped/, rally/     the year's drawings, and the badminton game
   oyen/                the cat and its chat
   sound/               sound effects and the radio
   pages/, sections/    the pages and their parts

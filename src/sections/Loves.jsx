@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import Kopitiam from '../scenes/Kopitiam.jsx';
@@ -7,6 +8,7 @@ import Postcard from '../scenes/Postcards.jsx';
 import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
 import { play } from '../sound/sound.js';
+import { stamp } from '../stamps/stamps.js';
 
 const SPRING = 'cubic-bezier(.34,1.36,.64,1)';
 
@@ -180,11 +182,14 @@ const Taken = ({ entry, from, onDone }) => {
                   ))}
                 </ul>
               )}
-              {p.link && (
-                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
-                  {p.link.name}
-                </a>
-              )}
+              {p.link &&
+                (p.link.href.startsWith('/') ? (
+                  <Link to={p.link.href}>{p.link.name}</Link>
+                ) : (
+                  <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                    {p.link.name}
+                  </a>
+                ))}
             </li>
           ))}
         </ul>
@@ -200,7 +205,10 @@ const Taken = ({ entry, from, onDone }) => {
 
 const Loves = ({ onAsk }) => {
   const [taken, setTaken] = useState(null);
-  const done = useCallback(() => setTaken(null), []);
+  const done = useCallback(() => {
+    setTaken(null);
+    stamp('kopi');
+  }, []);
 
   return (
     <section className="lv" id="things" aria-labelledby="lv-h">

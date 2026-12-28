@@ -1,0 +1,90 @@
+/* The year as a story (pages/Wrapped.jsx). One card at a time, the shape of a phone. */
+.yr{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#17121f;color:var(--night)}
+.yr::before{content:'';position:absolute;inset:0;background:var(--c);opacity:.22;transition:background-color .5s}
+.yr-card{position:relative;width:min(100%,calc(100dvh * 9 / 16));height:100%;overflow:hidden;background:var(--c);transition:background-color .35s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+@media (min-width:640px){
+  .yr-card{height:min(94dvh,860px);width:min(94dvh * 9 / 16,484px);border:3px solid var(--night);border-radius:22px;box-shadow:0 24px 80px rgb(0 0 0/.5)}
+}
+.yr-bars{position:absolute;z-index:4;inset:calc(10px + env(safe-area-inset-top,0px)) 12px auto;display:flex;gap:4px}
+.yr-bars li{flex:1;height:4px;overflow:hidden;border-radius:4px;background:rgb(20 17 15/.24)}
+.yr-bars i{display:block;height:100%;border-radius:4px;background:var(--night);transform:scaleX(0);transform-origin:0 50%}
+.yr-bars .done i{transform:none}
+.yr-bars .on i{transform:none;animation:yr-bar 5.4s linear} /* two bars of the music, see sound/music.js */
+.yr-bars .on:last-child i{animation:none}
+.held .yr-bars i{animation-play-state:paused}
+@keyframes yr-bar{from{transform:scaleX(0)}}
+
+.yr-top{position:absolute;z-index:5;inset:calc(18px + env(safe-area-inset-top,0px)) 6px auto 12px;display:flex;align-items:center}
+.yr-top > *{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.yr-top > :hover{background:rgb(20 17 15/.12)}
+.yr-top .yr-home{display:flex;gap:8px;width:auto;margin-right:auto;padding-right:12px;font-weight:600}
+/* the music waits for the first press */
+.yr-wait{position:relative}
+.yr-wait::after{content:'';position:absolute;inset:4px;border:2.5px solid var(--night);border-radius:50%;opacity:0;animation:yr-wait 1.6s ease-out infinite}
+@keyframes yr-wait{0%{opacity:.8;transform:scale(.55)}80%,100%{opacity:0;transform:scale(1.15)}}
+.yr-home img{border-radius:8px}
+/* the two halves of the card that turn it */
+.yr-l,.yr-r{position:absolute;z-index:3;top:64px;bottom:0;cursor:pointer}
+.yr-l{left:0;width:34%}.yr-r{right:0;width:66%}
+.yr :focus-visible{outline:3px solid var(--accent);outline-offset:-4px;border-radius:12px}
+
+.yr-s{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:calc(74px + env(safe-area-inset-top,0px))}
+.yr-t{padding:0 22px;text-wrap:balance}
+.yr-t > p:first-child{font-weight:600}
+.yr-t :is(h1,h2){margin:4px 0 10px;font:700 clamp(40px,min(12vw,7dvh),56px)/1 var(--display);letter-spacing:-.03em}
+.yr-t > p:last-child{font-size:20px;line-height:1.35;font-weight:500;max-width:24em}
+.yr-t > *{animation:yr-in .5s cubic-bezier(.22,1.2,.36,1) backwards}
+.yr-t > :nth-child(2){animation-delay:.08s}.yr-t > :nth-child(3){animation-delay:.18s}
+@keyframes yr-in{from{opacity:0;transform:translateY(22px)}}
+.scene.yr-art{background:none;margin-top:12px;overflow:visible;min-height:0}
+.yr-art > *{--u:1px}
+.yr-art > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:yr-up .6s .1s cubic-bezier(.22,1.2,.36,1) backwards}
+@keyframes yr-up{from{opacity:0;transform:translateY(60px)}}
+.yr-num{font:700 250px/1 var(--display);letter-spacing:-.05em;fill:#fff7e6;stroke-width:6px;text-anchor:middle}
+.yr-step{font:700 92px/1 var(--display);fill:var(--night);stroke:none;text-anchor:middle}
+
+.yr-bit,.yr-cap,.yr-pop,.yr-tick{transform-box:fill-box;transform-origin:50% 50%}
+.yr-bit{animation:yr-bit .9s calc(.2s + var(--i) * .02s) cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes yr-bit{from{opacity:0;translate:0 -90px}}
+.live .yr-cap{animation:yr-cap 1.8s ease-in-out infinite alternate}
+@keyframes yr-cap{from{transform:translateY(20px) rotate(-9deg)}to{transform:translateY(-14px) rotate(11deg)}}
+.yr-pop{animation:yr-pop .6s .4s cubic-bezier(.34,1.6,.64,1) backwards}
+@keyframes yr-pop{from{opacity:0;transform:scale(.3) rotate(-20deg)}}
+.yr-crew{animation:yr-crew .7s calc(.15s + var(--i) * .25s) cubic-bezier(.22,1.2,.36,1) backwards}
+@keyframes yr-crew{from{opacity:0;translate:-420px 0}}
+.yr-crew :is(.bot,.bot-eye){transform-box:fill-box}
+.live .yr-crew .bot{animation:yr-hop .5s ease-in-out calc(var(--i) * -.17s) infinite alternate}
+@keyframes yr-hop{to{translate:0 -14px}}
+.yr-30{opacity:.16;animation:yr-30 1s 1s ease-in-out backwards}
+@keyframes yr-30{from{opacity:1}}
+.yr-hand{transform-box:view-box;transform-origin:180px 206px;transform:rotate(30deg);animation:yr-hand 1.2s .8s cubic-bezier(.5,0,.2,1.2) backwards}
+@keyframes yr-hand{from{transform:rotate(180deg)}}
+.yr-tick{animation:yr-tick .22s calc(.4s + var(--i) * .026s) cubic-bezier(.34,1.6,.64,1) backwards}
+@keyframes yr-tick{from{opacity:0;transform:scale(.3)}}
+
+.yr-prints figure{position:absolute;width:min(62%,38cqh + 60px);padding:10px 10px 4px;border:2px solid var(--night);background:#fff;animation:yr-toss .6s .15s cubic-bezier(.22,1.2,.36,1) backwards}
+.yr-prints figure:nth-child(1){left:6%;top:3%;rotate:-6deg}
+.yr-prints figure:nth-child(2){right:5%;bottom:5%;rotate:5deg;animation-delay:.7s}
+.yr-prints img{display:block;width:100%;height:auto;max-height:46cqh;object-fit:cover}
+.yr-prints figcaption{padding:4px 0;font-weight:600}
+@keyframes yr-toss{from{opacity:0;transform:translate(60px,140px) rotate(24deg)}}
+.yr-poster{position:absolute;inset:0 6% auto;rotate:-3deg;animation:yr-toss .6s .15s cubic-bezier(.22,1.2,.36,1) backwards}
+.yr-tv{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:6px 20px 0}
+.yr-tv li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;margin-bottom:8px;padding:10px 14px;border:2px solid var(--night);border-radius:10px;animation:yr-toss .5s calc(.2s + var(--i) * .35s) cubic-bezier(.22,1.2,.36,1) backwards}
+.yr-tv b{font:700 20px/1.25 var(--display)}
+.yr-tv span{font-size:14px;font-weight:600}
+.yr-tv svg{width:100%;height:100%;min-height:0}
+.yr-cards svg{position:absolute;width:84%;border:2px solid var(--night);border-radius:14px;animation:yr-toss .6s .15s cubic-bezier(.22,1.2,.36,1) backwards}
+.yr-cards svg:nth-child(1){left:4%;top:6%;rotate:-5deg}
+.yr-cards svg:nth-child(2){right:4%;top:46%;rotate:4deg;animation-delay:.7s}
+
+.yr-end{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+.yr-end h1{padding:0 22px;font:700 56px/1 var(--display);letter-spacing:-.03em}
+.yr-end dl{margin:14px 22px 0;border-top:2px solid var(--night)}
+.yr-end dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1.5px solid rgb(20 17 15/.35);animation:yr-in .4s calc(.1s + var(--i) * .07s) ease-out backwards}
+.yr-end dt{font-weight:500}
+.yr-end dd{font:700 20px/1.2 var(--display);text-align:right}
+.yr-do{display:flex;flex-wrap:wrap;gap:10px;margin:16px 22px 0}
+.yr-do .btn.quiet{border-color:var(--night);color:var(--night)}
+.yr-more{display:flex;gap:22px;padding:2px 22px 0}
+.yr-more :is(a,button){display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}

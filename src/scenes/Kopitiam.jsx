@@ -1,6 +1,8 @@
 import { play } from '../sound/sound.js';
 import { pressRadio, useRadio } from '../sound/radio.js';
+import { stamp } from '../stamps/stamps.js';
 import Iz from './Iz.jsx';
+import Rain from './Rain.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
 import { usePastime } from './pastime.js';
 import { range } from './range.js';
@@ -239,7 +241,7 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
     if (on && WITH[art]) setPose(WITH[art]);
   };
   return (
-  <Scene view={VIEW} className="kp">
+  <Scene view={VIEW} air="in" className="kp">
     {(box) => (
       <>
         <div className="sky" aria-hidden="true">
@@ -259,6 +261,7 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
         <Layer box={box} depth={-16} className="kp-out">
           <Across />
         </Layer>
+        <Rain />
         <Layer box={box} depth={-24} className="kp-room">
           <Room />
           <Fan x={283} />
@@ -314,7 +317,12 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
               onFocus={point(e.art, true)}
               onBlur={point(e.art, false)}
               {...(e.art === 'radio'
-                ? { onClick: pressRadio }
+                ? {
+                    onClick: () => {
+                      pressRadio();
+                      stamp('kopi');
+                    },
+                  }
                 : {
                     'aria-haspopup': 'dialog',
                     onClick: (ev) => {

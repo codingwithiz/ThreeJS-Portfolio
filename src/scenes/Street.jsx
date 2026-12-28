@@ -1,18 +1,26 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
-import { play } from '../sound/sound.js';
+import { play, remembered } from '../sound/sound.js';
 import SoundButton from '../sound/SoundButton.jsx';
 import { StreetRadio } from '../sound/RadioDock.jsx';
 import { useRadio } from '../sound/radio.js';
+import { StampButton } from '../stamps/StampCard.jsx';
+import { useStamps } from '../stamps/stamps.js';
 import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
+import Rain, { Bolt, BoltDefs, Cover, Drips, Puddles, Stand, Umbrella } from './Rain.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
 import { usePastime } from './pastime.js';
-import { usePhase } from './phase.js';
+import { resetPhase, usePhase } from './phase.js';
 import { range } from './range.js';
+import { resetSeason, useSeason } from './season.js';
 import { THINGS } from './things.jsx';
+import { resetWeather, useWeather } from './weather.js';
+
+// The decorations load only when the street is dressed for something.
+const Festive = lazy(() => import('./Festive.jsx'));
 
 const INK = 'var(--night)';
 const G = 790; // the ground
@@ -191,13 +199,20 @@ const Studio = () => (
   </g>
 );
 
-/* The plain house at the end */
-const Home0 = () => (
+/* 2026: a small cinema, which plays my year */
+const Cinema = () => (
   <g stroke={INK} strokeWidth="2.5">
-    {range(6).map((i) => (
-      <path key={i} d={`M${46 + i * 31} 626h31v164h-31z`} fill={i % 2 ? '#3f8f80' : '#4ba392'} />
-    ))}
-    <path d={range(6).map((i) => `M${52 + i * 31} 640h19v52h-19zM${52 + i * 31} 706h19v70h-19z`).join('')} fill="none" strokeWidth="1.8" />
+    <path d="M36 612h208v178H36z" fill="#3a1f33" />
+    {/* the screen */}
+    <path d="M78 640h124v84H78z" fill="#fff7e6" />
+    <circle cx="140" cy="682" r="24" fill="var(--clay)" />
+    <path d="M132 669l22 13-22 13z" fill="#fff7e6" />
+    {/* the curtains */}
+    <path d="M36 612h50c-4 60-14 118-30 178H36zM244 612h-50c4 60 14 118 30 178h20z" fill="#c2304a" />
+    <path d="M52 612c2 60-2 120-10 178M70 612c0 60-6 110-18 160M228 612c-2 60 2 120 10 178M210 612c0 60 6 110 18 160" fill="none" strokeWidth="1.8" />
+    <path d="M36 612h208v16c-17 14-35 14-52 0-17 14-35 14-52 0-17 14-35 14-52 0-17 14-35 14-52 0z" fill="#e8506a" />
+    {/* two rows of heads */}
+    <path d="M70 790v-20c0-14 24-14 24 0v20zM108 790v-20c0-14 24-14 24 0v20zM148 790v-20c0-14 24-14 24 0v20zM186 790v-20c0-14 24-14 24 0v20z" fill={INK} />
     {/* washing */}
     <path d="M36 474h208" strokeWidth="2" />
     <g className="st-wash">
@@ -209,6 +224,27 @@ const Home0 = () => (
   </g>
 );
 
+/* The wall calendar every kopitiam has: a page a day. Pressing it turns to the next festival. */
+const Calendar = ({ date, season }) => (
+  <g stroke={INK} strokeWidth="2.5">
+    <path d="M818 588l-20 10h40z" fill="none" strokeWidth="2" />
+    <path d="M788 596h60v84h-60z" fill="#fff" />
+    <path d="M788 596h60v20h-60z" fill="#d42a1e" />
+    <path d="M791 683h54M793 686h50" strokeWidth="1.6" />
+    <g key={`${date.getTime()}${season}`} className="st-page">
+      <path d="M790 617h56v61h-56z" fill="#fff" stroke="none" />
+      <text x="818" y="611" className="st-mon">
+        {MONTHS[date.getUTCMonth()]}
+      </text>
+      <text x="818" y="660" className="st-date" fill={season ? '#d42a1e' : INK}>
+        {date.getUTCDate()}
+      </text>
+      <path d="M800 670h36" stroke={season ? '#d42a1e' : '#8b93a3'} strokeWidth="3" />
+    </g>
+  </g>
+);
+const MONTHS = ['JAN', 'FEB', 'MAC', 'APR', 'MEI', 'JUN', 'JUL', 'OGOS', 'SEP', 'OKT', 'NOV', 'DIS'];
+
 const Lantern = ({ x, i }) => (
   <g className="st-lan" style={{ '--i': i }} stroke={INK} strokeWidth="2.2">
     <path d={`M${x} 540v14`} />
@@ -219,7 +255,7 @@ const Lantern = ({ x, i }) => (
 );
 
 /* The shop in the middle. Its sign is the page's heading. */
-const Kopitiam = ({ pose, music }) => (
+const Kopitiam = ({ pose, music, calendar }) => (
   <g>
     <g stroke={INK} strokeWidth="2.5">
       <path d="M540 556h520v234H540z" fill="var(--room)" />
@@ -248,6 +284,7 @@ const Kopitiam = ({ pose, music }) => (
       <path d="M940 716v-28h30v28zM970 696h10l6-8M944 688h22l-4-8h-14z" fill="#c8ccd6" />
       <path className="st-steam" d="M893 680c-5-7 5-10 0-18M955 674c-5-7 5-10 0-18" fill="none" stroke="#fff7e6" strokeWidth="3" />
     </g>
+    {calendar}
     <Iz pose={pose} x={717} y={752} music={music} />
     {/* the radio on the counter */}
     <g transform="translate(988 674) scale(.42)" stroke={INK} strokeWidth="5" fill="none" className={music ? 'tuned' : undefined}>
@@ -265,11 +302,11 @@ const Kopitiam = ({ pose, music }) => (
   </g>
 );
 
-const Near = ({ pose, music }) => (
+const Near = ({ pose, music, calendar }) => (
   <g>
     <Facade x={-190} w={210} {...NB} wall="#f3b8c6" trim="#fff1de" shut="#4a6fc4" />
     <Facade x={20} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b">
-      <Home0 />
+      <Cinema />
     </Facade>
     <Facade x={1580} w={240} {...NB} wall="#f7cf8a" trim="#fff6e4" shut="#4ba392" />
     <Facade x={260} w={240} {...NB} wall="#f9c26b" trim="#fff1d8" shut="#2f8f86" n={3}>
@@ -284,11 +321,45 @@ const Near = ({ pose, music }) => (
     {/* the tall one */}
     <g>
       <Facade x={500} w={600} ridge={206} eave={256} up={430} open={548} wall="#f58f73" trim="#fff1de" shut="#2f7f86" n={7} winH={92}>
-        <Kopitiam pose={pose} music={music} />
+        <Kopitiam pose={pose} music={music} calendar={calendar} />
       </Facade>
       <path d="M700 258c0-16 14-18 24-20 2-32 32-54 76-54s74 22 76 54c10 2 24 4 24 20z" fill="#fff1de" stroke={INK} strokeWidth="3" />
       <path d="M738 252c2-32 26-54 62-54s60 22 62 54" fill="none" stroke="#f58f73" strokeWidth="5" />
     </g>
+  </g>
+);
+
+/* The cinema's own sign, the brightest thing on the street: a yellow box with bulbs that run around it. */
+const BULBS = [
+  ...range(12).map((i) => [28 + i * 20.4, 543]),
+  ...range(3).map((i) => [252.4, 559 + i * 16]),
+  ...range(12).map((i) => [252.4 - i * 20.4, 607]),
+  ...range(3).map((i) => [28, 591 - i * 16]),
+];
+const Marquee = () => (
+  <g>
+    <ellipse className="st-halo" cx="140" cy="576" rx="230" ry="130" fill="url(#st-glow)" />
+    <g stroke={INK} strokeWidth="3">
+      {/* the round part on top */}
+      <path d="M102 540c0-50 76-50 76 0z" fill="#e8412f" />
+      <circle cx="140" cy="524" r="13" fill="#fff7e6" strokeWidth="2.5" />
+      <path d="M136 517l11 7-11 7z" fill="#e8412f" strokeWidth="1.5" />
+      <path d="M16 532h248v86H16z" fill="#ffc53d" />
+      <path d="M40 554h200v42H40z" fill="#fff7e6" strokeWidth="2.5" />
+    </g>
+    <text x="140" y="588" className="st-sign st-2026">
+      My 2026
+    </text>
+    {BULBS.map(([x, y], i) => (
+      <circle key={i} className="st-bulb" style={{ '--i': i % 3 }} cx={x} cy={y} r="5" />
+    ))}
+  </g>
+);
+/* and the lights of a first night, which can be seen from the other end of the street */
+const Beams = () => (
+  <g className="st-beams">
+    <path d="M120 372L-30-560h250z" fill="url(#st-beam)" />
+    <path d="M190 372L40-560h250z" fill="url(#st-beam)" />
   </g>
 );
 
@@ -305,6 +376,44 @@ const Signs = () =>
       </text>
     </g>
   ));
+
+const Carpet = () => (
+  <g stroke={INK} strokeWidth="2.5">
+    <path d="M100 790h80l24 40H76z" fill="#d8344a" />
+    <path d="M108 790l-20 40M172 790l20 40" stroke="var(--amber)" strokeWidth="2.5" />
+    {[58, 222].map((x) => (
+      <g key={x}>
+        <path d={`M${x} 818v-42`} strokeWidth="7" />
+        <path d={`M${x} 818v-42`} stroke="#ffc53d" strokeWidth="3" />
+        <path d={`M${x - 10} 820h20`} strokeWidth="6" />
+        <circle cx={x} cy="773" r="5.5" fill="#ffc53d" />
+      </g>
+    ))}
+  </g>
+);
+
+/* The way up to the roof, for whoever has filled the kopi card: a hut on the roof with its light on. */
+const Hatch = () => (
+  <g className="st-hatch" stroke={INK} strokeWidth="2.5">
+    <circle cx="990" cy="204" r="78" fill="url(#st-glow)" stroke="none" />
+    <path d="M952 172h76v72h-76z" fill="#ffe0b0" />
+    <path d="M944 160h92v14h-92z" fill="#2f7f86" />
+    <path d="M974 188h32v56h-32z" fill="#ffd23f" />
+    <path d="M978 236h24M978 226h24M978 216h24M978 206h24" strokeWidth="1.8" opacity=".55" />
+    <path d="M1006 188l15 7v47l-15 2z" fill="#3f6f86" />
+    <path d="M1036 164c26 18 40 34 56 46M944 164c-30 26-52 34-74 34" fill="none" strokeWidth="1.8" />
+    {[
+      [1052, 175],
+      [1069, 190],
+      [1084, 203],
+      [926, 178],
+      [906, 190],
+      [885, 197],
+    ].map(([x, y]) => (
+      <circle key={x} cx={x} cy={y + 5} r="5" fill="#ffe08a" strokeWidth="1.8" />
+    ))}
+  </g>
+);
 
 const Scooter = () => (
   <g className="st-moto" stroke={INK} strokeWidth="3">
@@ -352,11 +461,16 @@ export const Cat = () => (
 );
 
 /* The cat is Oyen, who answers questions: this puts a real button and a speech bubble on the drawn one. */
-export const CatSpot = ({ at, depth = -28, up, onAsk }) => (
-  <Spot at={at} depth={depth} className={up ? 'st-pet up' : 'st-pet'} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
-    <span className="oy-b">Ask me</span>
-  </Spot>
-);
+export const CatSpot = ({ at, depth = -28, up, onAsk }) => {
+  useEffect(() => {
+    window.dispatchEvent(new Event('oyen')); // so that the one in the corner goes away (oyen/Corner.jsx)
+  }, []);
+  return (
+    <Spot at={at} depth={depth} className={up ? 'st-pet up' : 'st-pet'} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
+      <span className="oy-b">Ask me</span>
+    </Spot>
+  );
+};
 
 export const Front = ({ bare }) => (
   <g>
@@ -373,14 +487,14 @@ export const Front = ({ bare }) => (
     <Pot x={36} s={0.9} c="var(--aqua)" />
     <Pot x={1572} c="var(--pink)" />
     {/* street lamp and the name of the street */}
-    <g stroke={INK} strokeWidth="2.5">
+    <g transform="translate(1080 0)" stroke={INK} strokeWidth="2.5">
       <path d="M260 812V486M246 812h28" strokeWidth="9" />
       <path d="M260 810V488" stroke="#3d7a6d" strokeWidth="4" />
       <path d="M260 498c-4-22-20-26-40-22" fill="none" strokeWidth="6" />
       <path d="M208 476h26l-4 22h-18z" fill="var(--win)" />
       <path d="M204 470h34v7h-34z" fill="#3d7a6d" />
-      <path d="M184 568h84v28h-84z" fill="#1f6b4f" />
-      <text x="226" y="588" className="st-road">
+      <path d="M184 514h84v28h-84z" fill="#1f6b4f" />
+      <text x="226" y="534" className="st-road">
         Jalan IZ
       </text>
     </g>
@@ -407,16 +521,19 @@ export const Front = ({ bare }) => (
 
 const Lights = () => (
   <g className="st-lit">
-    <path d="M221 498l-74 320h148z" fill="url(#st-cone)" />
-    <circle cx="221" cy="488" r="46" fill="url(#st-glow)" />
+    <path d="M1301 498l-74 320h148z" fill="url(#st-cone)" />
+    <circle cx="1301" cy="488" r="46" fill="url(#st-glow)" />
     <ellipse cx="800" cy="668" rx="330" ry="170" fill="url(#st-glow)" opacity=".5" />
     <ellipse cx="800" cy="806" rx="330" ry="44" fill="url(#st-glow)" opacity=".8" />
-    {[380, 1220, 1460].map((x) => (
+    {[140, 380, 1220, 1460].map((x) => (
       <g key={x}>
         <ellipse cx={x} cy="700" rx="130" ry="120" fill="url(#st-glow)" opacity=".55" />
         <ellipse cx={x} cy="806" rx="130" ry="30" fill="url(#st-glow)" opacity=".7" />
       </g>
     ))}
+    {/* the screen lights up the pavement in front of the cinema */}
+    <ellipse cx="140" cy="690" rx="150" ry="150" fill="url(#st-glow)" />
+    <ellipse cx="140" cy="810" rx="190" ry="40" fill="url(#st-glow)" />
     {[590, 700, 900, 1010].map((x) => (
       <circle key={x} cx={x} cy="566" r="42" fill="url(#st-glow)" />
     ))}
@@ -425,7 +542,7 @@ const Lights = () => (
 
 /* On a narrow window the street is wider than the screen. This starts it at the middle shop, says which way there is more
    to see, and rocks it once so that it is clear it can be swiped. */
-const usePan = () => {
+export const usePan = () => {
   const pan = useRef(null);
   const [more, setMore] = useState([false, false]);
   useLayoutEffect(() => {
@@ -474,6 +591,9 @@ const VIEW = [0, 0, 1600, 900];
 // What he does at the table: hello first, then mostly work.
 const DAY = ['wave', 'type', 'kopi', 'type', 'stretch', 'type', 'game', 'lift', 'read'];
 
+// The sound a festival arrives with. The others turn a page.
+const CHEER = { cny: 'drums', newyear: 'firework' };
+
 const hands = (min) => [((min / 60) % 12) * 30, (min % 60) * 6];
 const clock = (min) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`;
 
@@ -496,14 +616,34 @@ const Street = ({ name, onAsk }) => {
     setTimeout(() => navigate(to), 430);
   };
   const { min, turn, next, live, phase } = usePhase();
+  const cal = useSeason();
+  const { season } = cal;
+  const year = new Date(cal.date.getTime() + 3 * 86_400_000).getUTCFullYear();
+  const dress = (part) =>
+    season && (
+      <Suspense fallback={null}>
+        <Festive season={season} part={part} year={year} />
+      </Suspense>
+    );
+  // Whatever the visitor has turned by hand, in words. Nothing means the street is as it is in Kuala Lumpur.
+  const w = useWeather();
+  const turned = [!live && phase, !w.live && w.word, !cal.live && cal.name].filter(Boolean).join(', ');
+  const now = () => {
+    play('page');
+    resetPhase();
+    resetSeason();
+    resetWeather();
+  };
   const [h, m] = hands(min);
   const [pose, , setPose] = usePastime(DAY, 7000);
   const music = useRadio() === 'playing';
   const [pan, [left, right], go] = usePan();
+  const roof = useStamps().full;
+  const [fresh] = useState(() => remembered('iz-wrapped') !== '1');
   return (
     <div className={`st-w ${phase}`}>
     <div className="st-pan" ref={pan}>
-    <Scene view={VIEW} className="st">
+    <Scene view={VIEW} air="out" className={`st in-${season}`}>
       {(box) => (
         <>
           <div className="sky" aria-hidden="true">
@@ -524,6 +664,12 @@ const Street = ({ name, onAsk }) => {
                 <stop offset="0" stopColor="#ffd98a" stopOpacity=".85" />
                 <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
               </radialGradient>
+              <linearGradient id="st-beam" gradientUnits="userSpaceOnUse" x1="0" y1="372" x2="0" y2="-560">
+                <stop offset="0" stopColor="#fff3c4" stopOpacity=".8" />
+                <stop offset=".7" stopColor="#fff3c4" stopOpacity=".16" />
+                <stop offset="1" stopColor="#fff3c4" stopOpacity="0" />
+              </linearGradient>
+              <BoltDefs />
             </defs>
             <g className="st-stars" fill="#fff7e6">
               {range(60).map((i) => (
@@ -540,7 +686,16 @@ const Street = ({ name, onAsk }) => {
               <path d="M1330 150a20 20 0 0 1 34-14 30 30 0 0 1 56 4 20 20 0 0 1 24 20h-124a12 12 0 0 1 10-10z" />
               <path d="M800 124a14 14 0 0 1 24-10 22 22 0 0 1 40 3 15 15 0 0 1 18 15h-90a9 9 0 0 1 8-8z" />
             </g>
+            {w.wet && (
+              <g className="st-clouds more" fill="#fff">
+                <path d="M330 118a34 34 0 0 1 58-26 50 50 0 0 1 92 6 36 36 0 0 1 42 34H316a20 20 0 0 1 14-14z" />
+                <path d="M930 104a38 38 0 0 1 66-28 56 56 0 0 1 102 8 40 40 0 0 1 48 36H914a22 22 0 0 1 16-16z" />
+                <path d="M590 88a26 26 0 0 1 44-20 38 38 0 0 1 70 5 28 28 0 0 1 33 26H579a15 15 0 0 1 11-11z" />
+              </g>
+            )}
+            {w.sky === 'storm' && <Bolt />}
           </Layer>
+          {dress('sky')}
           <Layer box={box} depth={-9} className="rise r1">
             <Far />
           </Layer>
@@ -549,9 +704,10 @@ const Street = ({ name, onAsk }) => {
           </Layer>
           <Layer box={box} depth={-14} className="rise r2">
             <Train />
+            <Beams />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
-            <Near pose={pose} music={music} />
+            <Near pose={pose} music={music} calendar={<Calendar date={cal.date} season={season} />} />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
             {[590, 700, 900, 1010].map((x, i) => (
@@ -564,54 +720,120 @@ const Street = ({ name, onAsk }) => {
               <path d="M0 0v-17" strokeWidth="2.5" className="st-hand" style={{ rotate: `${m}deg` }} />
             </g>
           </Layer>
+          <Layer box={box} depth={-20} className="rise r3 st-near">
+            {dress('wall')}
+          </Layer>
+          {roof && (
+            <Layer box={box} depth={-20} className="rise r4">
+              <Hatch />
+            </Layer>
+          )}
           <Layer box={box} depth={-20} className="rise r3">
             <Signs />
+            <Marquee />
+            {dress('light')}
           </Layer>
           <Layer box={box} depth={-28} className="rise r4 st-front">
             <Front />
+            <Carpet />
+            {w.wet && <Puddles />}
+            {dress('floor')}
+            <Stand wet={w.wet} />
             <Cat />
+            {dress('wear')}
+            {w.wet && <Umbrella />}
             <Scooter />
+            {w.wet && <Cover />}
           </Layer>
           <Layer box={box} depth={-24} className="rise r4">
             <Lights />
           </Layer>
+          <Layer box={box} depth={-28} className="rise r4">
+            {w.wet && <Drips />}
+            {dress('flames')}
+            {dress('over')}
+          </Layer>
+          <Rain />
 
                         <Spot as="div" at={[516, 436, 568, 106]} depth={-20} className="st-name">
                 <h1>{name}</h1>
               </Spot>
               {[
+                ['/wrapped', 'My 2026, wrapped', 140],
                 ['/work', 'Work', 380],
                 ['/blog', 'Writing', 1220],
                 ['/about', 'About', 1460],
               ].map(([to, label, x]) => (
                 <Spot key={to} as={Link} to={to} at={[x - 116, 372, 232, 418]} depth={-20} className="st-door" aria-label={label} onClick={(e) => walk(e, to, x)}>
-                  <span>Walk in</span>
+                  <span>{to === '/wrapped' ? 'My year, wrapped' : 'Walk in'}</span>
                 </Spot>
               ))}
               <Spot at={[772, 196, 56, 56]} depth={-20} className="st-clock" onClick={() => {
                 play(next);
                 turn();
               }} aria-label={`Turn the clock to ${next}`} />
+              <Spot
+                at={[788, 594, 60, 92]}
+                depth={-20}
+                className="st-cal"
+                onClick={() => {
+                  play(CHEER[cal.next.id] ?? 'page');
+                  cal.turn();
+                }}
+                aria-label={`Turn the calendar to ${cal.next.name}`}
+              >
+                <span>{cal.next.name}</span>
+              </Spot>
+              <Spot
+                at={[588, 714, 56, 100]}
+                depth={-28}
+                className="st-umb"
+                onClick={() => {
+                  play(w.wet ? 'latch' : 'rain');
+                  w.turn();
+                }}
+                aria-label={w.wet ? 'Stop the rain' : 'Make it rain'}
+              >
+                <span>{w.wet ? 'Stop the rain' : 'Make it rain'}</span>
+              </Spot>
               <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen" onPointerEnter={() => setPose('wave')} onFocus={() => setPose('wave')}>
                 <span>That’s me</span>
               </Spot>
+              {roof && (
+                <Spot as={Link} to="/roof" at={[944, 158, 92, 88]} depth={-20} className="st-up" onClick={() => play('door')}>
+                  <span>Up to the roof</span>
+                </Spot>
+              )}
               <CatSpot at={[898, 748, 98, 66]} onAsk={onAsk} />
               <Spot as="a" href="#things" at={[994, 730, 72, 80]} depth={-28} className="st-in" aria-label="Come in: things I love" />
         </>
       )}
     </Scene>
     </div>
-      <button type="button" className={`st-go l ${left ? '' : 'off'}`} disabled={!left} onClick={() => go(-1)} aria-label="Walk left, to Work">
+      <button type="button" className={`st-go l ${left ? '' : 'off'}`} disabled={!left} onClick={() => go(-1)} aria-label="Walk left, to Work and my 2026">
         <ChevronLeft size={22} aria-hidden="true" />
+        {fresh && <b aria-hidden="true">My 2026</b>}
       </button>
       <button type="button" className={`st-go r ${right ? '' : 'off'}`} disabled={!right} onClick={() => go(1)} aria-label="Walk right, to Writing and About">
         <ChevronRight size={22} aria-hidden="true" />
       </button>
               <StreetRadio />
+              <StampButton className="st-stamps" up />
               <div className="st-bar">
-                <SoundButton />
+                <SoundButton ask={w.sky === 'storm' ? 'Hear the storm' : w.wet ? 'Hear the rain' : null} />
                 <StillButton />
-                <p>{live ? `${clock(min)} in Kuala Lumpur` : `${phase[0].toUpperCase()}${phase.slice(1)} on Jalan IZ`}</p>
+                {turned ? (
+                  <button type="button" onClick={now} aria-label={`${turned} on Jalan IZ. Back to now, in Kuala Lumpur`}>
+                    {turned[0].toUpperCase() + turned.slice(1)}{' '}
+                    <span className="st-long">on Jalan IZ</span> <RotateCcw width="14" height="14" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <p>
+                    {[clock(min), w.known && `${w.temp}°`, w.known && w.now].filter(Boolean).join(', ')} in{' '}
+                    <span className="st-long">Kuala Lumpur</span>
+                    <span className="st-short">KL</span>
+                  </p>
+                )}
               </div>
     </div>
   );

@@ -3,6 +3,7 @@
 .scene{position:relative;overflow:hidden;container-type:size;isolation:isolate;--px:0;--sy:0;background:#a9def2}
 .scene > *{--u:max(100cqw / var(--vw),100cqh / var(--vh))}
 .ly{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ly,.spot{transform:translate3d(calc(var(--px) * var(--d) * 1px),calc(var(--sy) * var(--d) * 1px),0);transition:transform .35s ease-out,filter 1.2s}
 .spot{position:absolute;left:calc(50% + (var(--x) - var(--cx)) * var(--u));top:calc(50% + (var(--y) - var(--cy)) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
 
@@ -61,9 +62,38 @@
 }
 .scene.walk{animation:st-walk .5s cubic-bezier(.6,0,.9,.6) both}
 @keyframes st-walk{to{transform:scale(3.2);opacity:0}}
+/* the cinema: bulbs that run around the sign, and two lights in the sky from dusk on */
+.st-sign.st-2026{fill:#c2261a}
+.st-bulb{fill:#fff7e6;stroke:var(--night);stroke-width:2}
+.st-halo{opacity:calc(.5 + var(--lit) * .5)}
+.live .st-bulb{animation:st-bulb 1.2s linear calc(var(--i) * -.4s) infinite}
+@keyframes st-bulb{0%,30%{fill:#fff}38%,92%{fill:#e08a2c}}
+.live .st-halo{animation:st-halo 2.4s ease-in-out infinite alternate}
+@keyframes st-halo{from{transform:scale(.94)}to{transform:scale(1.08)}}
+.st-halo{transform-box:fill-box;transform-origin:50% 50%}
+.st-beams{opacity:calc(var(--lit) * .55);transition:opacity 1.2s}
+.wet .st-beams{opacity:calc(var(--lit) * .35)}
+.st-beams path{transform-origin:150px 372px;transform:rotate(12deg)}
+.st-beams path:nth-child(2){transform-origin:190px 372px;transform:rotate(56deg)}
+.live .st-beams path{animation:st-beam 9s ease-in-out infinite alternate;--a:-6deg;--b:34deg}
+.live .st-beams path:nth-child(2){animation-duration:11s;--a:72deg;--b:38deg}
+@keyframes st-beam{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+/* on a phone the cinema is around the corner, so the arrow says what is there until it has been seen */
+.st-go b{position:absolute;left:4px;top:86px;padding:8px 11px;border:2px solid var(--night);border-radius:4px 12px 12px;background:#ffc53d;color:var(--night);font:700 14px/1 var(--body);white-space:nowrap}
+.st-go b::after{content:'';position:absolute;inset:-2px;border-radius:inherit;box-shadow:0 0 0 0 #ffd86b;animation:st-tag 2.2s ease-out 1s infinite}
+@keyframes st-tag{0%{box-shadow:0 0 0 0 rgb(255 216 107/.9)}70%,100%{box-shadow:0 0 0 14px rgb(255 216 107/0)}}
+@media (prefers-reduced-motion:reduce){.st-go b::after{animation:none}}
+/* the way up to the roof */
+.st-hatch{transform-box:fill-box;transform-origin:50% 100%;animation:st-hatch .6s .6s cubic-bezier(.34,1.5,.64,1) backwards}
+@keyframes st-hatch{from{opacity:0;transform:translateY(40px)}}
 .st-sign{font:700 38px/1 var(--display);fill:#fff7e6;stroke:none;text-anchor:middle;letter-spacing:.01em}
 .st-road{font:600 17px/1 var(--body);fill:#fff;text-anchor:middle;stroke:none}
 .st-chalk{font:700 17px/1 var(--display);fill:#fff7e6;text-anchor:middle;stroke:none}
+.st-mon{font:700 14px/1 var(--display);fill:#fff;text-anchor:middle;stroke:none;letter-spacing:.06em}
+.st-date{font:700 42px/1 var(--display);text-anchor:middle;stroke:none}
+.st-page{transform-box:fill-box;transform-origin:50% 0;animation:st-page .45s cubic-bezier(.3,.7,.3,1)}
+@keyframes st-page{from{opacity:0;transform:perspective(200px) rotateX(70deg)}}
+.st-cal:hover{background:rgb(255 210 63/.35)}
 .spot.st-name{display:grid;align-content:center;justify-items:center;text-align:center;color:#ffe9b8;pointer-events:none;background:var(--sign);border:calc(3 * var(--u)) solid var(--night);outline:calc(3 * var(--u)) solid var(--amber);outline-offset:calc(-14 * var(--u))}
 .st-name h1{font-size:calc(74 * var(--u))!important;line-height:.9!important;letter-spacing:-.01em!important;white-space:nowrap}
 .night .st-name h1,.dusk .st-name h1{color:#fff2c4;text-shadow:0 0 .08em #ffcf5a,0 0 .28em #ff9d3c,0 0 .6em rgba(255,120,60,.7)}
@@ -72,7 +102,24 @@
 .st-bar > *{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:rgb(20 17 15/.78);padding:0 12px;border-radius:99px}
 .st-bar button{position:relative;cursor:pointer}
 @media (max-width:639px){.st-bar .still{width:40px;justify-content:center;padding:0}.st-bar .still span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-.st-bar button::after{content:'';position:absolute;inset:-6px 0}
+.snd-ask{display:none}
+@media (max-width:639px){
+  .snd-ask{position:absolute;top:44px;left:50%;display:block;translate:-50% 0;padding:9px 12px;border:2px solid var(--night);border-radius:12px;background:#fff;color:var(--night);font:600 14px/1 var(--body);white-space:nowrap;animation:snd-ask 7s 1s both}
+  .snd-ask::before{content:'';position:absolute;top:-7px;left:50%;width:10px;height:10px;margin-left:-6px;border:2px solid var(--night);border-width:2px 0 0 2px;background:#fff;rotate:45deg}
+}
+@keyframes snd-ask{0%{opacity:0;transform:translateY(-6px);visibility:visible}5%,94%{opacity:1;transform:none;visibility:visible}100%{opacity:0;visibility:hidden}}
+.st-short{display:none}
+@media (max-width:639px){.st-long{display:none}.st-short{display:inline}}
+
+/* the kopi card, in the other corner */
+.st-stamps{position:absolute;left:max(16px,env(safe-area-inset-left));top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;background:var(--cream);color:var(--night);border:2px solid var(--night);font:600 14px/1 var(--body);cursor:pointer;transition:transform .2s cubic-bezier(.34,1.5,.64,1)}
+.st-stamps::after{content:'';position:absolute;inset:-7px 0}
+.st-stamps:hover{transform:rotate(-2deg) scale(1.04)}
+.st-stamps:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
+a.st-stamps{background:var(--amber);text-decoration:none!important}
+/* on a phone it stands on the road, above the radio */
+@media (max-width:639px){.st-stamps{left:16px;top:auto;bottom:92px}}
+.st-bar button::after{content:'';position:absolute;inset:-6px -2px}
 .st-bar button:hover{background:rgb(20 17 15)}
 .st-bar button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
 

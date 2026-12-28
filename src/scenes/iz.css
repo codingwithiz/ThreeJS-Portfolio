@@ -1,6 +1,6 @@
 /* Ing Zhen in the drawings (Iz.jsx). The body is moved by the script; what they are holding is shown here. */
 .iz-p,.iz-band,.iz-cans,.iz-sweat,.iz-notes{opacity:0;transition:opacity .22s}
-.iz-kopi .iz-cup,.iz-eat .iz-sticks,.iz-game .iz-phone,.iz-smash :is(.iz-racket,.iz-shut,.iz-band),.iz-read .iz-book,.iz-lift :is(.iz-bar,.iz-band),.iz-fix .iz-tool,.iz-peace .iz-v,.iz-music .iz-cans,.iz-phones .iz-cans{opacity:1}
+.iz-kopi .iz-cup,.iz-eat .iz-sticks,.iz-game .iz-phone,.iz-smash :is(.iz-racket,.iz-shut,.iz-band),:is(.iz-ready,.iz-swing) :is(.iz-racket,.iz-band),.iz-read .iz-book,.iz-lift :is(.iz-bar,.iz-band),.iz-fix .iz-tool,.iz-peace .iz-v,.iz-music .iz-cans,.iz-phones .iz-cans{opacity:1}
 .iz-blink,.iz-page{transform-box:fill-box;transform-origin:50% 50%}
 .iz-page{transform-origin:0 100%;opacity:0}
 .live .iz-blink{animation:st-blink 5s infinite}
