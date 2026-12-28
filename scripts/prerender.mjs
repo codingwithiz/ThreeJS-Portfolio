@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import process from 'node:process';
 
-import { renderOgCard } from './lib/og.mjs';
+import { renderOgCard, renderYearCard } from './lib/og.mjs';
 import { postStatic, indexStatic, shopStatic } from './lib/post-static.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,7 +55,14 @@ const STATIC_NAV = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<nav cl
 
 // Swap the home page's static hero for this page's own heading, so the first paint
 // (and what a crawler reads) matches the URL.
-function patchStatic(html, { label, heading, text, card, post, posts }) {
+function patchStatic(html, { label, heading, text, card, post, posts, bare }) {
+  // The Wrapped fills the screen, so its first paint has no bar either.
+  if (bare)
+    return html.replace(
+      /<!--static-->[\s\S]*?<!--\/static-->/,
+      () =>
+        `<!--static--><main><div style="position:fixed;inset:0;display:grid;place-content:center;gap:12px;padding:24px;text-align:center;background:var(--amber);color:var(--night)"><h1 style="font:700 56px/1 var(--display);letter-spacing:-.03em">${esc(heading)}</h1><p style="font-size:20px">${esc(text)}</p></div></main><!--/static-->`,
+    );
   // A post opens as the whole article, the blog as its full list (scripts/lib/post-static.mjs mirrors the pages).
   const page = post ? postStatic(post) : posts ? indexStatic(posts) : card ? '' : shopStatic(heading, text);
   if (page) return html.replace(/<!--static-->[\s\S]*?<!--\/static-->/, () => `<!--static--><div class="proto">${STATIC_NAV}<main>${page}</main></div><!--/static-->`);
@@ -199,7 +206,34 @@ async function run() {
     console.log('  ✓ /' + p.path);
   }
 
-  // 5. Case studies: /work/<slug>.
+  // 5. The year, with its own share pictures, and the rally.
+  const { YEAR, slides, total } = await import('../src/content/wrapped.js');
+  const address = `${SITE.replace(/^https?:\/\//, '')}/wrapped`;
+  const year = `wrapped-${YEAR}`;
+  writeFileSync(join(ogDir, `${year}.png`), await renderYearCard({ year: YEAR, rows: total, address }));
+  writeFileSync(join(ogDir, `${year}-story.png`), await renderYearCard({ year: YEAR, rows: total, address, story: true }));
+  for (const p of [
+    {
+      path: 'wrapped',
+      title: `My ${YEAR}, wrapped — Ing Zhen Lee`,
+      description: `${slides[0].line} The year of Ing Zhen Lee, in ${slides.length + 1} cards.`,
+      image: `${SITE}/og/${year}.png`,
+      page: { bare: true, heading: slides[0].big, text: slides[0].line },
+    },
+    {
+      path: 'rally',
+      title: 'Badminton with Ing Zhen Lee',
+      description: 'A 20-second badminton rally against Ing Zhen, in the lane behind the shophouses.',
+      image: `${SITE}/og/street.jpg`,
+      page: { bare: true, heading: 'Badminton with Ing Zhen', text: '20 seconds. Hit the shuttle when the ring closes.' },
+    },
+  ]) {
+    mkdirSync(join(DIST, p.path), { recursive: true });
+    writeFileSync(join(DIST, p.path, 'index.html'), patchHead(template, { ...p, url: `${SITE}/${p.path}` }));
+    console.log('  ✓ /' + p.path);
+  }
+
+  // 6. Case studies: /work/<slug>.
   for (const s of systems) {
     const image = `${SITE}/og/work-${s.slug}.png`;
     writeFileSync(
@@ -222,7 +256,7 @@ async function run() {
     console.log('  ✓ /work/' + s.slug);
   }
 
-  console.log(`\n✅ Prerendered ${posts.length} post + ${pages.length + systems.length} other page(s) → dist/`);
+  console.log(`\n✅ Prerendered ${posts.length} post + ${pages.length + systems.length + 2} other page(s) → dist/`);
 }
 
 run().catch((e) => {

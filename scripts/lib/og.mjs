@@ -71,3 +71,57 @@ export async function renderOgCard(opts) {
   const svg = await satori(card(opts), { width: 1200, height: 630, fonts: FONTS });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
 }
+
+/* The year in one picture, from src/content/wrapped.js: 1080 by 1920 for a story, or 1200 by 630 for a link. */
+const FACE = `data:image/svg+xml;base64,${readFileSync(join(ROOT, 'public', 'iz.svg')).toString('base64')}`;
+function yearCard({ year, rows, address, story }) {
+  const line = { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: `3px solid ${NIGHT}` };
+  const list = h(
+    'div',
+    { style: { display: 'flex', flexDirection: 'column', width: story ? '100%' : '600px', borderTop: `6px solid ${NIGHT}` } },
+    ...rows.map(([k, v]) =>
+      h(
+        'div',
+        { style: { ...line, padding: story ? '21px 0' : '10px 0' } },
+        h('div', { style: { display: 'flex', fontSize: story ? '40px' : '24px' } }, k),
+        h('div', { style: { display: 'flex', fontFamily: 'Bricolage', fontWeight: 700, fontSize: story ? '50px' : '29px' } }, v),
+      ),
+    ),
+  );
+  const face = h('img', { src: FACE, width: story ? 380 : 190, height: story ? 380 : 190 });
+  const name = h('div', { style: { display: 'flex', fontSize: story ? '40px' : '26px', fontWeight: 600 } }, 'Ing Zhen Lee');
+  const title = h(
+    'div',
+    { style: { display: 'flex', fontFamily: 'Bricolage', fontWeight: 700, fontSize: story ? '190px' : '92px', lineHeight: 1, letterSpacing: '-0.03em' } },
+    `My ${year}`,
+  );
+  const link = h('div', { style: { display: 'flex', fontSize: story ? '34px' : '22px', fontWeight: 600 } }, address);
+  const page = {
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    backgroundColor: '#FFD23F',
+    color: NIGHT,
+    fontFamily: 'Inter',
+  };
+  if (!story) {
+    return h(
+      'div',
+      { style: { ...page, justifyContent: 'space-between', alignItems: 'center', padding: '56px 64px' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', gap: '18px' } }, face, name, title, link),
+      list,
+    );
+  }
+  return h(
+    'div',
+    { style: { ...page, flexDirection: 'column', padding: '150px 80px 130px', justifyContent: 'space-between' } },
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } }, name, title),
+    list,
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '34px' } }, face, link),
+  );
+}
+export async function renderYearCard(opts) {
+  const [width, height] = opts.story ? [1080, 1920] : [1200, 630];
+  const svg = await satori(yearCard(opts), { width, height, fonts: FONTS });
+  return new Resvg(svg, { fitTo: { mode: 'width', value: width } }).render().asPng();
+}

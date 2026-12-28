@@ -198,13 +198,21 @@ const Studio = () => (
   </g>
 );
 
-/* The plain house at the end */
-const Home0 = () => (
+/* 2026: a small cinema, which plays my year */
+const Cinema = () => (
   <g stroke={INK} strokeWidth="2.5">
-    {range(6).map((i) => (
-      <path key={i} d={`M${46 + i * 31} 626h31v164h-31z`} fill={i % 2 ? '#3f8f80' : '#4ba392'} />
-    ))}
-    <path d={range(6).map((i) => `M${52 + i * 31} 640h19v52h-19zM${52 + i * 31} 706h19v70h-19z`).join('')} fill="none" strokeWidth="1.8" />
+    <path d="M36 612h208v178H36z" fill="#3a1f33" />
+    {/* the screen */}
+    <path d="M78 640h124v84H78z" fill="#fff7e6" />
+    <circle cx="140" cy="682" r="24" fill="var(--clay)" />
+    <path d="M132 669l22 13-22 13z" fill="#fff7e6" />
+    {/* the curtains */}
+    <path d="M36 612h50c-4 60-14 118-30 178H36zM244 612h-50c4 60 14 118 30 178h20z" fill="#c2304a" />
+    <path d="M52 612c2 60-2 120-10 178M70 612c0 60-6 110-18 160M228 612c-2 60 2 120 10 178M210 612c0 60 6 110 18 160" fill="none" strokeWidth="1.8" />
+    <path d="M36 612h208v16c-17 14-35 14-52 0-17 14-35 14-52 0-17 14-35 14-52 0-17 14-35 14-52 0z" fill="#e8506a" />
+    {/* two rows of heads */}
+    <path d="M70 790v-20c0-14 24-14 24 0v20zM108 790v-20c0-14 24-14 24 0v20zM148 790v-20c0-14 24-14 24 0v20zM186 790v-20c0-14 24-14 24 0v20z" fill={INK} />
+    <path d={range(9).map((i) => `M${46 + i * 23.5} 606h.1`).join('')} stroke="var(--amber)" strokeWidth="7" className="st-lamps" />
     {/* washing */}
     <path d="M36 474h208" strokeWidth="2" />
     <g className="st-wash">
@@ -298,7 +306,7 @@ const Near = ({ pose, music, calendar }) => (
   <g>
     <Facade x={-190} w={210} {...NB} wall="#f3b8c6" trim="#fff1de" shut="#4a6fc4" />
     <Facade x={20} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b">
-      <Home0 />
+      <Cinema />
     </Facade>
     <Facade x={1580} w={240} {...NB} wall="#f7cf8a" trim="#fff6e4" shut="#4ba392" />
     <Facade x={260} w={240} {...NB} wall="#f9c26b" trim="#fff1d8" shut="#2f8f86" n={3}>
@@ -323,6 +331,7 @@ const Near = ({ pose, music, calendar }) => (
 
 const Signs = () =>
   [
+    [140, '2026', '#1f6b4f'],
     [380, 'Work', '#b8402a'],
     [1220, 'Writing', '#1d5a86'],
     [1460, 'About', '#5a3d9e'],
@@ -413,8 +422,8 @@ export const Front = ({ bare }) => (
       <path d="M260 498c-4-22-20-26-40-22" fill="none" strokeWidth="6" />
       <path d="M208 476h26l-4 22h-18z" fill="var(--win)" />
       <path d="M204 470h34v7h-34z" fill="#3d7a6d" />
-      <path d="M184 568h84v28h-84z" fill="#1f6b4f" />
-      <text x="226" y="588" className="st-road">
+      <path d="M184 514h84v28h-84z" fill="#1f6b4f" />
+      <text x="226" y="534" className="st-road">
         Jalan IZ
       </text>
     </g>
@@ -445,7 +454,7 @@ const Lights = () => (
     <circle cx="221" cy="488" r="46" fill="url(#st-glow)" />
     <ellipse cx="800" cy="668" rx="330" ry="170" fill="url(#st-glow)" opacity=".5" />
     <ellipse cx="800" cy="806" rx="330" ry="44" fill="url(#st-glow)" opacity=".8" />
-    {[380, 1220, 1460].map((x) => (
+    {[140, 380, 1220, 1460].map((x) => (
       <g key={x}>
         <ellipse cx={x} cy="700" rx="130" ry="120" fill="url(#st-glow)" opacity=".55" />
         <ellipse cx={x} cy="806" rx="130" ry="30" fill="url(#st-glow)" opacity=".7" />
@@ -661,12 +670,13 @@ const Street = ({ name, onAsk }) => {
                 <h1>{name}</h1>
               </Spot>
               {[
+                ['/wrapped', 'My 2026, wrapped', 140],
                 ['/work', 'Work', 380],
                 ['/blog', 'Writing', 1220],
                 ['/about', 'About', 1460],
               ].map(([to, label, x]) => (
                 <Spot key={to} as={Link} to={to} at={[x - 116, 372, 232, 418]} depth={-20} className="st-door" aria-label={label} onClick={(e) => walk(e, to, x)}>
-                  <span>Walk in</span>
+                  <span>{to === '/wrapped' ? 'My year, wrapped' : 'Walk in'}</span>
                 </Spot>
               ))}
               <Spot at={[772, 196, 56, 56]} depth={-20} className="st-clock" onClick={() => {
@@ -706,7 +716,7 @@ const Street = ({ name, onAsk }) => {
       )}
     </Scene>
     </div>
-      <button type="button" className={`st-go l ${left ? '' : 'off'}`} disabled={!left} onClick={() => go(-1)} aria-label="Walk left, to Work">
+      <button type="button" className={`st-go l ${left ? '' : 'off'}`} disabled={!left} onClick={() => go(-1)} aria-label="Walk left, to Work and my 2026">
         <ChevronLeft size={22} aria-hidden="true" />
       </button>
       <button type="button" className={`st-go r ${right ? '' : 'off'}`} disabled={!right} onClick={() => go(1)} aria-label="Walk right, to Writing and About">

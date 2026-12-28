@@ -56,6 +56,7 @@ export const POSES = {
     const up = hold(t, 4, 0.05, 0.25, 0.7, 0.92);
     return { lx: -22 - 22 * up, ly: -6 - 106 * up, rx: 22 + 22 * up, ry: -6 - 110 * up, le: 1 - 2 * up, re: 1 - 2 * up, lid: up, by: -5 * up, hr: -5 * up, m: 4 - 9 * up };
   },
+  cheer: (t) => ({ lx: -46 + 3 * wave(t, 0.7), ly: -112, rx: 46 + 3 * wave(t, 0.7), ry: -114, le: -1, re: -1, by: -7 * Math.abs(wave(t, 0.9)), hr: 3 * wave(t, 1.4), hy: -1, m: 9 }),
   fix: (t) => ({ lx: 34, ly: -30, rx: 66 + 4 * wave(t, 0.5), ry: -40 + 4 * cos((t / 0.5) * 2 * PI), ex: 2.4, ey: 0.8, hr: 5, hx: 3, m: 4.5 }),
   stand: (t) => ({ lx: -40, ly: -2, rx: 40, ry: -2, le: 0.8, re: 0.8, by: 0.8 * wave(t, 3), m: 6 }),
   peace: (t) => ({ lx: -40, ly: -4, le: 0.8, rx: 47, ry: -74, re: 0.6, hr: 7 + wave(t, 2.2), hx: 2, m: 8 }),

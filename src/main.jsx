@@ -18,6 +18,7 @@ import './live/table.css';
 // Blog pages (and the markdown renderer) load only when visited
 const BlogIndex = lazy(() => import('./pages/BlogIndex.jsx'));
 const Post = lazy(() => import('./pages/Post.jsx'));
+const Wrapped = lazy(() => import('./pages/Wrapped.jsx'));
 const Roof = lazy(() => import('./pages/Roof.jsx'));
 
 // While a lazy page loads on the first visit, keep showing the prerendered copy of that page (index.html's
@@ -51,6 +52,15 @@ function mount() {
       <StrictMode>
         <BrowserRouter>
           <Routes>
+            {/* fills the screen by itself, without the bar and the footer */}
+            <Route
+              path="/wrapped"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <Wrapped />
+                </Suspense>
+              }
+            />
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />
               <Route
