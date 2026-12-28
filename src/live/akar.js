@@ -72,7 +72,7 @@ import { defMachine } from './core.js';
         API.say(plan.hold < amount - plan.loan ? `The wallet may hold ${rm(L.WALLET_CAP)} at most. The rest goes down to the vault.` : 'It all fits in the wallet.');
         await pour(amount, plan);
       }
-      em.textContent = reply[i]; li.className = 'ok'; popIn(em, { duration: 220 }); API.work(1, 'tool calls'); await sleep(200);
+      em.textContent = reply[i]; li.className = 'ok'; popIn(em, { duration: 220 }); await sleep(200);
     }
     const bits = [plan.hold && `${rm(plan.hold)} stays in your wallet`, plan.vault && `${rm(plan.vault)} goes to your vault`, plan.loan && `${rm(plan.loan)} repays your loan`].filter(Boolean);
     ui.msg.hidden = false; fadeUp(ui.msg);
@@ -133,6 +133,7 @@ import { defMachine } from './core.js';
         msg: $('.ak-msg', b), msgT: $('.ak-msgt', b), win: $('.ak-win', b), winT: $('.ak-wint', b), dots: $('.ak-dots', b), freeze: $('.ak-freeze', b),
         dial: $('.ak-dial', b), n: $('.ak-n', b), tier: $('.ak-tier', b), tiers: $$('.ak-tiers span', b), rows: $$('.ak-row', b), sum: $('.ak-sum', b) };
       ['hold', 'vault', 'loan'].forEach(k => { ui.pot[k] = $('.p-' + k, b); });
+      lw = 0; // this board is new, so nothing is drawn on it yet
       fresh(); roots();
       RO(roots).observe(ui.svg);
       $$('.ak-amt', b).forEach(x => x.addEventListener('click', () => api.act(() => income(+x.dataset.a, false))));

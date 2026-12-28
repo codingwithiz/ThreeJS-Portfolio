@@ -50,22 +50,39 @@ const Contact = () => {
       {alert.show && <Alert {...alert} />}
 
       <div className="sec-h">
-        <p className="lb">Open to {profile.openTo}</p>
         <h2>Contact</h2>
-        <p className="sec-l">If you have manual work that should not be manual, or a role where that is the job, write to me.</p>
+        <p className="sec-l">
+          I’m open to {profile.openTo}. If you have manual work that should not be manual, write to me too.
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="ct">
         <label>
-          <span className="lb">Name</span>
-          <input type="text" name="name" value={form.name} onChange={handleChange} required autoComplete="name" className="fld" />
+          <span>Name</span>
+          <input
+            type="text"
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            required
+            autoComplete="name"
+            className="fld"
+          />
         </label>
         <label>
-          <span className="lb">Email</span>
-          <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" className="fld" />
+          <span>Email</span>
+          <input
+            type="email"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            autoComplete="email"
+            className="fld"
+          />
         </label>
         <label>
-          <span className="lb">Message</span>
+          <span>Message</span>
           <textarea name="message" value={form.message} onChange={handleChange} required rows={5} className="fld" />
         </label>
         <button type="submit" disabled={loading} className="btn">

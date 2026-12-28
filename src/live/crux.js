@@ -72,7 +72,7 @@ import { MACH, defMachine } from './core.js';
       ui = { wrap: $('.cx-wrap', b), src: $('.cx-src', b), text: $('.cx-text', b), beam: $('.cx-beam', b), cards: $$('.cx-q', b), ta: $$('textarea', b), svg: $('.cx-wires', b),
         dial: $('.cx-dial', b), dialN: $('.cx-n', b), dialT: $('.cx-dt', b), st: $$('.cx-flow li', b), next: $('.cx-next', b) };
       paintSrc(); setFlow(0);
-      let t; ui.ta.forEach((ta, i) => ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { if (MACH.crux.busy) return; shown[i] = true; paintSrc(); wires(); ui.cards.forEach((c, j) => status(j)); dial(); api.work(1, 'quotes checked'); }, 220); }));
+      let t; ui.ta.forEach((ta, i) => ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { if (MACH.crux.busy) return; shown[i] = true; paintSrc(); wires(); ui.cards.forEach((c, j) => status(j)); dial(); }, 220); }));
       ui.next.addEventListener('click', () => { if (!MACH.crux.busy) press(); });
       RO(() => wires()).observe(ui.wrap);
     },
@@ -88,7 +88,7 @@ import { MACH, defMachine } from './core.js';
         const mk = $('mark.m' + i, ui.text);
         if (mk) { anim(mk, [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }], { duration: 520, easing: 'ease-out' }); await sleep(380); wires(i); await sleep(600); }
         else { wires(); await beam(420); }
-        status(i, 'stamp'); dial(); api.work(1, 'quotes checked');
+        status(i, 'stamp'); dial();
         api.say(mk ? `Quote ${i + 1}: found in the source, word for word.` : `Quote ${i + 1}: not in the source. It is dropped before it reaches the page.`);
         await sleep(620);
       }

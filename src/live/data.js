@@ -79,12 +79,16 @@ export const D = {
     month: { txCount: 24, daysWithTx: 22, vaultContributions: 6, loanRepayments: 3, flagged: 0 },   // sample month
   },
   maxis: {
-    // made-up document. The real documents, prompts and field names are not shown.
-    fields: [['Customer name', 'Sample Customer A'], ['Reference no.', 'REF-000123'], ['Address', '12 Jalan Contoh, 50000 KL'], ['Service', 'Plan X']],
-    crm: { clean: {}, smudge: {}, mismatch: { Address: '21 Jalan Contoh, 50000 KL' } },
-    stations: [['Convert', 'scan to text'], ['Classify', 'what is it?'], ['Validate', 'is it usable?'], ['Extract', 'pull the fields'], ['Compare', 'against the record'], ['CRM', 'update']],
-    checks: ['All pages present', 'Text readable', 'Signed'],
-    types: ['Type A', 'Type B', 'Type C'],
+    // a made-up case: two documents, and what was logged through the API when the case was opened
+    docs: [
+      { kind: 'SSM', title: 'Company profile', fields: [['Company', 'Contoh Maju Sdn. Bhd.'], ['Registration no.', '0000-SAMPLE-01'], ['Address', '12 Jalan Contoh, 50000 KL']] },
+      { kind: 'LOA', title: 'Letter of authorisation', fields: [['For', 'Contoh Maju Sdn. Bhd.'], ['Authorised person', 'Sample Person A']], signed: true },
+    ],
+    // field, which document it is read from, which line of that document
+    fields: [['Company', 0, 0], ['Registration no.', 0, 1], ['Address', 0, 2], ['Authorised person', 1, 1]],
+    api: { mismatch: { 'Authorised person': 'Sample Person B' } },
+    stations: [['Convert', 'pages to images'], ['Classify', 'SSM or LOA?'], ['Validate', 'is it usable?'], ['Extract', 'pull the fields'], ['Compare', 'with the API data'], ['CRM', 'update the case']],
+    checks: ['All pages there', 'Readable', 'Signed'],
   },
   flood: { steps: 36, warm: 10, scores: [[0.3275, 'first run', 'rainfall column bug'], [0.2689, '', ''], [0.0830, '', ''], [0.0157, 'final', '2nd of 264']], first: 0.0120 },
 };

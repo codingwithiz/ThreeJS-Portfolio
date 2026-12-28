@@ -1,0 +1,102 @@
+/* Oyen the cat (Oyen.jsx), its corner of the screen (Corner.jsx) and its chat (Chat.jsx). */
+.oy{overflow:visible;--ex:0;--ey:0}
+.oy :is(.oy-lid,.oy-mouth,.oy-ear,.oy-head,.oy-tail){transform-box:fill-box}
+.oy-pupil{transform:translate(calc(var(--ex) * 4.5px),calc(var(--ey) * 3.5px));transition:transform .18s ease-out}
+.oy-head{transform-origin:50% 90%;transition:transform .35s cubic-bezier(.34,1.5,.64,1)}
+.oy-lid{transform-origin:50% 50%}
+.oy-tail{transform-origin:0 0}
+.oy-smile,.oy-shut,.oy-mouth,.oy-zzz{opacity:0}
+.oy-zzz{font:700 22px/1 var(--display)}
+.is-happy :is(.oy-open),.is-nap :is(.oy-open){opacity:0}
+.is-happy .oy-smile,.is-nap .oy-shut,.is-nap .oy-zzz,.is-talk .oy-mouth{opacity:1}
+.is-talk .oy-lip{opacity:0}
+.is-listen .oy-head{transform:translateY(3px) rotate(-4deg)}
+.is-think .oy-head{transform:rotate(7deg)}
+.is-nap .oy-head{transform:translateY(8px) rotate(5deg)}
+.is-think .oy-pupil{transform:translate(3px,-4.5px)}
+.is-listen .oy-pupil{transform:translate(0,4px)}
+.oy-lid{animation:oy-blink 4.6s infinite}
+.oy-tail{animation:oy-tail 3.4s ease-in-out infinite alternate}
+.is-think .oy-tail{animation-duration:.7s}
+.is-talk .oy-mouth{transform-origin:50% 0;animation:oy-talk .26s ease-in-out infinite alternate}
+.is-nap .oy-zzz text{animation:oy-zzz 2.4s ease-in-out infinite}
+.is-nap .oy-zzz text+text{animation-delay:.6s}
+@keyframes oy-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+@keyframes oy-tail{from{transform:rotate(-5deg)}to{transform:rotate(9deg)}}
+@keyframes oy-talk{from{transform:scaleY(.3)}to{transform:scaleY(1.05)}}
+@keyframes oy-zzz{0%{opacity:0;translate:0 8px}40%,70%{opacity:1}100%{opacity:0;translate:4px -8px}}
+
+/* ---------- the corner: Oyen looks over the bottom edge of the window ---------- */
+.oyk{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:0;z-index:40;display:flex;align-items:flex-end;gap:2px;color:var(--night);cursor:pointer;transition:transform .45s cubic-bezier(.34,1.4,.64,1),visibility 0s}
+.oyk .oy{width:76px;transform:translateY(5px);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.oyk:is(:hover,:focus-visible) .oy{transform:translateY(-3px)}
+.oyk:active .oy{transform:translateY(12px)}
+.oyk.away{transform:translateY(120%);visibility:hidden;transition:transform .3s ease-in,visibility 0s .3s}
+.oyk:focus-visible{outline:none}
+.oyk:focus-visible .oy-b{outline:3px solid var(--accent);outline-offset:3px}
+/* a speech bubble, here and beside the cats in the drawings */
+.oy-b{position:relative;padding:9px 13px;border:2px solid var(--night);border-radius:14px;background:#fff;color:var(--night);font:600 14px/1 var(--body);white-space:nowrap}
+.oyk .oy-b{margin-bottom:46px}
+.oy-b::after{content:'';position:absolute;right:-7px;bottom:7px;width:11px;height:11px;border:solid var(--night);border-width:2px 2px 0 0;background:#fff;transform:rotate(58deg) skew(14deg)}
+.oyk:hover .oy-b{background:#ffe9a6}
+.oyk:hover .oy-b::after{background:#ffe9a6}
+
+/* ---------- the chat: Oyen sits on top of it ---------- */
+.oyc{position:fixed;z-index:50;right:16px;bottom:16px;width:min(400px,100vw - 32px);height:min(580px,100dvh - 150px);display:flex;flex-direction:column;border:2px solid var(--night);border-radius:16px;background:#fff;color:var(--night);box-shadow:6px 6px 0 var(--night);transform-origin:80% 100%;animation:oyc-in .34s cubic-bezier(.34,1.3,.64,1)}
+@keyframes oyc-in{from{opacity:0;transform:translateY(40px) scale(.86)}}
+.oyc > .oy{position:absolute;right:58px;bottom:calc(100% - 6px);width:112px;z-index:1;pointer-events:none}
+.oyc-h{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 10px 18px;border-bottom:2px solid var(--night);border-radius:14px 14px 0 0;background:#ffd9ac}
+.oyc-h h2{font:700 20px/1.1 var(--display);letter-spacing:-.01em}
+.oyc-h p{font-size:14px;line-height:1.3;margin-top:2px}
+.oyc-x{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;cursor:pointer}
+.oyc-x:hover{background:rgb(20 17 15/.12)}
+.oyc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px}
+.oyc-m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:oyc-m .28s cubic-bezier(.34,1.3,.64,1)}
+@keyframes oyc-m{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.oyc-m.cat{background:#fff0dc;border-bottom-left-radius:4px}
+.oyc-m.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.oyc-m a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.oyc-n{display:block;margin-top:8px;font-size:14px;color:var(--sky)}
+/* paw prints walk past while it thinks */
+.oyc-paws{display:flex;gap:10px;padding:14px 16px}
+.oyc-paws svg{width:18px;height:18px;fill:#c9702a;animation:oyc-paw 1.4s infinite both}
+.oyc-paws svg:nth-child(even){margin-top:7px}
+.oyc-paws svg:nth-child(2){animation-delay:.2s}.oyc-paws svg:nth-child(3){animation-delay:.4s}.oyc-paws svg:nth-child(4){animation-delay:.6s}
+@keyframes oyc-paw{0%{opacity:0;transform:scale(.6) rotate(80deg)}18%,60%{opacity:1;transform:rotate(80deg)}90%,100%{opacity:0;transform:rotate(80deg)}}
+/* a project the answer is about: its picture, and the way there */
+.oyc-go{display:flex;align-items:center;gap:12px;width:88%;padding:8px;border:2px solid var(--night);border-radius:14px;background:#fff;color:var(--night);animation:oyc-m .4s .08s cubic-bezier(.34,1.3,.64,1) backwards;transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s}
+.oyc-go:is(:hover,:focus-visible){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--night)}
+.oyc-go .poster{flex:none;width:112px;border-radius:9px}
+.oyc-go b{display:block;font:700 20px/1.15 var(--display)}
+.oyc-go span{font-size:14px;color:var(--sky)}
+.oyc-qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.oyc-qs button{min-height:44px;padding:8px 14px;border:2px solid var(--night);border-radius:22px;background:#fff;font:500 14px/1.3 var(--body);text-align:left;cursor:pointer;transition:background-color .15s}
+.oyc-qs button:hover{background:#ffe9a6}
+.oyc-f{display:flex;gap:8px;padding:12px 12px 8px;border-top:2px solid var(--night)}
+.oyc-f input{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid #8b93a3;border-radius:22px;background:#fff;color:var(--night);font:400 16px/1.4 var(--body)}
+.oyc-f input::placeholder{color:var(--sky)}
+.oyc-f button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:2px solid var(--night);border-radius:50%;background:var(--amber);cursor:pointer}
+.oyc-f button:disabled{opacity:.45;cursor:not-allowed}
+.oyc-s{padding:0 16px 10px;font-size:14px;line-height:1.35;color:var(--sky)}
+.oyc :is(input,button,a):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* The bubble says hello on each page, then gets out of the way of the text. Hover or focus brings it back. */
+.oyk:not(.away) .oy-b{animation:oyk-hush .3s 6s forwards}
+.oyk:is(:hover,:focus-visible) .oy-b{animation:none}
+@keyframes oyk-hush{to{opacity:0;transform:translateX(6px);visibility:hidden}}
+.oyk{pointer-events:none}
+.oyk > *{pointer-events:auto}
+@media (prefers-reduced-motion:reduce){
+  .oyk:not(.away,:hover,:focus-visible) .oy-b{animation:oyk-hush 1ms 6s forwards !important}
+}
+
+@media (max-width:639px){
+  .oyk .oy{width:68px}
+  .oyk:not(.away) .oy-b{animation-delay:3s}
+  .oyk .oy-b{margin-bottom:18px}
+  .oyc{inset:auto 0 var(--kb,0px);width:auto;height:calc(100dvh - var(--kb,0px) - 112px);border-width:2px 0 0;border-radius:20px 20px 0 0;box-shadow:none}
+  .oyc-h{border-radius:18px 18px 0 0}
+}
+/* one Oyen at a time: the drawn one is out while the chat is open */
+html.oyen-out :is(.st-cat,.st-pet){visibility:hidden}
+.oyc-dim{display:none}
+@media (max-width:639px){.oyc-dim{display:block;touch-action:none;position:fixed;inset:0;z-index:49;background:rgb(20 17 15/.5);animation:page-fade .2s ease-out}}

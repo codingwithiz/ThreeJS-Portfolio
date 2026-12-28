@@ -1,6 +1,6 @@
-// The six systems with a /work/<slug> case page. Order here is display order.
+// The write-up of each project, at /work/<slug>. Order here is display order. Its demo is in src/live, by the same slug.
 // `card` is the header of the case page (pages/Work.jsx): one number, its caption and the colour.
-// `pipeline` drives the runnable diagram (components/Pipeline.jsx); `body` is Markdown.
+// `pipeline` is the "Step by step" row of steps; `body` is Markdown.
 // Plain data only — scripts/prerender.mjs and api/chat.js import this file from Node.
 
 export const systems = [
@@ -9,14 +9,14 @@ export const systems = [
     title: 'Document agents and a bot control tower',
     kicker: 'Maxis · 2026 · production',
     summary:
-      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read the documents on a case and update Salesforce. Plus a control tower that routes jobs to idle VMs and schedules 20+ bots.',
+      'Five agents and a master agent read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API and update Salesforce. Plus a control tower for 20+ bots.',
     metric: '~30 → ~5 min per case',
     card: {
       name: 'Maxis agents',
       big: '30→5',
       cap: 'minutes per case',
       color: '#ff6b3d',
-      usp: 'Five specialised agents on AWS Lambda, run by a master agent on Step Functions. They convert, classify, validate, extract and compare the documents on a case, then update Salesforce.',
+      usp: 'Five agents and a master agent read the SSM profile and authorisation letter on a case, compare them with the data logged through the API, then update Salesforce.',
     },
     stack: ['Amazon Bedrock (Claude)', 'AWS Step Functions', 'AWS Lambda', 'Salesforce', 'UiPath'],
     links: [],
@@ -27,20 +27,20 @@ export const systems = [
       { value: '95%+', label: 'accuracy every month' },
     ],
     pipeline: {
-      input: 'A case with documents attached',
+      input: 'A case with an SSM profile, an LOA or other business documents',
       stages: [
         { name: 'Convert', detail: 'Each document becomes images the model can read.' },
-        { name: 'Classify', detail: 'Works out what each document is.' },
+        { name: 'Classify', detail: 'Works out what each document is: SSM, LOA or something else.' },
         { name: 'Validate', detail: 'Checks each document before anything is read from it.' },
         { name: 'Extract', detail: 'Pulls out the fields the case needs.' },
-        { name: 'Compare', detail: 'Cross-checks the fields across documents and analyses the result.' },
+        { name: 'Compare', detail: 'Checks the fields against the data logged through the API.' },
       ],
       output: 'Case updated in Salesforce',
       metric: '~30 min → ~5 min',
     },
     body: `## The problem
 
-A case arrives with documents attached. Someone has to work out what each document is, check it, pull out the fields, compare them across documents and then update Salesforce. By hand that took about 30 minutes a case.
+A case arrives with business documents attached, such as an SSM company profile and a letter of authorisation (LOA). Someone has to work out what each document is, check it, pull out the fields, compare them with the data already logged through the API and then update Salesforce. By hand that took about 30 minutes a case.
 
 ## What I built
 
@@ -52,10 +52,10 @@ Two production systems on Amazon Bedrock (Claude). Each one is five specialised 
 Together the agents work like an OCR engine that checks its own reading:
 
 1. Convert each document to images.
-2. Classify what each document is.
+2. Classify what each document is, for example SSM or LOA.
 3. Validate it before anything is read from it.
 4. Extract the fields the case needs.
-5. Compare the fields across documents and analyse the result.
+5. Compare the fields with the data logged through the API and analyse the result.
 
 The system is integrated with Salesforce, so the outcome lands on the case with its reasoning attached. If a check fails, the case goes to a person to handle manually.
 
@@ -71,7 +71,7 @@ The same idea applied to the bots themselves. The control tower runs on AWS Lamb
 
 ## What this page leaves out
 
-Prompts, document types, internal names and data belong to Maxis. The diagram shows the shape of the system and nothing inside it.`,
+Prompts, internal names and real data belong to Maxis. The two documents in the demo are made up.`,
   },
   {
     slug: 'iz-finance',
@@ -252,7 +252,7 @@ Farm Buddy: photograph a leaf for a diagnosis, ask about fertiliser, work out pr
       'A graph neural network that forecasts urban flooding across drainage pipes and streets together. Second of 264 teams, and a co-authored paper.',
     metric: '2nd of 264 teams',
     card: {
-      name: 'Flood bench',
+      name: 'UrbanFloodBench',
       big: '2nd',
       cap: 'of 264 teams',
       color: '#f7a8d8',
@@ -341,6 +341,61 @@ We tested it with 30 unit, 13 integration and 11 system test cases.
 
 Grand Winner for Software Engineering at APAC 2026, and Silver at IFEST 2025.`,
   },
-];
+  {
+    slug: 'akarswarm',
+    title: 'AkarSwarm',
+    kicker: 'TNG Digital FinHack 2026',
+    summary:
+      'A financial-inclusion platform for Malaysians without a bank account. When money arrives, one agent decides what stays in the wallet, what is saved and what repays a loan.',
+    metric: '1 agent, 6 tools',
+    card: {
+      name: 'AkarSwarm',
+      big: '6 tools',
+      cap: 'for one agent',
+      color: '#8ee3f5',
+      usp: 'A financial-inclusion platform for Malaysians without a bank account. One agent decides what stays in the wallet, what is saved and what repays a loan.',
+    },
+    stack: ['Amazon Bedrock', 'Alibaba Cloud PAI-EAS (Qwen 2.5)', 'Amazon SageMaker', 'Fastify', 'Prisma', 'Expo'],
+    links: [{ name: 'GitHub', href: 'https://github.com/AsynchronousNotAvailable/TngHack' }],
+    numbers: [
+      { value: '6', label: 'tools the agent calls, in order' },
+      { value: 'RM200', label: 'the most the wallet may hold' },
+      { value: 'RM50', label: 'above this, a person confirms' },
+      { value: '5 in 10 min', label: 'transfers that freeze the wallet' },
+    ],
+    pipeline: {
+      input: 'Money arrives in the wallet',
+      stages: [
+        { name: 'Look', detail: 'Reads the wallet and vault balances.' },
+        { name: 'Check', detail: 'Runs the anti-money-laundering check.' },
+        { name: 'Route', detail: 'Works out where savings may go under Shariah rules.' },
+        { name: 'Loan', detail: 'Finds out if there is a loan to repay.' },
+        { name: 'Move', detail: 'Splits the money. Above RM50 it waits for a person to confirm.' },
+        { name: 'Tell', detail: 'Sends one short message about what happened.' },
+      ],
+      output: 'Money saved, loan repaid, user told',
+      metric: 'in under 50 words',
+    },
+    body: `## The problem
 
-export const getSystem =(slug) => systems.find((s) => s.slug === slug);
+People who are paid in cash often have no bank account, no savings and no credit history. The idea, "Unify and Uplift", was to let the neighbourhood kedai runcit act as the ATM: turn cash into a digital balance there, then make each ringgit that arrives do something useful.
+
+## How it is built
+
+- **One supervisor agent.** It runs on Amazon Bedrock and calls six tools in a fixed order. The demo above shows each call.
+- **Two clouds.** AWS, plus Qwen 2.5 on Alibaba Cloud PAI-EAS.
+- **Sign-up over WhatsApp.** Identity checks are made for a slow connection.
+
+## The rules around the agent
+
+The agent can suggest, but the rules decide.
+
+- The wallet holds RM200 at most. The rest goes to the vault.
+- Above RM50, nothing moves until a person confirms.
+- Five transfers inside ten minutes look like smurfing, so the wallet freezes.
+
+## A credit score made of habits
+
+The Cash Velocity Score looks at how often money moves, how steady it is, vault top-ups and repayments. A higher score opens larger pay-when-you-earn loans. Drag the sliders in the demo to see the formula work.`,
+  },
+];

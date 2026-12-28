@@ -131,6 +131,7 @@ import FLOOD from './flood.json';
       const b = api.board;
       ui = { net: $('.fl-net', b), svg: $('.fl-svg', b), cv: $('.fl-rain', b), clock: $('.fl-clock', b), rainv: $('.fl-rainv', b), over: $('.fl-over', b), play: $('.fl-play', b), sel: $('.fl-sel', b),
         track: $('.fl-track', b), scrub: $('.fl-scrub', b), time: $('.fl-time', b), gt: $('.fl-gt', b), sc: $$('.fl-score li', b) };
+      lw = 0; lastI = -1; // this board is new, so nothing is drawn on it yet
       layout(); pick(sel, true);
       RO(() => { const had = lw; layout(); if (had && tw !== ui.track.clientWidth) { timeline(); render(0); } }).observe(ui.net);
       ui.scrub.addEventListener('input', () => { pause(); pos = +ui.scrub.value; render(0); });
@@ -143,7 +144,6 @@ import FLOOD from './flood.json';
       layout(); narrate = true; lastI = -1; pos = 0; render(0);
       api.say('One real storm from the competition data. Three hours, replayed in ten seconds.'); await sleep(900);
       const whole = await playback(0, STEPS - 1, 10000); narrate = false;
-      api.work(STEPS, 'time steps replayed');
       if (whole) { await sleep(500); api.say(`Back to the worst moment: ${overAt(PEAK).length} manholes above ground level.`); await playback(STEPS - 1, PEAK, 900); }
       await sleep(500); pick(sel); api.say('The model is a graph network: each manhole learns from the ones its pipes reach.'); await sleep(1700);
       scores(true); api.say('Four scored runs. The first was wrecked by a rainfall column bug; the last finished 2nd of 264 teams.'); await sleep(1500);

@@ -1,4 +1,4 @@
-// Smallest check that the data the case pages and the Pipeline component rely on is well-formed:
+// Smallest check that the data the case pages and the steps on them rely on is well-formed:
 //   node scripts/check-systems.mjs
 import { systems } from '../src/content/systems.js';
 

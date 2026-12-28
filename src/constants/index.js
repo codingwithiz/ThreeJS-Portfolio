@@ -8,7 +8,7 @@ export const profile = {
   openTo: 'Software Engineering & AI Engineering roles',
   tagline: 'I build systems that take the manual work out.',
   summary:
-    'Software Engineer (AI & Automation) at Maxis. I build production multi-agent LLM systems on AWS (Amazon Bedrock, Step Functions, Lambda) wired into enterprise CRM, and I lead 5 vendor engineers and 2 interns. Two document-processing agents I shipped cut case handling from about 30 minutes to about 5. Outside work I build my own products, and placed 2nd of 264 teams on Kaggle with a paper to show for it.',
+    'I’m a software engineer at Maxis, working on AI and automation. I build multi-agent systems that run in production, and I lead 5 vendor engineers and 2 interns. I like to learn how the work is really done from the people who do it, then build the part that takes the manual steps away. Outside work I ship my own apps and enter hackathons: 2nd of 264 teams on Kaggle, and National Champion in EY’s 2025 technology challenge.',
   location: 'Kuala Lumpur, Malaysia',
   email: 'ingzhen2003@gmail.com',
   resume: '/assets/iz_resume.pdf',
@@ -21,11 +21,10 @@ export const profile = {
 };
 
 export const navLinks = [
-  { name: 'Work', href: '#machines' },
-  { name: 'Experience', href: '#sheet' },
-  { name: 'Awards', href: '#wins' },
-  { name: 'Writing', href: '#writing' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', to: '/work' },
+  { name: 'Writing', to: '/blog' },
+  { name: 'Loves', to: '/#things' },
+  { name: 'About', to: '/about' },
 ];
 
 export const clientReviews = [
@@ -33,7 +32,7 @@ export const clientReviews = [
     id: 1,
     name: 'Mohd Amin bin Mohd Din',
     position: 'Head of Digital Platforms & Innovation at Maxis Berhad',
-    img: 'assets/review1 (2).webp',
+    img: '/assets/review-1.webp',
     review:
       'Ing Zhen has been proactive in taking up work that he needs to learn and actively works with mentors and colleagues to get things done. … His production solutions go live … A hallmark of a strong team player and future asset to any organization.',
   },
@@ -41,7 +40,7 @@ export const clientReviews = [
     id: 2,
     name: 'Brandon Tan Tin Soon',
     position: 'Managing Director at Academind Network',
-    img: 'assets/review2 (2).webp',
+    img: '/assets/review-2.webp',
     review:
       'Ing Zhen was dependable, detail-oriented, and proactive in managing payroll, staff claims, and purchase orders for over 10 employees. He also helped coordinate multiple nationwide technical-based certification training programs, impacting more than 500 graduates. His strong work ethic and ability to manage multiple tasks remotely made him a key contributor to our operations. I highly recommend him for any opportunity that values responsibility, adaptability, and professionalism.',
   },
@@ -49,7 +48,7 @@ export const clientReviews = [
     id: 3,
     name: 'Dr. Raja Jamilah binti Raja Yusof',
     position: 'Associate Professor at Universiti Malaya',
-    img: 'assets/review3 (3).png',
+    img: '/assets/review-3.webp',
     review:
       'Ing Zhen served as the System Integration Team Lead for his group\'s project, SmartGrow—an IoT-based web application developed to fetch real-time sensor data and send actuator commands for automated plant care. He was responsible for integrating the frontend user interface with Firebase through REST APIs, ensuring efficient communication between the web app and cloud-based IoT components. Throughout the course, Ing Zhen demonstrated strong technical skills, initiative, leadership as well as good communication skills serving as a dynamic team member of the project.',
   },
@@ -57,7 +56,7 @@ export const clientReviews = [
     id: 4,
     name: 'Sarvagjnaa Divya',
     position: 'Head of Business Development at AIESEC in Universiti Malaya',
-    img: 'assets/review4 (1).jpeg',
+    img: '/assets/review-4.webp',
     review:
       'Ing Zhen\'s B2B skills are truly commendable. He possesses a deep understanding of business-to-business interactions and has a knack for forging meaningful partnerships and collaborations. His ability to connect with external stakeholders, negotiate effectively, and develop mutually beneficial relationships has been pivotal in advancing the goals and projects of our organization. Ing Zhen\'s dedication to creating win-win situations has consistently delivered positive results and expanded our reach.',
   },
@@ -350,33 +349,37 @@ export const myProjects = [
 ];
 
 // ── Technical experience ─────────────────────────────────────────────
+// Facts and figures match the résumé (public/assets/iz_resume.pdf); change both together.
+// `brief` is the short version on the home page. /about and the chat get `story`, how it felt, and `points`, what got done.
 export const technicalExperience = [
   {
     company: 'Maxis',
     role: 'Software Engineer · AI & Automation',
     duration: 'May 2026 — Present',
-    location: 'Kuala Lumpur, MY',
-    icon: '/assets/Maxis_Communications_logo.svg',
-    animation: 'victory',
+    shop: { sign: 'Maxis', art: 'robots' }, // its house in the terrace on the home page
+    brief: 'I volunteered for the AI team, then took on RPA as well. Two agent systems in production, 30+ live use cases and a team of seven.',
+    story:
+      'I came back to Maxis as one of its Tech Scholars and volunteered to help the AI team, because that was the work I wanted. Then RPA needed an owner too, so I learned the systems and the business from scratch. The first two months were tough. It turned when I learned to ask the business people how things really work, share the work out, and teach what I had just learned.',
     points: [
-      'Built two production multi-agent systems on Amazon Bedrock, orchestrated by AWS Step Functions: specialised agents classify, verify, extract and cross-compare documents, then update Salesforce with their reasoning.',
-      'Cut case handling from ~30 to ~5 minutes at 30–40 cases a day per agent. One of the two won Maxis’s AI First Innovation Award (Q2 2026).',
-      'Architected a Control Tower on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots from one place.',
-      'Lead 5 vendor engineers and 2 interns. Resolved 90+ production issues in 2 months and took an 11-item, 3-month change backlog to 4 shipped and 5 in build within 2 weeks.',
-      'Run a webform-to-Salesforce pipeline handling 200+ transactions a day, and delivered 30+ production UiPath automations.',
+      ['Agents in production', 'Two multi-agent systems on Amazon Bedrock (Claude) read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API, and update Salesforce. A case went from about 30 minutes to about 5, at 30 to 40 cases a day each, with 95%+ accuracy every month. The first won Maxis’s AI First Innovation Award for Q2 2026.'],
+      ['Built to be checked', 'Each system is five single-purpose AWS Lambda agents (convert, classify, validate, extract, compare) run by Step Functions. When a check fails, the case goes to a person.'],
+      ['Control tower', 'One place on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots.'],
+      ['Mobile lines, end to end', 'Rebuilt the bots that take a webform through billing (Kenan) and CRM (Amdocs, Salesforce) to activate or terminate a line. They handle 200+ transactions a day.'],
+      ['Bots that watch bots', 'An AIOps agent watches the bot VMs like CCTV, spots faults such as a popup in the way, clears them and emails an AI-written alert. I guided an intern on the build.'],
+      ['Leading the team', 'Resolved 90+ production issues in 2 months. I now lead 5 vendor engineers and 2 interns on 30+ production use cases across payment services, logistics, enterprise and consumer business.'],
     ],
   },
   {
     company: 'Maxis',
     role: 'Innovation Software Intern',
     duration: 'Aug 2024 — Jan 2025',
-    location: 'Kuala Lumpur, MY',
-    icon: '/assets/Maxis_Communications_logo.svg',
-    animation: 'clapping',
+    shop: { sign: 'Maxis', art: 'plants' },
+    brief: 'My first stretch at Maxis, as a Tech Scholar. An HR platform that saves about RM370k a year, and a live view of 2,000+ routers.',
+    story: 'I joined as a Maxis Tech Scholar, one of 16 picked from 1,200 applicants, and shipped two systems: one for HR and one for the network.',
     points: [
-      'Built an HR platform on Joget (OSGi-based) migrating ~1,300 contingent workers off their previous platform — saving ~RM370k/year.',
-      'Engineered a real-time IoT dashboard monitoring 2,000+ routers nationwide in ThingsBoard via the Zabbix API.',
-      'Maintained an IoT dashboard and a Smart Hydroponics IoT system; presented Maxis’s in-house GenAI assistant at the AI & Analytics Symposium 2024.',
+      ['HR platform', 'Built it on Joget (Java, OSGi) and moved about 1,300 contingent workers onto it, saving about RM370k a year.'],
+      ['Router dashboard', 'A real-time ThingsBoard dashboard that monitors 2,000+ routers nationwide through the Zabbix API.'],
+      ['Also', 'Looked after a smart hydroponics IoT system, and presented Maxis’s in-house GenAI assistant at the AI & Analytics Symposium 2024.'],
     ],
   },
 ];
@@ -387,6 +390,8 @@ export const leadershipExperience = [
     org: 'AIESEC in Universiti Malaya',
     role: 'Local Committee President',
     duration: 'Feb 2024 — Feb 2025',
+    shop: { sign: 'AIESEC', art: 'globe' },
+    brief: 'Where I learned to lead. 70 members, 7 national awards, and Best Local Entity out of 12 in Malaysia.',
     featured: true,
     points: [
       'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia — the entity’s first in 15 years.',
@@ -404,18 +409,21 @@ export const leadershipExperience = [
   },
   {
     org: 'International Council of Malaysian Scholars',
+    shop: { sign: 'ICMS', art: 'mic' },
     role: 'External Outreach & Publicity Associate',
     duration: 'Feb 2024 — Jan 2025',
     points: ['Led publicity initiatives and forged partnerships with external organisations (HEYA, MASA).'],
   },
   {
     org: 'PEKOM · UM Computer Society',
+    shop: { sign: 'PEKOM', art: 'code' },
     role: 'UMHackathon Competition Committee',
     duration: 'Dec 2022 — Jul 2023',
     points: ['Designed competition tracks & judging and drove sponsorship and promotion for UMHackathon.'],
   },
   {
     org: 'Malacca Matriculation College',
+    shop: { sign: 'PAL', art: 'board' },
     role: 'PAL Leader President & National Council Exec',
     duration: '2021 — 2022',
     points: ['Led peer-assisted learning; the college earned the nation’s No.1 Best Academic award and the most CGPA-4.0 students.'],
@@ -425,18 +433,22 @@ export const leadershipExperience = [
 // ── Education ────────────────────────────────────────────────────────
 export const education = [
   {
-    school: 'University of Malaya',
-    credential: 'B.CS. (Hons) Software Engineering',
-    detail: 'First-Class Honours · CGPA 3.81 · Dean’s List ×5',
+    school: 'Universiti Malaya',
+    credential: 'Bachelor of Computer Science (Software Engineering)',
+    detail: 'First-class honours, CGPA 3.81, and on the Dean’s List five times. Maxis Tech Scholar, one of 16 picked from 1,200 applicants.',
     duration: 'Oct 2022 — Feb 2026',
+    shop: { sign: 'UM', art: 'campus' },
+    brief: 'First-class honours, CGPA 3.81, and on the Dean’s List five times.',
   },
   {
     school: 'Malacca Matriculation College',
+    shop: { sign: 'KMM', art: 'melaka' },
     credential: 'Matriculation · Physical Science',
     duration: 'Aug 2021 — Jun 2022',
   },
   {
     school: 'Catholic High School (CHSPJ)',
+    shop: { sign: 'CHSPJ', art: 'school' },
     credential: 'Sijil Pelajaran Malaysia (SPM)',
     duration: '2016 — 2020',
   },
@@ -470,7 +482,7 @@ export const honors = [
     prize: 'Top 15 FYP',
     field: 'Top 15 FYPs',
     featured: true,
-    image: '/assets/awards/apac.jpg',
+    image: '/assets/awards/apac.webp',
     blurb:
       'Grand Winner for the Software Engineering department for "Dynamic Rule-Based GIS Modeling for Business Location Suitability" (NiagaMap) — using GenAI to turn natural-language business goals into GIS rules.',
   },
@@ -481,7 +493,7 @@ export const honors = [
     prize: 'SGD 2,500',
     field: '264 teams',
     featured: true,
-    image: '/assets/awards/urbanfloodbench.jpg',
+    image: '/assets/awards/urbanfloodbench.webp',
     blurb:
       '2nd of 264 teams. Co-built an edge-aware recurrent GNN for 1D–2D urban flood forecasting, and co-authored the UrbanFloodBench paper in Environmental Modelling & Software, Vol. 206 (DOI 10.1016/j.envsoft.2026.107154).',
   },
@@ -492,7 +504,7 @@ export const honors = [
     prize: 'RM 12,000',
     field: '139 teams',
     featured: true,
-    image: '/assets/awards/ey.jpg',
+    image: '/assets/awards/ey.webp',
     blurb:
       'National Champion out of 139 teams. Built "LajuLink", a logistics ecosystem on SAP BTP connecting merchants, drivers and customers.',
   },
@@ -503,7 +515,7 @@ export const honors = [
     prize: 'RM 5,000',
     field: '90+ teams',
     featured: true,
-    image: '/assets/awards/umhackathon.jpg',
+    image: '/assets/awards/umhackathon.webp',
     blurb:
       '2nd of 90+ teams for AmanahBlock, a Shariah-compliant blockchain donation platform with AI screening and milestone-based disbursement.',
   },

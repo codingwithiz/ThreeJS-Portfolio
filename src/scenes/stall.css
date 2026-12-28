@@ -1,0 +1,39 @@
+/* A demo, as a stall on the street (Stall.jsx). --c is the project's colour, --sgn its sign. */
+.stall{--ln:2px solid var(--night);--wood:#a5533a;position:relative;margin-top:40px;scroll-margin-top:76px}
+.stall.c-clay{--sgn:#8f2d22;--wal:#ffc9b5}
+.stall.c-amber{--sgn:#7a4a12;--wal:#ffe9a6}
+.stall.c-ink{--c:#f5dba9;--sgn:#22307a;--wal:#dfe5f7}
+.stall.c-sage{--sgn:#1f6b4f;--wal:#c3f2dc}
+.stall.c-pink{--sgn:#9c2f63;--wal:#fbd9ec}
+.stall.c-lilac{--sgn:#5a3d9e;--wal:#e3d9ff}
+.stall.c-aqua{--sgn:#1d5a86;--wal:#d3f3fb}
+.stall-roof{height:26px;margin-inline:-6px;border:var(--ln);border-radius:9px 9px 0 0;background:linear-gradient(rgb(0 0 0/.14),transparent 9px),repeating-linear-gradient(90deg,#d9674a 0 20px,#b94f36 20px 23px)}
+.stall-wall{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:32px 14px 24px;border-inline:var(--ln);background:linear-gradient(#fff7e6 0 16px,var(--night) 16px 18px,var(--wal) 18px)}
+/* a row of tiles under the roof, in the colour of the sign */
+.stall-wall::before{content:'';position:absolute;inset:3px 8px auto;height:10px;background:var(--sgn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M10 0l5 5-5 5-5-5z'/%3E%3C/svg%3E") round;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M10 0l5 5-5 5-5-5z'/%3E%3C/svg%3E") round}
+.stall-sign{padding:10px 18px 11px;background:var(--sgn);border:var(--ln);outline:2px solid var(--amber);outline-offset:-8px}
+.stall-sign h2{font:700 28px/1.1 var(--display);letter-spacing:-.02em;color:#fff2cf;padding-inline:8px}
+.stall-badge{font-size:14px;font-weight:500;color:var(--night)}
+.stall-awn{position:relative;z-index:2;display:flex;margin:-14px 0 -16px;padding-left:2px;pointer-events:none}
+.stall-awn i{flex:1;height:38px;margin-left:-2px;border:var(--ln);border-radius:0 0 50% 50% / 0 0 20px 20px;background:#fff7e6;box-shadow:inset 0 6px 0 rgb(0 0 0/.08)}
+.stall-awn i:nth-child(odd){background:var(--c)}
+.stall-in{position:relative;min-height:440px;overflow:hidden;padding:0 6px;background:#fff1de;border:var(--ln);border-top-width:0}
+.stall .board{min-height:440px;padding:32px 12px 16px;border-inline:var(--ln);border-radius:0}
+.stall-shut{position:absolute;inset:0 6px;display:grid;justify-items:center;align-items:start;padding-top:120px;border-inline:var(--ln);border-bottom:12px solid #6d7488;background:repeating-linear-gradient(#b4bccb 0 15px,#8b93a3 15px 17px);transition:transform .95s cubic-bezier(.55,0,.15,1),visibility 0s .95s}
+.stall-shut p{max-width:26ch;padding:10px 18px;border:var(--ln);background:#fff7e6;color:var(--night);font:700 20px/1.25 var(--display);text-align:center;transform:rotate(-2deg)}
+.stall.open .stall-shut{transform:translateY(-101%);visibility:hidden}
+.stall-desk{display:grid;gap:12px;margin-inline:-6px;padding:14px 16px;border:var(--ln);border-top-width:0;background:#fff7e6;box-shadow:inset 0 -10px 0 var(--wood);padding-bottom:26px}
+.stall-say{display:grid;align-items:center;min-height:2.9em;font-weight:500;line-height:1.45;color:var(--night)}
+.stall-ctl{display:flex;flex-wrap:wrap;gap:10px}
+.stall-port{margin-top:14px;max-width:86ch;font-size:14px;line-height:1.5;color:var(--sky)}
+@container proto (max-width:719px){.stall-awn i:nth-child(n+10){display:none}}
+@container proto (min-width:720px){
+  .stall{margin-top:52px}
+  .stall-roof{margin-inline:-14px}
+  .stall-wall{padding:34px 28px 28px}
+  .stall-in{padding-inline:16px;min-height:520px}
+  .stall .board{padding:40px 24px 24px;min-height:520px}
+  .stall-shut{inset-inline:16px}
+  .stall-desk{grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-inline:-14px;padding:16px 28px 28px;gap:24px}
+  .stall-ctl{flex-wrap:nowrap}
+}

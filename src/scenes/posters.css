@@ -1,0 +1,39 @@
+/* The project pictures (Posters.jsx). Loops run only on screen (.live). */
+.poster{aspect-ratio:800/520;width:100%}
+.poster [class]{transform-box:fill-box}
+.bot,.palm{transform-origin:50% 100%}
+.bot-eye,.tick,.warn{transform-origin:50% 50%}
+.lvl{transform:scaleY(var(--f));transform-origin:50% 100%;transform-box:fill-box}
+.doc{translate:calc(var(--i) * 180px + 20px) 0}
+.coin{translate:calc(var(--to) * .5) calc(var(--i) * 14px)}
+.rain{opacity:.85}
+.live .bot{animation:po-bob 2.4s ease-in-out calc(var(--i) * -.45s) infinite alternate}
+.live .bot-eye{animation:st-blink 4.5s calc(var(--i) * -.8s) infinite}
+.live .doc{animation:po-doc 12s linear calc(var(--i) * -2.4s) infinite}
+.live .baton{animation:po-baton 1.2s ease-in-out infinite alternate;transform-origin:0 100%}
+.live .wire,.live .flow{animation:po-dash 1.4s linear infinite}
+.live .coin{animation:po-coin 3s cubic-bezier(.45,0,.75,.6) calc(var(--i) * -.5s) infinite}
+.live .lens{animation:po-lens 7s ease-in-out infinite alternate}
+.live .tick{animation:po-tick 3.5s ease-in-out infinite}
+.live .palm{animation:po-palm 4s ease-in-out infinite alternate}
+.live .wave{animation:po-wave 1.8s ease-in-out infinite}
+.live .rain{animation:po-rain .7s linear infinite}
+.live .lvl{animation:po-lvl 5s ease-in-out calc(var(--i) * -.8s) infinite alternate}
+.live .warn{animation:po-tick 1.6s ease-in-out infinite}
+.live .pin{animation:po-pin 1.6s cubic-bezier(.4,0,.6,1) infinite alternate}
+@keyframes po-bob{from{transform:none}to{transform:translateY(-6px)}}
+@keyframes po-doc{from{translate:-70px 0}to{translate:830px 0}}
+@keyframes po-baton{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes po-dash{to{stroke-dashoffset:-90}}
+.live .wire{animation-name:po-wire}
+@keyframes po-wire{to{stroke-dashoffset:-24}}
+@keyframes po-coin{0%{translate:0 -10px;opacity:0}10%{opacity:1}45%{translate:calc(var(--to) * .8) 60px}85%{translate:var(--to) 190px;opacity:1}90%,100%{translate:var(--to) 200px;opacity:0}}
+@keyframes po-lens{from{translate:-24px -26px}to{translate:16px 24px}}
+@keyframes po-tick{0%,100%{transform:none}50%{transform:scale(1.12)}}
+@keyframes po-palm{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes po-wave{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes po-rain{from{translate:7px -24px}to{translate:-10px 34px}}
+@keyframes po-lvl{from{transform:scaleY(calc(var(--f) * .72))}to{transform:scaleY(var(--f))}}
+@keyframes po-pin{from{translate:0 0}to{translate:0 -14px}}
+.poster .rm{font:700 14px/1 var(--display);fill:var(--night);stroke:none;text-anchor:middle}
+.poster .rm[font-size]{font-size:20px}
