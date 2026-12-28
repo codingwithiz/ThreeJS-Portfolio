@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import Kopitiam from '../scenes/Kopitiam.jsx';
@@ -181,11 +182,14 @@ const Taken = ({ entry, from, onDone }) => {
                   ))}
                 </ul>
               )}
-              {p.link && (
-                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
-                  {p.link.name}
-                </a>
-              )}
+              {p.link &&
+                (p.link.href.startsWith('/') ? (
+                  <Link to={p.link.href}>{p.link.name}</Link>
+                ) : (
+                  <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                    {p.link.name}
+                  </a>
+                ))}
             </li>
           ))}
         </ul>

@@ -19,6 +19,7 @@ import './live/table.css';
 const BlogIndex = lazy(() => import('./pages/BlogIndex.jsx'));
 const Post = lazy(() => import('./pages/Post.jsx'));
 const Wrapped = lazy(() => import('./pages/Wrapped.jsx'));
+const Rally = lazy(() => import('./pages/Rally.jsx'));
 const Roof = lazy(() => import('./pages/Roof.jsx'));
 
 // While a lazy page loads on the first visit, keep showing the prerendered copy of that page (index.html's
@@ -52,7 +53,15 @@ function mount() {
       <StrictMode>
         <BrowserRouter>
           <Routes>
-            {/* fills the screen by itself, without the bar and the footer */}
+            {/* these two fill the screen by themselves, without the bar and the footer */}
+            <Route
+              path="/rally"
+              element={
+                <Suspense fallback={<PageFallback />}>
+                  <Rally />
+                </Suspense>
+              }
+            />
             <Route
               path="/wrapped"
               element={

@@ -1,18 +1,10 @@
 import { useSyncExternalStore } from 'react';
 
 import { play } from '../sound/sound.js';
+import { STAMPS } from './list.js';
 
 /* The kopitiam's stamp card: one stamp for each thing worth seeing. A full card opens the roof (pages/Roof.jsx). It is kept
    on the visitor's own device and never sent anywhere. */
-export const STAMPS = [
-  { id: 'work', name: 'Work', how: 'Walk into the workshop', to: '/work' },
-  { id: 'demo', name: 'Demo', how: 'Watch a project’s demo open', to: '/work/maxis-agents#demo' },
-  { id: 'writing', name: 'Writing', how: 'Walk into the press room', to: '/blog' },
-  { id: 'about', name: 'About', how: 'Walk into the photo studio', to: '/about' },
-  { id: 'kopi', name: 'Kopitiam', how: 'Open something on the table', to: '/#things' },
-  { id: 'oyen', name: 'Oyen', how: 'Talk to the orange cat', to: '/' },
-];
-
 const KEY = 'iz-stamps';
 const read = () => {
   try {

@@ -224,6 +224,9 @@ const Rooftop = ({ onAsk }) => {
                   <b>{p.name}</b>
                 </Spot>
               ))}
+              <Spot as={Link} to="/rally" at={[1226, 594, 96, 140]} depth={-26} className="rf-ra" aria-label="Play badminton with me">
+                <span>Play a rally</span>
+              </Spot>
               <Spot at={[738, 606, 124, 160]} depth={-26} onClick={() => next()} aria-label="Ing Zhen. Press to see something else" className="rf-me" />
               <CatSpot at={[990, 578, 98, 66]} depth={-20} up onAsk={onAsk} />
             </>

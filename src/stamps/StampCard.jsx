@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, X } from 'lucide-react';
 
 import { play } from '../sound/sound.js';
-import { STAMPS, closeCard, emptyCard, openCard, shown, useStamps } from './stamps.js';
+import { STAMPS } from './list.js';
+import { closeCard, emptyCard, openCard, shown, useStamps } from './stamps.js';
 import './stamps.css';
 
 /* What each stamp prints, in one ink, 64 by 64. */
@@ -175,7 +176,7 @@ const Whole = () => {
 export const StampButton = ({ className = '' }) => {
   const { got } = useStamps();
   return (
-    <button type="button" className={`sc-b ${className}`} onClick={openCard} aria-haspopup="dialog" aria-label={`Kopi card, ${got.length} of ${STAMPS.length} stamps. Open it`}>
+    <button type="button" className={`sc-b ${className}`} onClick={openCard} aria-haspopup="dialog">
       <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
         <path d="M2 4.5h16v11H2z" />
         <path d="M2 8h16" />

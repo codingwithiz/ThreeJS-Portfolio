@@ -42,6 +42,12 @@ export const POSES = {
     const hit = hold(t, 1.7, 0.36, 0.5, 0.56, 0.86);
     return { lx: -26, ly: -14 - 14 * hit, rx: 36 + 8 * hit, ry: -52 - 34 * hit, re: 0.4, rk: -34 + 62 * hit, sx: 68 + 46 * far, sy: -132 - 44 * far * (1.25 - far) - 8 * far, sr: p < 0.5 ? 60 : -120, ex: 2, ey: -1.4, hr: 5 - 6 * hit, by: -3 * hit, m: 4 + 3 * hit };
   },
+  // the rally (pages/Rally.jsx): on the toes, and one swing
+  ready: (t) => ({ lx: -28, ly: -20, rx: 38, ry: -54, re: 0.4, rk: -30, ey: 1, hr: 2, by: -3 * Math.abs(wave(t, 0.7)), m: 5 }),
+  swing: (t) => {
+    const hit = step(t / 0.12) * (1 - step((t - 0.24) / 0.3));
+    return { lx: -28 - 8 * hit, ly: -20 - 12 * hit, rx: 38 + 8 * hit, ry: -54 - 34 * hit, re: 0.4, rk: -30 + 66 * hit, ey: 1 - 2 * hit, hr: 2 - 4 * hit, by: -14 * hit, m: 5 + 3 * hit };
+  },
   read: (t) => {
     const p = (t / 3.2) % 1;
     return { lx: -25, ly: -24, rx: 25, ry: -24, ey: 1.8, ex: 2.2 * (p * 2 - 1), hr: 2 * wave(t, 6.4), hy: 1.5, m: 3.4 };

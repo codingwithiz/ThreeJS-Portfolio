@@ -14,6 +14,9 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
 | A project | A picture of what it does, the same one everywhere it appears. | `src/scenes/Posters.jsx` |
 | Its demo | A stall on the project's own page. The shutter rolls up when the demo is ready. | `src/scenes/Stall.jsx` |
 | The assistant | Oyen, the orange cat who already sat on the street. | `src/oyen/` |
+| My 2026 | The cinema on the left of the street. It plays the year as a story of cards. | `src/pages/Wrapped.jsx`, `src/wrapped/Art.jsx` |
+| Badminton | The back lane, behind the racket on the kopitiam's table. | `src/pages/Rally.jsx`, `src/rally/` |
+| The roof | Above the shops, at night. It opens with a full kopi card and is not linked from anywhere else. | `src/pages/Roof.jsx`, `src/scenes/Rooftop.jsx` |
 | 404 | A shop with its shutter down. | `src/pages/NotFound.jsx` |
 | Footer | The skyline. | `src/scenes/Roofs.jsx` |
 
@@ -48,6 +51,28 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
 ## Light
 Day, dusk and night follow the clock in Kuala Lumpur (`phase.js`). The clock on the shop turns it by hand. `index.html`
 has the same few lines, so the first paint already has the right sky.
+
+## Weather
+- `api/weather.js` asks Open-Meteo for the weather in Kuala Lumpur. Vercel keeps the answer for ten minutes, so a busy day
+  costs a few calls an hour. When it fails the sky is simply clear and nothing is said about it.
+- `weather.js` holds one of clear, cloudy, rain, storm or mist, and `Rain.jsx` draws it. Rain also changes people: I hold an
+  umbrella, the cat stays under cover, and lightning only lights the sky, slowly.
+- The umbrella stand by the kopitiam turns it by hand. `?weather=storm` in the address does the same.
+- Open-Meteo is free for a site like this one, and asks for the credit in the footer.
+
+## Festivals
+- `season.js` works out which festival it is in Kuala Lumpur: New Year, Chinese New Year, Hari Raya, Merdeka to Malaysia Day,
+  Deepavali and Christmas. `Festive.jsx` draws what each one adds to the sky, the walls, the pavement and me.
+- Chinese New Year, Raya and Deepavali move every year. The browser's own calendars work them out, and can be a day off. The
+  dates the government publishes go in `PUBLISHED`, and win. Add the next year's when they come out.
+- The calendar on the kopitiam's wall goes through all of them. `?festival=raya` in the address shows one.
+- Decorate the street, not the religion: lamps, lanterns, food and lights, never a symbol of worship.
+
+## The kopi card
+- Six stamps, one for each thing worth seeing (`src/stamps/list.js`). A full card opens the roof. It is kept on the visitor's
+  own device and nowhere else.
+- A stamp never interrupts. The card drops in at the edge, says what was stamped, and leaves by itself.
+- For a new stamp, add it to `list.js`, draw its ink in `StampCard.jsx`, and call `stamp('id')` where it is earned.
 
 ## Motion
 - A drawing puts itself up once, back to front, the first time it is seen.
@@ -124,6 +149,9 @@ Most visitors come on a phone, so it is designed there first.
 - **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. It can also have a
   drawn card from `Postcards.jsx` and photos from `public/assets/loves`. A new kind of thing also needs a
   drawing in `things.jsx` and a place in `Kopitiam.jsx`.
+- **A fact of my year:** fill in `mine` in `src/content/wrapped.js`. A fact left at `null` has no card, so the story never shows
+  an empty one. For a new year, change `YEAR` and the facts, and the build draws new share pictures.
+- **A score to beat:** `toBeat` in `src/content/rally.js`. It has to be one I really played.
 - **A page:** give it a shop on the street and a room in `Rooms.jsx`, and open it with `ShopHead`.
 
 ## Content rules

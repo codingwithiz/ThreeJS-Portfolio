@@ -15,6 +15,18 @@ in a browser. More people open the site on a phone than on a laptop, so start wi
 - Pointing at or tapping a shop opens it, and its page starts with the room inside.
 - `Pause motion` stops every loop. With "reduce motion" set on the device nothing loops or flies.
 
+- `?weather=rain`, `storm`, `cloudy`, `mist` and `clear` each look right by day and at night, and the umbrella stand turns them.
+- `?festival=newyear`, `cny`, `raya`, `merdeka`, `deepavali` and `christmas` each dress the street, and the calendar turns them.
+  The button at the top goes back to the real day and weather.
+- `/api/weather` answers with the weather in Kuala Lumpur right now.
+- In December, look up the government's dates for next year's festivals and add them to `PUBLISHED` in `season.js`.
+
+## The kopi card, the roof, the year and the rally
+- With an empty card, visiting Work, a demo, Writing, About, the kopitiam and Oyen gives six stamps, and the card opens the roof.
+- `/roof` without a full card shows what is still missing.
+- `/wrapped` goes forward and back by tap, swipe and arrow key, holds while pressed, and ends with a picture to share.
+- `/rally` can be won with one thumb and with the space bar. It ends after 20 seconds and remembers the best score.
+
 ## Projects
 - Every demo opens its shutter, plays once to the end, and plays again with Replay. Try the buttons inside as well.
 - Leave a page in the middle of a demo. The console stays empty.

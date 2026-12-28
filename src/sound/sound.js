@@ -109,6 +109,11 @@ const SOUNDS = {
     tone(0.12, 900, 0.06, { f2: 420, v: 0.4, type: 'triangle' });
     noise(0.12, 2600, 0.05, { v: 0.4, q: 1.2 });
   },
+  // strings on cork, with nothing before it
+  hit() {
+    tone(0, 980, 0.05, { f2: 420, v: 0.42, type: 'triangle' });
+    noise(0, 2600, 0.045, { v: 0.4, q: 1.2 });
+  },
   whistle() {
     [0, 0.2].forEach((at) => many(5, (i) => tone(at + i * 0.028, 2300 + (i % 2) * 180, 0.045, { v: 0.09 })));
   },

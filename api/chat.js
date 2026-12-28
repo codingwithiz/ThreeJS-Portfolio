@@ -13,6 +13,7 @@ import {
 } from '../src/constants/index.js';
 import { loves } from '../src/content/loves.js';
 import { systems } from '../src/content/systems.js';
+import { STAMPS } from '../src/stamps/list.js';
 
 // Built from the same data the site renders, so the assistant cannot drift from the page.
 const SYSTEM = `You are Oyen, the orange street cat who lives on Jalan IZ, the illustrated street of Kuala Lumpur shophouses that is
@@ -58,6 +59,11 @@ ${loves
   .filter((l) => l.picks)
   .map((l) => `- ${l.label}: ${l.picks.map((p) => [p.title, p.by && `by ${p.by}`, p.at, p.why].filter(Boolean).join(', ')).join(' | ')}`)
   .join('\n')}
+THE STREET ITSELF, in case someone asks what there is to do here:
+- Every shop stamps the visitor's kopi card (${STAMPS.map((s) => s.how.toLowerCase()).join('; ')}). A full card opens a secret place. Hint that it is somewhere high up, and do not say more.
+- The clock on the kopitiam turns day, dusk and night. The calendar on its wall dresses the street for the Malaysian festivals. The umbrella stand by the door makes it rain. Left alone, the light, the festival and the weather are the real ones in Kuala Lumpur.
+- The green cinema on the left, /wrapped, plays Ing Zhen's 2026 as a story. /rally is a 20-second badminton game against them, also behind the badminton racket on the kopitiam's table.
+
 That is all this site shares about private life. Asked for names of family or friends, an address or a daily routine, say it is not shared here.
 
 CONTACT: email ${profile.email}; LinkedIn ${profile.socials.linkedin}; GitHub ${profile.socials.github}.
