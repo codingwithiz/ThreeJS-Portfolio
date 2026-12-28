@@ -16,9 +16,10 @@ const PLACE = {
   tv: [540, 163],
   radio: [506, 488],
   books: [656, 486],
-  kopi: [928, 512],
-  caps: [740, 588],
+  food: [924, 506],
+  play: [722, 580],
   case: [934, 664],
+  frame: [922, 194],
 };
 
 const arch = (x1, x2, top, spring) =>
@@ -32,15 +33,18 @@ const ARCHES = [
 
 /* What he does while you look around, what each of those is called, and the sound it makes when you ask for it. Pointing at
    a thing makes him pick up the matching one. */
-const DAY = ['kopi', 'read', 'lift', 'music', 'wave'];
+const DAY = ['kopi', 'read', 'lift', 'game', 'smash', 'eat', 'music', 'wave'];
 const IS = {
   kopi: ['Kopi break', 'cup'],
   read: ['Reading', 'page'],
   lift: ['Gym day', 'clank'],
+  game: ['FC Mobile', 'whistle'],
+  smash: ['Badminton', 'smash'],
+  eat: ['Makan time', 'cup'],
   music: ['My playlist', 'radio'],
   wave: ['Hello!', 'wood'],
 };
-const WITH = { kopi: 'kopi', books: 'read', caps: 'lift', radio: 'music' };
+const WITH = { food: 'eat', books: 'read', play: 'smash', radio: 'music', frame: 'wave' };
 
 /* floor tiles in one-point perspective */
 const EYE = [800, 430];
@@ -263,6 +267,8 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
           <Right />
           {/* the bracket the television sits on */}
           <path d="M522 292h176v10H522zM532 302l30 40" fill="#5c5f70" stroke={INK} strokeWidth="4" />
+          {/* and the shelf for the photographs */}
+          <path d="M906 292h166v10H906zM1062 302l-28 38" fill="#8a4b2a" stroke={INK} strokeWidth="4" />
         </Layer>
         <Layer box={box} depth={-32} className="kp-room">
           <Chairs />

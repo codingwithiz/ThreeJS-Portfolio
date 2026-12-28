@@ -91,11 +91,12 @@
 
 @media (max-width:639px){
   .oyk .oy{width:68px}
+  .oyk:not(.away) .oy-b{animation-delay:3s}
   .oyk .oy-b{margin-bottom:18px}
-  .oyc{inset:auto 0 0;width:auto;height:calc(100dvh - 128px);border-width:2px 0 0;border-radius:20px 20px 0 0;box-shadow:none}
+  .oyc{inset:auto 0 var(--kb,0px);width:auto;height:calc(100dvh - var(--kb,0px) - 112px);border-width:2px 0 0;border-radius:20px 20px 0 0;box-shadow:none}
   .oyc-h{border-radius:18px 18px 0 0}
 }
 /* one Oyen at a time: the drawn one is out while the chat is open */
 html.oyen-out :is(.st-cat,.st-pet){visibility:hidden}
 .oyc-dim{display:none}
-@media (max-width:639px){.oyc-dim{display:block;position:fixed;inset:0;z-index:49;background:rgb(20 17 15/.5);animation:page-fade .2s ease-out}}
+@media (max-width:639px){.oyc-dim{display:block;touch-action:none;position:fixed;inset:0;z-index:49;background:rgb(20 17 15/.5);animation:page-fade .2s ease-out}}

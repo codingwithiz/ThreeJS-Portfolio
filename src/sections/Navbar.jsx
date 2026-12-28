@@ -10,8 +10,8 @@ const Navbar = () => {
   return (
     <nav className="pnav" aria-label="Site">
       <div className="pnav-in">
-        <Link className="pnav-m" to="/" aria-label={`IZ, ${profile.fullName}, home`}>
-          {profile.initials}
+        <Link className="pnav-m" to="/" aria-label={`${profile.fullName}, home`}>
+          <img src="/iz.svg?v=3" width="44" height="44" alt="" />
         </Link>
         <div className="pnav-l">
           {navLinks.map((l) => (

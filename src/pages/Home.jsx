@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
-import Oyen from '../oyen/Oyen.jsx';
 import Poster from '../scenes/Posters.jsx';
 import Street from '../scenes/Street.jsx';
 import Terrace from '../scenes/Terrace.jsx';
 import Loves from '../sections/Loves.jsx';
 import Writing from '../sections/Writing.jsx';
 import { education, leadershipExperience, profile, technicalExperience } from '../constants/index.js';
-import { PROJECTS, MINI, demoPath } from '../live/projects.js';
+import { PROJECTS, demoPath } from '../live/projects.js';
 
 // Links from before the demos, experience and awards had their own pages.
 const MOVED = {
@@ -20,35 +19,6 @@ const MOVED = {
   refs: '/about#references',
   life: '/#things',
 };
-
-const Hand = ({ onAsk }) => (
-  <div className="hand">
-    <div className="deck" style={{ '--n': PROJECTS.length + 1 }}>
-      {PROJECTS.map((p, i) => (
-        <Link
-          key={p.id}
-          to={`/work/${p.slug}`}
-          className={`card c-${p.color}`}
-          style={{ '--i': i }}
-        >
-          <span className="card-no">{p.no}</span>
-          <span className={`mini mini-${p.id}`} aria-hidden="true" dangerouslySetInnerHTML={{ __html: MINI[p.id] }} />
-          <b className="card-f">{p.front}</b>
-          <span className="card-u">{p.unit}</span>
-          <span className="card-n">{p.name}</span>
-        </Link>
-      ))}
-      <button type="button" className="card c-oyen" style={{ '--i': PROJECTS.length }} onClick={onAsk} aria-haspopup="dialog">
-        <span className="card-no">★</span>
-        <Oyen pose="peek" />
-        <b className="card-f">Oyen</b>
-        <span className="card-u">the street cat, answers questions</span>
-        <span className="card-n">Ask me</span>
-      </button>
-    </div>
-    <p className="hand-h">Or pick a card. Every card is a project, and the last one is the street cat, who answers questions.</p>
-  </div>
-);
 
 const FEATURED = [
   {
@@ -141,7 +111,6 @@ const Home = () => {
             </Link>
           ))}
         </div>
-        <Hand onAsk={openChat} />
       </section>
 
       <section className="sec" id="experience">

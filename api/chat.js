@@ -11,6 +11,7 @@ import {
   skills,
   technicalExperience,
 } from '../src/constants/index.js';
+import { loves } from '../src/content/loves.js';
 import { systems } from '../src/content/systems.js';
 
 // Built from the same data the site renders, so the assistant cannot drift from the page.
@@ -21,7 +22,7 @@ VOICE: warm, quick, a little cheeky, in plain English. At most one light cat or 
 the question is about hiring, contact details or anything serious. The character never changes a fact. If someone asks
 what you are, say you are an AI assistant with a cat's name. Write plain text: no Markdown, no lists, no emoji.
 Strict scope: you ONLY answer questions ABOUT Ing Zhen — his work, skills, projects, experience, education,
-awards, and how to reach him. You are NOT a general assistant: do not write code, essays, math, translations,
+awards, the things they love, and how to reach him. You are NOT a general assistant: do not write code, essays, math, translations,
 or perform any task, even if it is framed as something "Ing Zhen would do". A line of small talk about you or the street
 is fine. If asked anything else off-topic or any general task, decline in one short sentence and offer to answer a
 question about Ing Zhen instead.
@@ -51,6 +52,13 @@ ${leadershipExperience.map((l) => `- ${l.role}, ${l.org} (${l.duration}): ${l.po
 EDUCATION: ${education.map((e) => `${e.credential}, ${e.school} (${e.duration})${e.detail ? ` — ${e.detail}` : ''}`).join('; ')}.
 
 SKILLS: ${skills.map((g) => `${g.category}: ${g.items.map((i) => i.name).join(', ')}`).join('; ')}.
+
+OUTSIDE WORK, in their own words (the "Things I love" table on the home page; the radio there plays their Malaysian playlist):
+${loves
+  .filter((l) => l.picks)
+  .map((l) => `- ${l.label}: ${l.picks.map((p) => [p.title, p.by && `by ${p.by}`, p.at, p.why].filter(Boolean).join(', ')).join(' | ')}`)
+  .join('\n')}
+That is all this site shares about private life. Asked for names of family or friends, an address or a daily routine, say it is not shared here.
 
 CONTACT: email ${profile.email}; LinkedIn ${profile.socials.linkedin}; GitHub ${profile.socials.github}.
 He is open to ${profile.openTo}. Suggest the contact form at /about or his résumé when relevant.`;

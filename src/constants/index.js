@@ -32,7 +32,7 @@ export const clientReviews = [
     id: 1,
     name: 'Mohd Amin bin Mohd Din',
     position: 'Head of Digital Platforms & Innovation at Maxis Berhad',
-    img: 'assets/review1 (2).webp',
+    img: '/assets/review-1.webp',
     review:
       'Ing Zhen has been proactive in taking up work that he needs to learn and actively works with mentors and colleagues to get things done. … His production solutions go live … A hallmark of a strong team player and future asset to any organization.',
   },
@@ -40,7 +40,7 @@ export const clientReviews = [
     id: 2,
     name: 'Brandon Tan Tin Soon',
     position: 'Managing Director at Academind Network',
-    img: 'assets/review2 (2).webp',
+    img: '/assets/review-2.webp',
     review:
       'Ing Zhen was dependable, detail-oriented, and proactive in managing payroll, staff claims, and purchase orders for over 10 employees. He also helped coordinate multiple nationwide technical-based certification training programs, impacting more than 500 graduates. His strong work ethic and ability to manage multiple tasks remotely made him a key contributor to our operations. I highly recommend him for any opportunity that values responsibility, adaptability, and professionalism.',
   },
@@ -48,7 +48,7 @@ export const clientReviews = [
     id: 3,
     name: 'Dr. Raja Jamilah binti Raja Yusof',
     position: 'Associate Professor at Universiti Malaya',
-    img: 'assets/review3 (3).png',
+    img: '/assets/review-3.webp',
     review:
       'Ing Zhen served as the System Integration Team Lead for his group\'s project, SmartGrow—an IoT-based web application developed to fetch real-time sensor data and send actuator commands for automated plant care. He was responsible for integrating the frontend user interface with Firebase through REST APIs, ensuring efficient communication between the web app and cloud-based IoT components. Throughout the course, Ing Zhen demonstrated strong technical skills, initiative, leadership as well as good communication skills serving as a dynamic team member of the project.',
   },
@@ -56,7 +56,7 @@ export const clientReviews = [
     id: 4,
     name: 'Sarvagjnaa Divya',
     position: 'Head of Business Development at AIESEC in Universiti Malaya',
-    img: 'assets/review4 (1).jpeg',
+    img: '/assets/review-4.webp',
     review:
       'Ing Zhen\'s B2B skills are truly commendable. He possesses a deep understanding of business-to-business interactions and has a knack for forging meaningful partnerships and collaborations. His ability to connect with external stakeholders, negotiate effectively, and develop mutually beneficial relationships has been pivotal in advancing the goals and projects of our organization. Ing Zhen\'s dedication to creating win-win situations has consistently delivered positive results and expanded our reach.',
   },
@@ -482,7 +482,7 @@ export const honors = [
     prize: 'Top 15 FYP',
     field: 'Top 15 FYPs',
     featured: true,
-    image: '/assets/awards/apac.jpg',
+    image: '/assets/awards/apac.webp',
     blurb:
       'Grand Winner for the Software Engineering department for "Dynamic Rule-Based GIS Modeling for Business Location Suitability" (NiagaMap) — using GenAI to turn natural-language business goals into GIS rules.',
   },
@@ -493,7 +493,7 @@ export const honors = [
     prize: 'SGD 2,500',
     field: '264 teams',
     featured: true,
-    image: '/assets/awards/urbanfloodbench.jpg',
+    image: '/assets/awards/urbanfloodbench.webp',
     blurb:
       '2nd of 264 teams. Co-built an edge-aware recurrent GNN for 1D–2D urban flood forecasting, and co-authored the UrbanFloodBench paper in Environmental Modelling & Software, Vol. 206 (DOI 10.1016/j.envsoft.2026.107154).',
   },
@@ -504,7 +504,7 @@ export const honors = [
     prize: 'RM 12,000',
     field: '139 teams',
     featured: true,
-    image: '/assets/awards/ey.jpg',
+    image: '/assets/awards/ey.webp',
     blurb:
       'National Champion out of 139 teams. Built "LajuLink", a logistics ecosystem on SAP BTP connecting merchants, drivers and customers.',
   },
@@ -515,7 +515,7 @@ export const honors = [
     prize: 'RM 5,000',
     field: '90+ teams',
     featured: true,
-    image: '/assets/awards/umhackathon.jpg',
+    image: '/assets/awards/umhackathon.webp',
     blurb:
       '2nd of 90+ teams for AmanahBlock, a Shariah-compliant blockchain donation platform with AI screening and milestone-based disbursement.',
   },

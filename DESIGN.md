@@ -32,7 +32,7 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
 - `Iz.jsx` has one function per pose. It says where the hands, head and eyes are at a moment in time, and the arms follow. A
   new pose is one more function and a name.
 - `usePastime(list)` picks what I am doing, at random, and changes it every few seconds. In the kopitiam that is coffee,
-  reading, the gym, music or a wave. On the home page I mostly work.
+  reading, eating, badminton, a phone game, the gym or music. On the home page I mostly work.
 - Pointing at a thing makes me pick up the matching one, and pressing me moves on to the next.
 
 ## Sound
@@ -40,7 +40,8 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
   component needs.
 - Sound is off until the visitor turns it on, from the street or the footer, and it is remembered on their device. Only things
   that open or get pressed make a sound. Nothing sounds on hover or on scroll, apart from a shutter that rolls up.
-- The radio (`radio.js`, `RadioDock.jsx`) is Spotify's own player. Nothing is loaded from Spotify until somebody presses the
+- The radio (`radio.js`, `RadioDock.jsx`) is Spotify's own player. It stands on the street and on the kopitiam's table, and a
+  small one follows to the other pages. All three share one face. Nothing is loaded from Spotify until somebody presses the
   radio. While it plays, I put my headphones on, in every room. To change the playlist, change `PLAYLIST` in `radio.js`.
 
 ## Light
@@ -72,9 +73,9 @@ Oyen is what Malaysians call an orange cat, and it is the site's chat assistant.
   `api/chat.js`.
 - When the live chat is down it offers a few answers written in advance (`brain.js`), and labels them.
 
-## The cards
-Each project is also a playing card (`Hand` in `src/pages/Home.jsx`, data in `src/live/projects.js`), fanned out under
-the selected work with a black card for Oyen. The fan works out its angles from the number of cards.
+## The mark
+`public/iz.svg` is my face as `Iz.jsx` draws it, on `amber`. The nav, the browser tab and the phone icon all use it. The PNGs in
+`public/icons/` are made from it, so change them together and raise the `?v=` number in `index.html` and the manifest.
 
 ## Colour
 | Token | Hex | Use |
@@ -86,7 +87,7 @@ the selected work with a black card for Oyen. The fan works out its angles from 
 | `ink-muted` / `--sky` | `#545B68` | secondary text |
 | `accent` | `#2338C4` | links, buttons, focus. The only accent in the interface. |
 
-The seven card colours (`clay`, `amber`, `cream`, `sage`, `pink`, `lilac`, `aqua`) belong to the drawings, the cards and the
+The seven card colours (`clay`, `amber`, `cream`, `sage`, `pink`, `lilac`, `aqua`) belong to the drawings and the
 header of a project page. Text on them is always `night`.
 
 Dark panels (the demo boards) carry `.on-dark` or are listed beside it in `index.css`. Inside them the
@@ -95,7 +96,7 @@ same token names read light-on-dark values, so a component does not need two ver
 ## Type
 - Six sizes: 14, 16, 20, 28, 40, 56 px. The Tailwind size names map onto these six and nothing else. The shop sign scales
   with the drawing.
-- Bricolage Grotesque 700 for headings, signs and card numbers. General Sans for everything else.
+- Bricolage Grotesque 700 for headings and signs. General Sans for everything else.
 - JetBrains Mono for code and inside the demo boards.
 - Pages open at 40 px, sections at 28 px.
 
@@ -105,13 +106,22 @@ same token names read light-on-dark values, so a component does not need two ver
 - Boxes are for things you can open. Lists are rows with hairlines.
 - Tap targets are at least 44 px.
 
+## On a phone
+Most visitors come on a phone, so it is designed there first.
+- The street is wider than the screen and is swiped. It opens on my shop, moves a little once to show that it can, and has an
+  arrow on each side. On a laptop it fits.
+- Drawings run at half the frame rate on touch screens and stop when they are off screen. The parallax is only for a mouse.
+- Small things in a drawing have an invisible 44 px area around them.
+- The chat is a sheet from the bottom that stays above the keyboard. The cat's "Ask me" goes away after three seconds.
+
 ## Adding something
 - **A job:** add it to `src/constants/index.js`. With `shop: { sign, art }` it also gets a shop on the terrace; `art` names a
   doorway in `Terrace.jsx`, or a whole building from `PLACES`. Leadership and education entries always need one. Only
   entries with a `brief` are on the home page.
 - **A project:** add it to `src/live/projects.js` and `src/content/systems.js`, draw its picture in `Posters.jsx`, and add
   its address to `public/sitemap.xml`. Its demo is a file in `src/live/`, listed in `LOAD` in `core.js`.
-- **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. A new kind of thing also needs a
+- **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. A place can also have a
+  postcard from `Postcards.jsx`. A new kind of thing also needs a
   drawing in `things.jsx` and a place in `Kopitiam.jsx`.
 - **A page:** give it a shop on the street and a room in `Rooms.jsx`, and open it with `ShopHead`.
 
@@ -119,5 +129,5 @@ same token names read light-on-dark values, so a component does not need two ver
 - Copy is first person and plain. Facts come from the repos, the résumé or the paper.
 - In `src/constants/index.js`, `brief` is the short version on the home page. `/about` and the chat get `story` (how it
   felt) and `points` (what got done). The figures match the résumé, so change both together.
-- Blank picks must be filled or removed before launch.
+- What is on the kopitiam's table is public. Leave out names of family and friends, and where I am at a fixed time.
 - The Maxis page shows the shape of the system only: no internal names, prompts, screenshots or data.

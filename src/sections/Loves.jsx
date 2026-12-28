@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 
 import Kopitiam from '../scenes/Kopitiam.jsx';
 import { calm } from '../scenes/Scene.jsx';
+import Postcard from '../scenes/Postcards.jsx';
 import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
 
@@ -95,9 +96,11 @@ const Taken = ({ entry, from, onDone }) => {
         </div>
         <ul className="lv-list">
           {entry.picks.map((p) => (
-            <li key={p.title} className="lv-row">
+            <li key={p.title} className={`lv-row ${p.card ? 'lv-trip' : ''}`}>
+              {p.card && <Postcard name={p.card} />}
               <b>{p.title}</b>
               {p.by && <span> by {p.by}</span>}
+              {p.at && <p>{p.at}</p>}
               {p.why && <p>{p.why}</p>}
               {p.link && (
                 <a href={p.link.href} target="_blank" rel="noopener noreferrer">
@@ -106,13 +109,6 @@ const Taken = ({ entry, from, onDone }) => {
               )}
             </li>
           ))}
-          {entry.picks.length === 0 &&
-            entry.ask.map((q) => (
-              <li key={q} className="lv-row lv-blank">
-                <b>{q}</b>
-                <p>Still choosing.</p>
-              </li>
-            ))}
         </ul>
         <button type="button" className="lv-x" aria-label="Put it back" onClick={close}>
           <X size={20} aria-hidden="true" />

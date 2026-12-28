@@ -1,9 +1,11 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { play } from '../sound/sound.js';
 import SoundButton from '../sound/SoundButton.jsx';
-import { pressRadio, useRadio } from '../sound/radio.js';
+import { StreetRadio } from '../sound/RadioDock.jsx';
+import { useRadio } from '../sound/radio.js';
 import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
@@ -421,9 +423,56 @@ const Lights = () => (
   </g>
 );
 
+/* On a narrow window the street is wider than the screen. This starts it at the middle shop, says which way there is more
+   to see, and rocks it once so that it is clear it can be swiped. */
+const usePan = () => {
+  const pan = useRef(null);
+  const [more, setMore] = useState([false, false]);
+  useLayoutEffect(() => {
+    const el = pan.current;
+    let mid = 0.5; // which part of the street is in the middle of the window
+    const room = () => el.scrollWidth - el.clientWidth;
+    const look = () => {
+      const [l, r] = [el.scrollLeft > 24, el.scrollLeft < room() - 24];
+      setMore((was) => (was[0] === l && was[1] === r ? was : [l, r]));
+    };
+    const place = () => {
+      el.scrollLeft = mid * el.scrollWidth - el.clientWidth / 2;
+      look();
+    };
+    const scrolled = () => {
+      mid = (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth;
+      look();
+    };
+    const size = new ResizeObserver(place);
+    size.observe(el);
+    place();
+    el.addEventListener('scroll', scrolled, { passive: true });
+
+    let touched = false;
+    const touch = () => {
+      touched = true;
+    };
+    el.addEventListener('pointerdown', touch, { passive: true });
+    const hint = setTimeout(() => {
+      if (touched || calm() || room() < 24 || window.scrollY > 80) return;
+      const s = el.firstElementChild;
+      s.animate([{ translate: '0' }, { translate: '-34px' }, { translate: '26px' }, { translate: '0' }], { duration: 1500, easing: 'ease-in-out' });
+    }, 2600);
+    return () => {
+      clearTimeout(hint);
+      size.disconnect();
+      el.removeEventListener('scroll', scrolled);
+      el.removeEventListener('pointerdown', touch);
+    };
+  }, []);
+  const go = (way) => pan.current.scrollBy({ left: way * pan.current.clientWidth * 0.8, behavior: calm() ? 'auto' : 'smooth' });
+  return [pan, more, go];
+};
+
 const VIEW = [0, 0, 1600, 900];
 // What he does at the table: hello first, then mostly work.
-const DAY = ['wave', 'type', 'kopi', 'type', 'stretch', 'type', 'lift', 'read'];
+const DAY = ['wave', 'type', 'kopi', 'type', 'stretch', 'type', 'game', 'lift', 'read'];
 
 const hands = (min) => [((min / 60) % 12) * 30, (min % 60) * 6];
 const clock = (min) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`;
@@ -450,7 +499,10 @@ const Street = ({ name, onAsk }) => {
   const [h, m] = hands(min);
   const [pose, , setPose] = usePastime(DAY, 7000);
   const music = useRadio() === 'playing';
+  const [pan, [left, right], go] = usePan();
   return (
+    <div className={`st-w ${phase}`}>
+    <div className="st-pan" ref={pan}>
     <Scene view={VIEW} className="st">
       {(box) => (
         <>
@@ -543,19 +595,25 @@ const Street = ({ name, onAsk }) => {
               <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen" onPointerEnter={() => setPose('wave')} onFocus={() => setPose('wave')}>
                 <span>That’s me</span>
               </Spot>
-              <Spot at={[984, 668, 68, 52]} depth={-20} className="st-radio" onClick={pressRadio}>
-                <span>{music ? 'Pause the music' : 'Play my playlist'}</span>
-              </Spot>
               <CatSpot at={[898, 748, 98, 66]} onAsk={onAsk} />
               <Spot as="a" href="#things" at={[994, 730, 72, 80]} depth={-28} className="st-in" aria-label="Come in: things I love" />
+        </>
+      )}
+    </Scene>
+    </div>
+      <button type="button" className={`st-go l ${left ? '' : 'off'}`} disabled={!left} onClick={() => go(-1)} aria-label="Walk left, to Work">
+        <ChevronLeft size={22} aria-hidden="true" />
+      </button>
+      <button type="button" className={`st-go r ${right ? '' : 'off'}`} disabled={!right} onClick={() => go(1)} aria-label="Walk right, to Writing and About">
+        <ChevronRight size={22} aria-hidden="true" />
+      </button>
+              <StreetRadio />
               <div className="st-bar">
                 <SoundButton />
                 <StillButton />
                 <p>{live ? `${clock(min)} in Kuala Lumpur` : `${phase[0].toUpperCase()}${phase.slice(1)} on Jalan IZ`}</p>
               </div>
-        </>
-      )}
-    </Scene>
+    </div>
   );
 };
 

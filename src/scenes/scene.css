@@ -41,10 +41,27 @@
 .night .st-clouds{opacity:.08}
 
 /* ---------- the street ---------- */
-.st{height:max(clamp(440px,62svh,660px),46vw);max-height:900px}
+.st{height:min(var(--sth),900px)}
+:root{--sth:max(clamp(440px,62svh,660px),46vw)}
+@media (max-width:639px){:root{--sth:clamp(420px,56svh,660px)}}
+/* Never crop the street: where the window is narrower than the drawing, it is walked by swiping. It starts at the middle. */
+.st-w{--road:#565468;position:relative;overflow:hidden}
+.st-w.dusk{--road:#3f4049}
+.st-w.night{--road:#2b2a33}
+.st-pan{overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.st-pan::-webkit-scrollbar{display:none}
+.st-pan .st{width:max(100%,calc(var(--sth) * 16 / 9))}
+.st-go{position:absolute;z-index:2;top:calc(var(--sth) * .43);display:grid;place-items:center;width:44px;height:44px;color:#fff;cursor:pointer;transition:opacity .25s}
+.st-go::before{content:'';position:absolute;inset:4px;z-index:-1;border-radius:50%;background:rgb(20 17 15/.78)}
+.st-go.l{left:4px}.st-go.r{right:4px}
+.st-go.off{opacity:0;pointer-events:none}
+.st-go:focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:50%}
+@media (max-width:639px){
+  .st-w{padding-bottom:86px;background:var(--road);transition:background-color 1.2s}
+}
 .scene.walk{animation:st-walk .5s cubic-bezier(.6,0,.9,.6) both}
 @keyframes st-walk{to{transform:scale(3.2);opacity:0}}
-.st-sign{font:700 38px/1 var(--display);fill:#fff7e6;text-anchor:middle;letter-spacing:.01em}
+.st-sign{font:700 38px/1 var(--display);fill:#fff7e6;stroke:none;text-anchor:middle;letter-spacing:.01em}
 .st-road{font:600 17px/1 var(--body);fill:#fff;text-anchor:middle;stroke:none}
 .st-chalk{font:700 17px/1 var(--display);fill:#fff7e6;text-anchor:middle;stroke:none}
 .spot.st-name{display:grid;align-content:center;justify-items:center;text-align:center;color:#ffe9b8;pointer-events:none;background:var(--sign);border:calc(3 * var(--u)) solid var(--night);outline:calc(3 * var(--u)) solid var(--amber);outline-offset:calc(-14 * var(--u))}
@@ -60,6 +77,8 @@
 .st-bar button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
 
 .spot{z-index:1;color:inherit;text-decoration:none!important;cursor:pointer}
+/* small things are still 44 px to a finger */
+.spot::after{content:'';position:absolute;inset:min(0px,(100% - 44px) / 2)}
 .spot:focus-visible{outline:3px solid #fff;outline-offset:-2px;box-shadow:0 0 0 6px var(--accent);border-radius:8px}
 .spot > span{position:absolute;left:50%;bottom:calc(100% + 6px);translate:-50% 6px;opacity:0;padding:9px 13px;border-radius:99px;background:#fff;color:var(--night);border:2px solid var(--night);font:600 14px/1 var(--body);white-space:nowrap;transition:opacity .15s,translate .2s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .st-door > span{bottom:auto;top:66%}

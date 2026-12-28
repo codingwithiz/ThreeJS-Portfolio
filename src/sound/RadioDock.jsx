@@ -1,14 +1,49 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Pause, Play, X } from 'lucide-react';
 
-import { PLAYLIST, stopRadio, tune, useRadio } from './radio.js';
+import { PLAYLIST, pressRadio, stopRadio, tune, useRadio } from './radio.js';
 import './radio.css';
 
 const SAYS = {
+  off: 'My playlist',
   tuning: 'Tuning in',
   ready: 'Press play to listen',
   playing: 'Playing',
   failed: 'No signal from Spotify',
+};
+
+/* The bars, the name of the playlist and what the radio is doing. */
+const Face = ({ state, live }) => (
+  <>
+    <span className="rd-eq" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+    <p>
+      <b>{PLAYLIST.name}</b>
+      <span role={live ? 'status' : undefined}>{SAYS[state]}</span>
+    </p>
+  </>
+);
+
+/* The radio on the home street. Pressing it brings up the dock below, and after that it plays and pauses. */
+export const StreetRadio = () => {
+  const state = useRadio();
+  const playing = state === 'playing';
+  const Icon = playing ? Pause : Play;
+  return (
+    <div className={`rd here ${state}`}>
+      <span className="rd-grip" aria-hidden="true" />
+      <div className="rd-h">
+        <Face state={state} />
+        <button type="button" className="rd-go" onClick={pressRadio} aria-label={playing ? 'Pause the music' : 'Play my playlist'}>
+          <Icon size={20} fill="currentColor" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
 };
 
 /* The radio, brought to the bottom of the window so that it keeps playing while the visitor walks around. */
@@ -38,16 +73,7 @@ const RadioDock = () => {
     <aside className={`rd ${low ? 'low' : ''} ${state}`} aria-label="Radio">
       <span className="rd-grip" aria-hidden="true" />
       <div className="rd-h">
-        <span className="rd-eq" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        <p>
-          <b>{PLAYLIST.name}</b>
-          <span role="status">{SAYS[state]}</span>
-        </p>
+        <Face state={state} live />
         <button type="button" onClick={() => setLow(!low)} aria-expanded={!low} aria-label={low ? 'Bring the radio up' : 'Tuck the radio away'}>
           {low ? <ChevronUp size={20} aria-hidden="true" /> : <ChevronDown size={20} aria-hidden="true" />}
         </button>

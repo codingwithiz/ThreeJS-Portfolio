@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#15171c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <clipPath id="a"><rect x="1.5" y="1.5" width="61" height="61" rx="14"/></clipPath>
+  <g clip-path="url(#a)">
+    <path d="M0 0h64v64H0z" fill="#ffd23f" stroke="none"/>
+    <path d="M6 70c0-14 10-19 20-20h12c10 1 20 6 20 20z" fill="#24306f"/>
+    <path d="M24 49l8 12 8-12z" fill="#cfe0ff"/>
+    <path d="M12.500 33c-6-2.500-7 9 0 10M51.500 33c6-2.500 7 9 0 10" fill="#eebb8f"/>
+    <path d="M12.500 30c0-17 8-24 19.500-24s19.500 7 19.500 24c0 16-9 25-19.500 25S12.500 46 12.500 30z" fill="#f6cda4"/>
+    <path d="M11.500 37C4 11 14-4 33-4c18 0 28 15 20 41-2.500-1.500-3-6.500-4-13-5-1.500-9.500-5-12-9.500-5 8-14 11-22 11-1.700 4.500-2.300 9.500-3.500 11.500z" fill="#15171c" transform="translate(0 6) scale(1 .86)"/>
+    <g fill="#fff" fill-opacity=".45"><circle cx="23.500" cy="35" r="6.600"/><circle cx="40.500" cy="35" r="6.600"/></g>
+    <path d="M30 34.500h4" fill="none"/>
+    <circle cx="24" cy="35.500" r="2.300" fill="#15171c" stroke="none"/><circle cx="40" cy="35.500" r="2.300" fill="#15171c" stroke="none"/>
+    <path d="M26.500 46.500q5.500 4.600 11 0" fill="none"/>
+  </g>
+  <rect x="1.500" y="1.500" width="61" height="61" rx="14" fill="none"/>
+</svg>

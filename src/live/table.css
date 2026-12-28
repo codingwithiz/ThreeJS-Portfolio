@@ -30,7 +30,9 @@
 
 .pnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--edge)}
 .pnav-in{display:flex;align-items:center;gap:8px;min-height:60px;padding-inline:var(--in)}
-.pnav-m{font:700 20px/1 var(--display);background:var(--accent);color:#fff;border-radius:8px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.pnav-m{width:44px;height:44px;flex:none}
+.pnav-m img{display:block;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.pnav-m:hover img{transform:rotate(-6deg) scale(1.06)}
 .pnav-l{display:flex;flex:1;justify-content:space-between;max-width:300px;margin-left:8px}
 .pnav-l a{font:500 16px var(--body);color:var(--sky);padding:0 6px;min-height:44px;display:inline-flex;align-items:center}
 .pnav-l a:hover{color:var(--ink)}
@@ -54,70 +56,6 @@
 .hero-g b{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero-cta a{text-decoration:none}
-
-/* ---------- the hand of cards, one per project, under the selected work on the home page.
-   Each card is turned about a point below the hand; the angles come from the number of cards (--n). ---------- */
-.hand{margin-top:36px}
-.deck{--w:98px;--h:138px;--mid:calc((var(--n) - 1) / 2);--turn:calc(52deg / (var(--n) - 1));position:relative;height:212px;isolation:isolate}
-.deck .card{position:absolute;left:calc(50% - var(--w) / 2);bottom:38px;width:var(--w);height:var(--h);padding:8px;overflow:hidden;transform-origin:50% 185%;transform:rotate(calc((var(--i) - var(--mid)) * var(--turn)))}
-.hand-h{font-size:14px;color:var(--sky);text-align:center}
-
-.card{font-family:var(--body);text-align:left;text-decoration:none!important;display:flex;flex-direction:column;flex:none;width:150px;height:212px;padding:10px 12px 12px;border:2px solid var(--night);border-radius:12px;box-shadow:3px 3px 0 var(--night);background:var(--c);color:var(--night);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
-.card-no{font:600 14px/1 var(--body)}
-.card-f{font:700 28px/1 var(--display);letter-spacing:-.03em}
-.card-u{font-size:14px;line-height:1.25;margin-top:4px}
-.card-n{font:600 14px/1.2 var(--body);margin-top:auto;padding-top:6px;border-top:2px solid currentColor}
-.card.c-oyen{background:var(--night);color:var(--cream)}
-.c-oyen .oy{width:92px;margin:2px auto 0;stroke:#14110f}
-.c-oyen .card-f{color:var(--amber);padding-top:8px;border-top:2px solid var(--cream)}
-/* dealt once, on load. backwards fill: each card waits off the table, then lands in its resting place. */
-.deck .card{animation:deal .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(80ms + var(--i) * 55ms)}
-@keyframes deal{from{opacity:0;transform:translateY(60px) rotate(-12deg) scale(.8)}}
-/* on a phone the cards are too narrow for their captions: number, picture and name do the job */
-@container proto (max-width:719px){
-  .deck .card-u{display:none}
-  .deck .card-f{font-size:20px}
-  .deck .mini{zoom:.8;margin:6px 0}
-  .deck .c-oyen .oy{width:62px}
-}
-
-/* the little loops on the card faces, drawn in the card's own ink. They play while a card is pointed at, and rest as a finished picture. */
-.card:not(:hover,:focus-visible) .mini *,.card:not(:hover,:focus-visible) .mini *::after{animation:none!important}
-.mini{display:block;position:relative;height:48px;margin:8px 0 10px;color:var(--night)}
-.mini-maxis{display:flex;align-items:flex-end;justify-content:space-between;width:96px;padding-bottom:6px}
-.mini-maxis i{width:12px;height:12px;border-radius:50%;border:2.5px solid currentColor}
-.mini-maxis b{position:absolute;left:0;bottom:22px;width:12px;height:12px;border-radius:3px;background:var(--cream);border:2px solid currentColor;animation:mn-hop 3.4s infinite}
-@keyframes mn-hop{0%,8%{transform:translate(0,0)}14%{transform:translate(10.5px,-12px)}20%,28%{transform:translate(21px,0)}34%{transform:translate(31.5px,-12px)}40%,48%{transform:translate(42px,0)}54%{transform:translate(52.5px,-12px)}60%,68%{transform:translate(63px,0)}74%{transform:translate(73.5px,-12px)}80%,90%{transform:translate(84px,0);opacity:1}95%{transform:translate(84px,0);opacity:0}96%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:1}}
-.mini-iz i{position:absolute;left:0;bottom:4px;width:64px;height:16px;border:2.5px solid currentColor;border-radius:5px;background:linear-gradient(currentColor,currentColor) center/28px 3px no-repeat}
-.mini-iz b{position:absolute;left:22px;bottom:16px;width:20px;height:20px;border-radius:50%;background:var(--cream);border:2.5px solid currentColor;animation:mn-coin 2.4s cubic-bezier(.5,0,.8,.5) infinite}
-@keyframes mn-coin{0%{transform:translateY(-12px);opacity:0}15%{transform:translateY(-12px);opacity:1}55%{transform:translateY(0);opacity:1}70%,100%{transform:translateY(8px) scaleY(.2);opacity:0}}
-.mini-crux{display:grid;gap:7px;align-content:center}
-.mini-crux i{height:7px;width:66px;border-radius:2px;background:rgba(20,17,15,.18);position:relative;overflow:hidden}
-.mini-crux i:nth-child(2){width:46px}.mini-crux i:nth-child(3){width:56px}
-.mini-crux i::after{content:"";position:absolute;inset:0;background:currentColor;transform:scaleX(0);transform-origin:left;animation:mn-mark 3.6s infinite both}
-.mini-crux i:nth-child(2)::after{animation-delay:.45s}.mini-crux i:nth-child(3)::after{animation-delay:.9s}
-@keyframes mn-mark{0%,5%{transform:scaleX(0)}25%,80%{transform:scaleX(1);opacity:1}92%,100%{transform:scaleX(1);opacity:0}}
-.mini-crux b{position:absolute;left:76px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--sage);border:2.5px solid currentColor;animation:mn-tick 3.6s infinite}
-.mini-crux b::after{content:"";position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-@keyframes mn-tick{0%,50%{transform:scale(0)}58%{transform:scale(1.2)}64%,86%{transform:scale(1)}94%,100%{transform:scale(0)}}
-.mini-bina{width:44px;border:2.5px solid currentColor;border-radius:7px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:4px}
-.mini-bina i{height:8px;border-radius:2px;background:currentColor;animation:mn-stack 3s infinite both}
-.mini-bina i:nth-child(1){animation-delay:.7s}.mini-bina i:nth-child(2){animation-delay:.35s}
-@keyframes mn-stack{0%{transform:translateY(-26px);opacity:0}12%,78%{transform:none;opacity:1}90%,100%{transform:none;opacity:0}}
-.mini-flood{display:flex;gap:9px;align-items:flex-end}
-.mini-flood i{width:14px;height:42px;border:2.5px solid currentColor;border-radius:7px;position:relative;overflow:hidden}
-.mini-flood i::after{content:"";position:absolute;inset:0;background:currentColor;transform:scaleY(.15);transform-origin:bottom;animation:mn-fill 4s ease-in-out infinite}
-.mini-flood i:nth-child(2)::after{animation-delay:-.7s}.mini-flood i:nth-child(3)::after{animation-delay:-1.5s}.mini-flood i:nth-child(4)::after{animation-delay:-2.3s}
-@keyframes mn-fill{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(.92)}}
-.mini-niaga i{position:absolute;top:0;width:22px;height:25px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:currentColor;opacity:.2;animation:mn-tw 2.8s ease-in-out infinite}
-.mini-niaga i:nth-child(1){left:12px}.mini-niaga i:nth-child(2){left:36px;animation-delay:-.9s}.mini-niaga i:nth-child(3){left:60px;animation-delay:-1.7s}
-.mini-niaga i:nth-child(n+4){top:20px}
-.mini-niaga i:nth-child(4){left:0;animation-delay:-2.2s}.mini-niaga i:nth-child(5){left:24px;animation-delay:-.4s}.mini-niaga i:nth-child(6){left:48px;animation-delay:-1.3s}.mini-niaga i:nth-child(7){left:72px;animation-delay:-2.5s}
-@keyframes mn-tw{0%,100%{opacity:.18}50%{opacity:1}}
-.mini-akar svg{display:block;width:96px;height:46px;overflow:visible}
-.mini-akar path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:mn-root 3.4s ease-in-out infinite}
-@keyframes mn-root{0%{stroke-dashoffset:1;opacity:1}45%,82%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
-
 
 /* ---------- selected work ---------- */
 .feats{display:grid;gap:24px}
@@ -204,8 +142,6 @@ textarea.fld{resize:vertical}
   .sec{padding-block:44px}
   .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding-block:32px 28px}
   .hero-t{font-size:28px;line-height:1.25}
-  .deck{--w:160px;--h:226px;--turn:calc(62deg / (var(--n) - 1));height:346px}
-  .deck .card{padding:10px 12px 12px;bottom:64px}
   .feats{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
   .feat:first-child{grid-row:span 2}
   .feat:first-child h3{font-size:28px}
@@ -224,7 +160,5 @@ textarea.fld{resize:vertical}
   .duo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:72px}
   .win-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-/* a card lifts out of the hand when you point at it */
-.deck .card:is(:hover,:focus-visible){transform:rotate(calc((var(--i) - var(--mid)) * var(--turn))) translateY(-18px);z-index:3}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -163,7 +163,7 @@ const About = () => {
           {refs.map((r) => (
             <figure className="ref" key={r.id}>
               <figcaption>
-                <img src={encodeURI('/' + r.img)} width="48" height="48" alt="" loading="lazy" />
+                <img src={r.img} width="48" height="48" alt="" loading="lazy" />
                 <span>
                   <b>{r.name}</b>
                   {r.position}

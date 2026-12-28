@@ -57,6 +57,7 @@ const Chat = ({ from, onClose }) => {
   const [phase, setPhase] = useState('idle'); // idle, think, talk, happy or nap
   const list = useRef(null);
   const field = useRef(null);
+  const box = useRef(null);
   const cat = useRef(null);
   const stop = useRef(null);
   const busy = phase === 'think' || phase === 'talk';
@@ -82,6 +83,20 @@ const Chat = ({ from, onClose }) => {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
+
+  // An iPhone lays its keyboard over the page without saying so, so the chat is lifted by the part that is covered.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return undefined;
+    const lift = () => box.current.style.setProperty('--kb', `${Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))}px`);
+    lift();
+    vv.addEventListener('resize', lift);
+    vv.addEventListener('scroll', lift);
+    return () => {
+      vv.removeEventListener('resize', lift);
+      vv.removeEventListener('scroll', lift);
+    };
+  }, []);
 
   // The cat jumps from where it was to the top of the chat.
   useEffect(() => {
@@ -163,7 +178,7 @@ const Chat = ({ from, onClose }) => {
   return (
     <>
       <div className="oyc-dim" onClick={onClose} aria-hidden="true" />
-      <div role="dialog" aria-labelledby="oyc-t" className="oyc">
+      <div ref={box} role="dialog" aria-labelledby="oyc-t" className="oyc">
         <Oyen ref={cat} mood={mood} />
         <div className="oyc-h">
           <div>

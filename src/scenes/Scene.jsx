@@ -46,7 +46,9 @@ const Scene = ({ view, className = '', children, ...rest }) => {
       el.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     };
     const onScroll = () => on && scroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // A phone scrolls more smoothly when the layers stay put.
+    const mouse = window.matchMedia('(hover: hover)').matches;
+    if (mouse) window.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('pointermove', move);
     return () => {
       io.disconnect();

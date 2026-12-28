@@ -9,7 +9,7 @@ const SKIN = '#f6cda4';
 /* Ing Zhen, drawn. (0, 0) is where the shirt meets the table, up is negative, and the head is 48 wide.
    A pose says where the hands, the head and the eyes are at time t (seconds). The drawing eases from one pose to the
    next, and the arms are hoses that reach whatever the hands do, so a new pose is one more function here. */
-const REST = { lx: -22, ly: -6, rx: 22, ry: -6, le: 1, re: 1, hx: 0, hy: 0, hr: 0, by: 0, ex: 0, ey: 0, lid: 0, m: 4, cup: 0 };
+const REST = { lx: -22, ly: -6, rx: 22, ry: -6, le: 1, re: 1, hx: 0, hy: 0, hr: 0, by: 0, ex: 0, ey: 0, lid: 0, m: 4, cup: 0, rk: 0, sx: 92, sy: -150, sr: 0 };
 const { sin, cos, PI } = Math;
 const wave = (t, s) => sin((t / s) * 2 * PI);
 /* 0 to 1 and back within a loop of `s` seconds: up from a to b, down from c to d (as shares of the loop) */
@@ -25,6 +25,22 @@ export const POSES = {
     const up = hold(t, 5, 0.12, 0.3, 0.56, 0.72);
     const sip = hold(t, 5, 0.27, 0.33, 0.54, 0.6);
     return { lx: -20, ly: -5, rx: 24 - 15 * up, ry: -13 - 34 * up, cup: -26 * sip, lid: sip, hr: -5 * sip, hy: 1.4 * sip, m: 5.5 - 2 * sip };
+  },
+  eat: (t) => {
+    const up = hold(t, 3.4, 0.1, 0.32, 0.5, 0.7);
+    const bite = hold(t, 3.4, 0.36, 0.42, 0.8, 0.86);
+    return { lx: -20, ly: -5, rx: 26 - 10 * up, ry: -8 - 38 * up, ex: 1.6 * (1 - up), ey: 2 * (1 - up), hr: 3 - 5 * up, hy: 1.2 * bite * Math.abs(wave(t, 0.5)), m: 3 + 3 * bite };
+  },
+  game: (t) => {
+    const goal = hold(t, 7, 0.72, 0.76, 0.92, 0.97);
+    return { lx: -20, ly: -30 - 24 * goal, rx: 20, ry: -30 - 24 * goal + 1.6 * wave(t, 0.26), ey: 1.9 - 2.4 * goal, ex: 1.4 * wave(t, 1.7), hr: 3 * wave(t, 2.3), hy: 1.6 * (1 - goal), by: -3 * goal, m: 2.5 + 6 * goal };
+  },
+  smash: (t) => {
+    // the shuttle comes in, is hit halfway through the loop, and goes back the way it came
+    const p = (t / 1.7) % 1;
+    const far = Math.abs(p - 0.5) * 2;
+    const hit = hold(t, 1.7, 0.36, 0.5, 0.56, 0.86);
+    return { lx: -26, ly: -14 - 14 * hit, rx: 36 + 8 * hit, ry: -52 - 34 * hit, re: 0.4, rk: -34 + 62 * hit, sx: 68 + 46 * far, sy: -132 - 44 * far * (1.25 - far) - 8 * far, sr: p < 0.5 ? 60 : -120, ex: 2, ey: -1.4, hr: 5 - 6 * hit, by: -3 * hit, m: 4 + 3 * hit };
   },
   read: (t) => {
     const p = (t / 3.2) % 1;
@@ -82,6 +98,9 @@ const paint = (el, v) => {
   set('mouth', 'd', v.m < 0 ? `M-5 -65q5 ${(-v.m * 0.9).toFixed(2)} 10 0q-5 ${(v.m * 1.3).toFixed(2)} -10 0z` : `M-6 -65q6 ${v.m.toFixed(2)} 12 0`);
   set('mouth', 'fill', v.m < 0 ? '#7a2f2a' : 'none');
   set('cup', 'transform', `rotate(${v.cup.toFixed(1)})`);
+  set('racket', 'transform', `rotate(${v.rk.toFixed(1)})`);
+  set('shut', 'transform', `translate(${v.sx.toFixed(1)} ${v.sy.toFixed(1)}) rotate(${v.sr.toFixed(0)})`);
+  set('phone', 'transform', `translate(0 ${((v.ly + v.ry) / 2).toFixed(2)})`);
   set('bar', 'transform', `translate(${((v.lx + v.rx) / 2).toFixed(2)} ${((v.ly + v.ry) / 2).toFixed(2)})`);
 };
 
@@ -115,8 +134,10 @@ const Iz = ({ pose = 'type', x = 0, y = 0, s = 1, legs = false, music = false })
     let raf;
     let last;
     let t = 0;
+    const gap = window.matchMedia('(hover: hover)').matches ? 0 : 30; // about 30 pictures a second is plenty on a phone
     const tick = (ms) => {
       raf = requestAnimationFrame(tick);
+      if (ms - last < gap) return;
       const dt = Math.min((ms - (last ?? ms)) / 1000, 0.05);
       last = ms;
       if (!scene.classList.contains('live')) return; // off screen, or motion is paused
@@ -180,6 +201,15 @@ const Iz = ({ pose = 'type', x = 0, y = 0, s = 1, legs = false, music = false })
           <path d="M-66-22h11v44h-11zM55-22h11v44H55z" fill="var(--clay)" />
           <path d="M-78-14h11v28h-11zM67-14h11v28H67z" fill="var(--amber)" />
         </g>
+        <g ref={at('phone')} className="iz-p iz-phone">
+          <path d="M-23-12h46v24h-46z" fill="var(--sage)" />
+          <circle cx="-16" cy="-5" r="3" fill="#fff" strokeWidth="1.8" />
+        </g>
+        <g ref={at('shut')} className="iz-p iz-shut">
+          <path d="M0-3l-6-14h12z" fill="#fff" strokeWidth="2" />
+          <path d="M-2-5l-1-11M2-5l1-11" strokeWidth="1.4" />
+          <circle r="4" fill="var(--clay)" strokeWidth="2" />
+        </g>
         {['l', 'r'].map((k) => (
           <g key={k} fill="none">
             <path ref={at(k + '1')} strokeWidth="16" />
@@ -205,6 +235,20 @@ const Iz = ({ pose = 'type', x = 0, y = 0, s = 1, legs = false, music = false })
               <path d="M-16-9c7 3 15 3 22 0" fill="none" stroke="#2f8f66" strokeWidth="2.4" />
               <ellipse cx="-5" cy="-16" rx="12" ry="3.2" fill="#6b3518" strokeWidth="2" />
               <path className="iz-steam" d="M-9-23c-3-4 3-6 0-10M-1-23c-3-4 3-6 0-10" fill="none" stroke="#fff" strokeWidth="3" />
+            </g>
+          </g>
+          <g className="iz-p iz-sticks">
+            <path d="M-2 2l-20-14M2-3l-22-11" strokeWidth="5" />
+            <path d="M-2 2l-20-14M2-3l-22-11" stroke="#c98243" strokeWidth="2" />
+            <path d="M-29-19c4-6 13-4 13 2s-13 7-13-2z" fill="#fff7e6" strokeWidth="2" />
+          </g>
+          <g className="iz-p iz-racket">
+            <g ref={at('racket')}>
+              <path d="M0 6v-40" strokeWidth="6" />
+              <path d="M0 6v-40" stroke="var(--clay)" strokeWidth="2.4" />
+              <ellipse cx="0" cy="-52" rx="14" ry="19" fill="#fff" fillOpacity=".55" strokeWidth="6" />
+              <path d="M-7-66v28M0-70v36M7-66v28M-12-60h24M-13-52h26M-12-44h24" strokeWidth="1" />
+              <ellipse cx="0" cy="-52" rx="14" ry="19" stroke="var(--clay)" strokeWidth="2.4" fill="none" />
             </g>
           </g>
           <g className="iz-p iz-tool">

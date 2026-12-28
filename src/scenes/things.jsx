@@ -1,40 +1,22 @@
-import { range } from './range.js';
-
 const INK = 'var(--night)';
-const mix = (a, b, t) => a + (b - a) * t;
 
-/* The six things on the table. Each is drawn in its own box (w by h) so the same drawing can stand in the kopitiam and
-   on its card. A part with an `m-` class moves once when the thing is pointed at (kopitiam.css). An outline in ink means
-   it can be opened. */
-const Caps = () => {
-  // a board of 6 by 4 squares, seen from the chair
-  const at = (u, v) => [mix(mix(24, 0, v), mix(146, 170, v), u), mix(8, 58, v)];
-  const quad = (c, r) => `M${[at(c / 6, r / 4), at((c + 1) / 6, r / 4), at((c + 1) / 6, (r + 1) / 4), at(c / 6, (r + 1) / 4)].map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}z`;
-  const cap = (c, r, fill, cls) => {
-    const [x, y] = at((c + 0.5) / 6, (r + 0.5) / 4);
-    return (
-      <g key={`${c}${r}`} className={cls}>
-        <ellipse cx={x} cy={y + 1} rx="10" ry="5.5" fill={fill} strokeWidth="2" />
-        <ellipse cx={x} cy={y - 2.5} rx="10" ry="5.5" fill={fill} strokeWidth="2" />
-        <ellipse cx={x} cy={y - 2.5} rx="5" ry="2.5" fill="#fff7e6" stroke="none" />
-      </g>
-    );
-  };
-  return (
-    <>
-      <path d="M0 58h170v9H0z" fill="#8a4b2a" />
-      <path d="M24 8h122l24 50H0z" fill="#fff1d8" />
-      <path d={range(4).flatMap((r) => range(6).filter((c) => (r + c) % 2).map((c) => quad(c, r))).join('')} fill="#c0532f" strokeWidth="1" />
-      {cap(0, 0, 'var(--aqua)')}
-      {cap(2, 0, 'var(--aqua)')}
-      {cap(5, 1, 'var(--aqua)')}
-      {cap(1, 2, 'var(--amber)')}
-      {cap(4, 3, 'var(--amber)')}
-      {cap(3, 2, 'var(--amber)', 'm-hop')}
-    </>
-  );
-};
+/* A head and shoulders for the photographs. */
+const Face = ({ x, y, s = 1, shirt, hair, glasses }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} strokeWidth="2">
+    <path d="M-15 30c0-14 6-18 15-18s15 4 15 18z" fill={shirt} />
+    <circle r="11" fill="#f6cda4" />
+    <path d={hair} fill={INK} />
+    {glasses && <path d="M-9 1a4 4 0 1 0 8 0 4 4 0 1 0-8 0zM1 1a4 4 0 1 0 8 0 4 4 0 1 0-8 0z" fill="none" strokeWidth="1.4" />}
+    <path d="M-3 6q3 2 6 0" fill="none" strokeWidth="1.6" />
+  </g>
+);
+const SHORT = 'M-12-1c-2-18 26-18 24 0-4-6-20-6-24 0z';
+const LONG = 'M-14 10c-4-34 32-34 28 0h-4c2-8 0-12-2-15-5-2-11-2-16 0-2 3-4 7-2 15z';
+const CURLY = 'M-13 1c-5-6 0-15 6-14 4-5 14-3 14 1 7 1 8 9 5 13-3-6-21-8-25 0z';
 
+/* The things in the kopitiam. Each is drawn in its own box (w by h) so the same drawing can stand in the scene and on its
+   card. A part with an `m-` class moves once when the thing is pointed at (kopitiam.css). An outline in ink means it can
+   be opened. */
 export const THINGS = {
   books: {
     w: 116,
@@ -101,17 +83,18 @@ export const THINGS = {
         <path d="M4 102h148v6c0 7-5 12-12 12H16c-7 0-12-5-12-12z" fill={INK} opacity=".18" stroke="none" />
         <path d="M22 120l-5 8M134 120l5 8" strokeWidth="5" />
         <rect x="14" y="32" width="98" height="76" rx="16" fill="#17233f" />
+        {/* tonight: a small ship, a long way from home */}
         <g className="m-screen" stroke="none">
-          <path d="M18 46c0-6 6-10 12-10h66c6 0 12 4 12 10v24H18z" fill="#8ee3f5" />
-          <path d="M18 70h90v24c0 6-6 10-12 10H30c-6 0-12-4-12-10z" fill="#3f9d6b" />
-          <path d="M60 72h6l20 32H40z" fill="#565468" />
-          <path d="M62 78h2l1 6h-4zM60 90h6l2 9H58z" fill="#fff7e6" />
-          <circle cx="92" cy="50" r="7" fill="#ffd23f" />
-          <g className="tv-car">
-            <path d="M42 86h28v-8l-6-10H50l-8 10z" fill="#e8412f" />
-            <path d="M51 71h6v7h-9zM60 71h3l4 7h-7z" fill="#d8f1f5" />
-            <circle cx="49" cy="87" r="4.5" fill="#14110f" />
-            <circle cx="64" cy="87" r="4.5" fill="#14110f" />
+          <path d="M18 48c0-7 6-12 13-12h64c7 0 13 5 13 12v44c0 7-6 12-13 12H31c-7 0-13-5-13-12z" fill="#1b2a63" />
+          <path d="M30 48h3v3h-3zM52 42h2v2h-2zM98 60h3v3h-3zM88 44h2v2h-2zM26 76h2v2h-2zM70 96h3v3h-3zM46 92h2v2h-2z" fill="#fff7e6" />
+          <circle cx="32" cy="92" r="17" fill="#e8a13a" />
+          <circle cx="32" cy="92" r="11" fill="#ffd23f" />
+          <circle cx="94" cy="50" r="7" fill="#7fd0c0" />
+          <g className="tv-ship">
+            <path d="M50 73l-13 7 5-10z" fill="#ff8a3c" />
+            <path d="M44 62l22-6c8-2 16 2 18 8-2 6-10 10-18 8l-20-2z" fill="#f4f1ea" />
+            <path d="M48 60l-6-9 14 5zM50 71l-2 10 10-8z" fill="#e8412f" />
+            <circle cx="70" cy="63" r="4" fill="#8ee3f5" />
           </g>
         </g>
         <path d="M24 44c4-5 10-6 16-6" stroke="#fff" strokeWidth="4" fill="none" opacity=".7" />
@@ -122,35 +105,90 @@ export const THINGS = {
       </>
     ),
   },
-  kopi: {
-    w: 172,
-    h: 92,
+  food: {
+    w: 178,
+    h: 96,
     draw: (
       <>
-        {/* kaya toast */}
-        <ellipse cx="50" cy="74" rx="50" ry="14" fill="#fff" />
-        <ellipse cx="50" cy="71" rx="38" ry="9" fill="#e4ecf5" strokeWidth="1.8" />
-        <path d="M14 68l12-16h56l8 14v6H14z" fill="#c98243" />
-        <path d="M14 67h76v5H14z" fill="#7fb356" strokeWidth="2" />
-        <path d="M18 56l12-16h52l8 14v6H18z" fill="#e0a05a" />
-        <path d="M30 45h44M27 51h52" stroke="#9a5a28" strokeWidth="3" />
-        <path d="M40 40h22v7H40z" fill="#ffe27a" strokeWidth="2" />
-        {/* the cup */}
-        <path className="m-steam" d="M112 14c-7-8 7-12 0-22" fill="none" stroke="#fff" strokeWidth="5" />
-        <path className="m-steam m-late" d="M130 12c-7-8 7-12 0-22" fill="none" stroke="#fff" strokeWidth="5" />
-        <ellipse cx="122" cy="80" rx="46" ry="12" fill="#fff" />
-        <ellipse cx="122" cy="78" rx="28" ry="6" fill="#d9e3ee" strokeWidth="1.8" />
-        <path d="M150 36c22-6 24 26-6 26" fill="none" strokeWidth="11" />
-        <path d="M150 36c22-6 24 26-6 26" fill="none" stroke="#fff" strokeWidth="5" />
-        <path d="M88 26h66c2 28-6 44-18 52h-30C94 70 86 54 88 26z" fill="#fff" />
-        <path d="M89 44c22 6 42 6 64 0" fill="none" stroke="#2f8f66" strokeWidth="3" />
-        <path d="M112 58c4-6 14-6 18 0-4 6-14 6-18 0zM102 56l8 2-7 4zM140 56l-8 2 7 4z" fill="#2f8f66" strokeWidth="1.5" />
-        <ellipse cx="121" cy="26" rx="33" ry="8.5" fill="#fff" />
-        <ellipse cx="121" cy="27.5" rx="27" ry="5.5" fill="#6b3518" strokeWidth="2" />
+        {/* dim sum, in its basket */}
+        <path d="M2 58h84v26c0 6-18 11-42 11S2 90 2 84z" fill="#d9a05b" />
+        <path d="M2 66c14 8 70 8 84 0M2 78c14 8 70 8 84 0" fill="none" strokeWidth="2" />
+        <ellipse cx="44" cy="58" rx="42" ry="13" fill="#e8bd80" />
+        <ellipse cx="44" cy="58" rx="35" ry="9.5" fill="#fff7e6" strokeWidth="2" />
+        <path d="M14 58c0-14 26-14 26 0-4 5-22 5-26 0zM46 59c0-14 28-14 28 0-4 5-24 5-28 0z" fill="#fff" strokeWidth="2.2" />
+        <path d="M27 48v6M22 50l2 5M32 50l-2 5M60 48v6M54 50l2 5M66 50l-2 5" strokeWidth="1.8" />
+        <path d="M30 63c0-13 26-13 26 0-4 5-22 5-26 0z" fill="var(--amber)" strokeWidth="2.2" />
+        <circle cx="43" cy="57" r="3.4" fill="var(--clay)" strokeWidth="1.6" />
+        <path className="m-steam" d="M34 38c-7-8 7-12 0-22" fill="none" stroke="#fff" strokeWidth="5" />
+        {/* bak kut teh, in its claypot */}
+        <path className="m-steam m-late" d="M126 24c-7-8 7-12 0-22M144 26c-7-8 7-12 0-22" fill="none" stroke="#fff" strokeWidth="5" />
+        <path d="M94 52h84c0 26-14 42-28 42h-28c-14 0-28-16-28-42z" fill="#8a4b2a" />
+        <path d="M100 74h72" strokeWidth="2" opacity=".5" />
+        <path d="M94 54l-10-4M178 54l10-4" strokeWidth="9" />
+        <ellipse cx="136" cy="51" rx="43" ry="12" fill="#a35f38" />
+        <ellipse cx="136" cy="51" rx="35" ry="8.5" fill="#5a2a14" strokeWidth="2" />
+        <path d="M112 50c4-8 16-8 20-1-6 6-16 6-20 1z" fill="#c98a6a" strokeWidth="2" />
+        <path d="M142 53c0-8 16-10 20-3-4 6-14 7-20 3z" fill="#b87353" strokeWidth="2" />
+        <path d="M118 45h-10M158 47h9" stroke="#fff7e6" strokeWidth="4" />
+        <path d="M134 46l6-4 3 5M150 56l6-3" fill="none" stroke="#6fbf62" strokeWidth="3.4" />
       </>
     ),
   },
-  caps: { w: 170, h: 68, draw: <Caps /> },
+  play: {
+    w: 186,
+    h: 84,
+    draw: (
+      <>
+        {/* a badminton racket, lying down */}
+        <path d="M78 38l78 26" strokeWidth="8" />
+        <path d="M78 38l78 26" stroke="var(--clay)" strokeWidth="3" />
+        <path d="M130 55l34 11" strokeWidth="13" />
+        <path d="M130 55l34 11" stroke="#22307a" strokeWidth="7" />
+        <g transform="rotate(14 42 28)">
+          <ellipse cx="42" cy="28" rx="40" ry="20" fill="#fff" fillOpacity=".6" strokeWidth="9" />
+          <path d="M14 16v24M24 11v34M34 9v38M44 9v38M54 10v36M64 13v30M5 22h74M4 30h76M10 38h64" strokeWidth="1.1" />
+          <ellipse cx="42" cy="28" rx="40" ry="20" stroke="var(--clay)" strokeWidth="4" />
+        </g>
+        {/* the shuttle */}
+        <g className="m-hop">
+          <path d="M104 34L96 8c8-6 22-6 30 0l-8 26z" fill="#fff" />
+          <path d="M106 32l-3-25M111 33V5M116 32l3-25M99 18h24" strokeWidth="1.8" />
+          <path d="M103 32h16c0 14-16 14-16 0z" fill="var(--amber)" />
+        </g>
+        {/* a dumbbell */}
+        <path d="M30 70h48" strokeWidth="10" />
+        <path d="M30 70h48" stroke="#c8ccd6" strokeWidth="4" />
+        <path d="M14 56h9v28h-9zM85 56h9v28h-9z" fill="#4a5266" />
+        <path d="M23 52h10v32H23zM75 52h10v32H75z" fill="#646d84" />
+        {/* a phone with a match on */}
+        <path d="M108 60h56l12 22h-62z" fill={INK} />
+        <path d="M113 63h48l8 16h-52z" fill="#3f9d6b" strokeWidth="1.6" />
+        <path d="M137 63l3 16M124 63l1 5h8l-1-5M150 79l-2-6h9l3 6" fill="none" stroke="#fff" strokeWidth="1.6" />
+        <circle cx="146" cy="69" r="2.4" fill="#fff" stroke="none" />
+      </>
+    ),
+  },
+  frame: {
+    w: 134,
+    h: 98,
+    draw: (
+      <>
+        <path d="M2 6h84v90H2z" fill="#b5653a" />
+        <path d="M11 15h66v72H11z" fill="#fff7e6" strokeWidth="2" />
+        <path d="M16 20h56v62H16z" fill="#bfe6f2" strokeWidth="2" />
+        <Face x={31} y={43} s={0.86} shirt="var(--clay)" hair={CURLY} />
+        <Face x={57} y={43} s={0.86} shirt="var(--sage)" hair={SHORT} />
+        <Face x={44} y={57} s={0.86} shirt="#24306f" hair={SHORT} glasses />
+        <path d="M16 82h56v5H16z" fill="#fff7e6" stroke="none" />
+        <path d="M84 36h48v60H84z" fill="var(--amber)" />
+        <path d="M90 42h36v48H90z" fill="#ffd9e6" strokeWidth="2" />
+        <Face x={101} y={69} s={0.68} shirt="#24306f" hair={SHORT} glasses />
+        <Face x={116} y={71} s={0.68} shirt="var(--pink)" hair={LONG} />
+        <path className="m-beat" d="M108 57c-10-7-6-14 0-9 6-5 10 2 0 9z" fill="#e8412f" strokeWidth="1.8" />
+        <path d="M84 91h48v5H84z" fill={INK} opacity=".15" stroke="none" />
+      </>
+    ),
+  },
   case: {
     w: 150,
     h: 116,

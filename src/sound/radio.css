@@ -22,8 +22,18 @@
 .rd-f{margin-top:8px;font-size:14px;line-height:1.35}
 .rd-f a{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .rd :is(button,a):focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
+/* on the pavement: the same bar, standing on two feet. All of it plays the playlist. */
+.rd.here{position:absolute;z-index:3;bottom:20px;width:min(290px,100% - 32px);border-bottom:2px solid var(--night);border-radius:14px;animation:rd-here .5s 1s cubic-bezier(.34,1.4,.64,1) backwards}
+@keyframes rd-here{from{opacity:0;transform:translateY(24px)}}
+.here::after{content:'';position:absolute;inset:100% 34px auto;height:7px;border:solid var(--night);border-width:0 12px}
+.here .rd-grip{width:104px;margin-left:-52px}
+.rd-go::after{content:'';position:absolute;inset:0;border-radius:12px}
+.here:hover{background:#ea8069}
+.here:has(:focus-visible){outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
+.rd .rd-go:focus-visible{outline:none;box-shadow:none}
 @media (max-width:639px){
-  .rd{left:8px;right:8px;width:auto}
+  .rd:not(.here){left:8px;right:8px;width:auto}
+  .rd.here{left:16px;right:16px;bottom:16px;width:auto}
   .oyk{transition:transform .45s cubic-bezier(.34,1.4,.64,1),bottom .35s}
   .radio-on .oyk{bottom:264px}
   .radio-low .oyk{bottom:54px}

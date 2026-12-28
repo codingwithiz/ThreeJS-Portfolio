@@ -103,6 +103,15 @@ const SOUNDS = {
     tone(0, 620, 0.07, { f2: 380, v: 0.35, type: 'triangle' });
     tone(0.12, 760, 0.07, { f2: 470, v: 0.3, type: 'triangle' });
   },
+  // a racket through the air, then the shuttle
+  smash() {
+    noise(0, 500, 0.12, { f2: 2400, v: 0.2, q: 1.4, a: 0.06 });
+    tone(0.12, 900, 0.06, { f2: 420, v: 0.4, type: 'triangle' });
+    noise(0.12, 2600, 0.05, { v: 0.4, q: 1.2 });
+  },
+  whistle() {
+    [0, 0.2].forEach((at) => many(5, (i) => tone(at + i * 0.028, 2300 + (i % 2) * 180, 0.045, { v: 0.09 })));
+  },
   radio() {
     noise(0, 700, 0.55, { f2: 2600, v: 0.16, q: 4, a: 0.05 });
     tone(0.08, 900, 0.3, { f2: 1700, v: 0.03 });

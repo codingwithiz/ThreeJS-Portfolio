@@ -11,15 +11,15 @@
 .kp-fan{transform-origin:0 0}
 .kp.live .kp-fan{animation:kp-fan 3.6s linear infinite}
 .kp.live .kp-steam{animation:st-steam 3.2s ease-in-out infinite}
-.kp.live .tv-car{animation:kp-car 1.6s ease-in-out infinite alternate}
+.kp.live .tv-ship{animation:kp-ship 3.4s ease-in-out infinite alternate}
 @keyframes kp-fan{to{transform:rotate(360deg)}}
-@keyframes kp-car{from{translate:-7px 0}to{translate:8px 1px}}
+@keyframes kp-ship{from{translate:-5px 5px}to{translate:9px -4px}}
 .gone{visibility:hidden}
 
 /* everything lands on the table the first time it is seen */
 .scene.kp:not(.seen) .kp-t{opacity:0}
 .kp.seen .kp-t{animation:kp-land .55s cubic-bezier(.34,1.5,.64,1) backwards}
-.kp.seen .kp-radio{animation-delay:.1s}.kp.seen .kp-books{animation-delay:.2s}.kp.seen .kp-kopi{animation-delay:.3s}.kp.seen .kp-caps{animation-delay:.4s}.kp.seen .kp-case{animation-delay:.5s}
+.kp.seen .kp-radio{animation-delay:.1s}.kp.seen .kp-books{animation-delay:.2s}.kp.seen .kp-food{animation-delay:.3s}.kp.seen .kp-play{animation-delay:.4s}.kp.seen .kp-case{animation-delay:.5s}
 @keyframes kp-land{from{opacity:0;translate:0 -70px;scale:.8 1.1}60%{opacity:1}}
 
 /* pointed at: it leans, gets a paper edge, and one part of it moves once */
@@ -36,6 +36,9 @@
 .live .tuned .m-late{animation-delay:.9s!important}
 @keyframes kp-tune{to{transform:translateX(30px)}}
 .on .m-hop{animation:kp-hop .5s ease-out both}
+.m-beat{transform-box:fill-box;transform-origin:50% 50%}
+.on .m-beat{animation:kp-beat .7s ease-in-out both}
+@keyframes kp-beat{25%,75%{transform:scale(1.4)}50%{transform:none}}
 .on .m-fly{animation:kp-plane .7s ease-in-out both}
 .on .m-steam{animation:st-steam 1.2s ease-out both}
 .m-late{animation-delay:.14s!important}
@@ -43,7 +46,7 @@
 @keyframes kp-hop{40%{transform:translate(12px,-26px)}100%{transform:translate(23px,-12px)}}
 @keyframes kp-plane{50%{transform:translate(12px,-12px) scale(1.25)}}
 .kp-spot{z-index:2}
-.kp-spot[data-art=caps]{z-index:3}
+.kp-spot[data-art=play]{z-index:3}
 
 /* ---------- a thing, on its card ---------- */
 .lv-d{width:min(680px,100vw - 40px);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--night);overflow:visible}
@@ -51,7 +54,7 @@
 .lv-d.out::backdrop{opacity:0}
 @keyframes lv-dim{from{opacity:0}}
 .lv-card{position:relative;display:grid;max-height:min(560px,100dvh - 80px);overflow:hidden;border:2px solid var(--night);border-radius:14px;background:#fff}
-.lv-side{padding:20px 150px 24px 20px;background:var(--c);border-bottom:2px solid var(--night)}
+.lv-side{min-height:112px;padding:20px 168px 20px 20px;background:var(--c);border-bottom:2px solid var(--night)}
 .lv-side h3{font:700 28px/1.1 var(--display);letter-spacing:-.02em}
 .lv-side p{margin-top:8px;font-size:16px;line-height:1.4}
 .lv-list{overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 12px}
@@ -60,13 +63,17 @@
 .lv-row b{font-weight:600}
 .lv-row :is(span,p){color:var(--sky)}
 .lv-row a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
-.lv-blank b{font-weight:500}
+.lv-trip{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:16px;align-content:center}
+.lv-trip > *{grid-column:2}
+.lv-trip .pc{grid-column:1;grid-row:1 / span 2;width:132px;border:5px solid #fff;outline:2px solid var(--night);border-radius:2px;transform:rotate(-2.5deg)}
+.lv-trip:nth-child(even) .pc{transform:rotate(2deg)}
+.lv-trip b{align-self:end}
 .lv-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--night);cursor:pointer}
 .lv-x:hover{background:rgb(20 17 15/.1)}
-.lv-fly{position:absolute;top:58px;right:24px;width:116px;overflow:visible;pointer-events:none;transform:rotate(-7deg)}
+.lv-fly{position:absolute;top:22px;right:54px;width:104px;overflow:visible;pointer-events:none;transform:rotate(-7deg)}
 @container proto (min-width:720px){
   .lv-card{grid-template-columns:230px minmax(0,1fr);min-height:330px}
-  .lv-side{padding:24px 24px 160px;border:0;border-right:2px solid var(--night)}
+  .lv-side{min-height:0;padding:24px 24px 160px;border:0;border-right:2px solid var(--night)}
   .lv-list{padding:16px 60px 16px 28px}
   .lv-fly{top:auto;right:auto;bottom:2px;left:-18px;width:190px}
 }

@@ -1,4 +1,4 @@
-import { StrictMode, lazy, Suspense } from 'react';
+import { StrictMode, lazy, startTransition, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
@@ -43,36 +43,40 @@ if (PerformanceObserver.supportedEntryTypes?.includes('paint')) {
 }
 
 function mount() {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route
-              path="/blog"
-              element={
-                <Suspense fallback={<PageFallback />}>
-                  <BlogIndex />
-                </Suspense>
-              }
-            />
-            <Route
-              path="/blog/:slug"
-              element={
-                <Suspense fallback={<PageFallback />}>
-                  <Post />
-                </Suspense>
-              }
-            />
-            <Route path="/work" element={<WorkIndex />} />
-            <Route path="/work/:slug" element={<Work />} />
-            <Route path="/about" element={<About />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-        <Analytics />
-      </BrowserRouter>
-    </StrictMode>,
+  const root = createRoot(document.getElementById('root'));
+  // As a transition the first render is done in small slices, so a slow phone can scroll in between.
+  startTransition(() =>
+    root.render(
+      <StrictMode>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />} />
+              <Route
+                path="/blog"
+                element={
+                  <Suspense fallback={<PageFallback />}>
+                    <BlogIndex />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/blog/:slug"
+                element={
+                  <Suspense fallback={<PageFallback />}>
+                    <Post />
+                  </Suspense>
+                }
+              />
+              <Route path="/work" element={<WorkIndex />} />
+              <Route path="/work/:slug" element={<Work />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+          <Analytics />
+        </BrowserRouter>
+      </StrictMode>,
+    ),
   );
 }

@@ -110,17 +110,9 @@ async function run() {
   const ogDir = join(DIST, 'og');
   mkdirSync(ogDir, { recursive: true });
 
-  // 1. Default site card + patch the homepage's OG image to it.
-  writeFileSync(
-    join(ogDir, 'default.png'),
-    await renderOgCard({
-      eyebrow: 'Portfolio',
-      title: 'I build systems that take the manual work out.',
-      footer: 'Ing Zhen Lee — AI & Automation at Maxis',
-    }),
-  );
-  let home = upsertMeta(template, 'property', 'og:image', `${SITE}/og/default.png`);
-  home = upsertMeta(home, 'name', 'twitter:image', `${SITE}/og/default.png`);
+  // 1. The home page is shared with a picture of the street, public/og/street.jpg.
+  let home = upsertMeta(template, 'property', 'og:image', `${SITE}/og/street.jpg`);
+  home = upsertMeta(home, 'name', 'twitter:image', `${SITE}/og/street.jpg`);
   writeFileSync(join(DIST, 'index.html'), home);
 
   const posts = await fetchPosts();
@@ -203,7 +195,7 @@ async function run() {
   ];
   for (const p of pages) {
     mkdirSync(join(DIST, p.path), { recursive: true });
-    writeFileSync(join(DIST, p.path, 'index.html'), patchHead(template, { ...p, url: `${SITE}/${p.path}`, image: `${SITE}/og/default.png` }));
+    writeFileSync(join(DIST, p.path, 'index.html'), patchHead(template, { ...p, url: `${SITE}/${p.path}`, image: `${SITE}/og/street.jpg` }));
     console.log('  ✓ /' + p.path);
   }
 
