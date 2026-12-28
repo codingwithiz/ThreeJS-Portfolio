@@ -12,7 +12,6 @@ export const profile = {
   location: 'Kuala Lumpur, Malaysia',
   email: 'ingzhen2003@gmail.com',
   resume: '/assets/iz_resume.pdf',
-  resumeSwe: '/assets/LeeIngZhen_Resume_SWE.pdf',
   available: true,
   socials: {
     github: 'https://github.com/codingwithiz',
