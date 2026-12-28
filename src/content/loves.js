@@ -3,7 +3,8 @@
 //   colour  one of the card colours: amber, aqua, clay, lilac, pink, sage, cream
 //   sound   what it sounds like when it is picked up (sound/sound.js)
 //   picks   { title, by, at, why, link: { name, href }, card, photos }; only `title` is required
-//           card is a drawing from scenes/Postcards.jsx, photos is a list of { src, alt } in public/assets/loves
+//           card is a drawing from scenes/Postcards.jsx. photos are { src, alt }, my own pictures: public/assets/loves holds
+//           <src>.webp (900 by 1200) and <src>-s.webp (198 by 264), and alt is also the caption
 // The radio has no card. It plays the playlist in sound/radio.js. The chat reads the picks too, so keep them public.
 export const loves = [
   {
@@ -45,8 +46,8 @@ export const loves = [
     label: 'Eat and drink',
     line: 'I’m from Puchong, so that is where I would take you.',
     picks: [
-      { title: 'Bak kut teh', at: 'Qing Cheng Bak Kut Teh, Puchong' },
-      { title: 'Dim sum', at: 'Foo Hing Dim Sum, Puchong' },
+      { title: 'Bak kut teh', at: 'Qing Cheng Bak Kut Teh, Puchong', card: 'bakkutteh' },
+      { title: 'Dim sum', at: 'Foo Hing Dim Sum, Puchong', card: 'dimsum' },
     ],
   },
   {
@@ -56,9 +57,9 @@ export const loves = [
     label: 'Play',
     line: 'I’m taking care of my health now, so most of these make me sweat.',
     picks: [
-      { title: 'The gym', why: 'With friends at Red Fitness, and two or three early mornings a week before work.' },
-      { title: 'Badminton' },
-      { title: 'FC Mobile', why: 'The one that doesn’t make me sweat.' },
+      { title: 'The gym', why: 'With friends at Red Fitness, and two or three early mornings a week before work.', card: 'gym' },
+      { title: 'Badminton', card: 'badminton' },
+      { title: 'FC Mobile', why: 'The one that doesn’t make me sweat.', card: 'fcmobile' },
     ],
   },
   {
@@ -81,7 +82,18 @@ export const loves = [
     picks: [
       { title: 'Genting Highlands', why: 'Christmas, with my girlfriend.', card: 'genting' },
       { title: 'Shanxi, China', why: 'December, with my family.', card: 'shanxi' },
-      { title: 'Japan', why: 'April, with a good friend.', card: 'japan' },
+      {
+        title: 'Japan',
+        why: 'April, with a good friend.',
+        card: 'japan',
+        photos: [
+          { src: 'japan-fuji', alt: 'Mount Fuji across Lake Kawaguchi, framed by cherry blossom' },
+          { src: 'japan-pagoda', alt: 'Chureito Pagoda with a weeping cherry in flower' },
+          { src: 'japan-enoshima', alt: 'The red gate of Enoshima Shrine' },
+          { src: 'japan-sake', alt: 'Sake barrels at Meiji Shrine, Tokyo' },
+          { src: 'japan-tokyo-tower', alt: 'Tokyo Tower above the trees' },
+        ],
+      },
     ],
   },
 ];

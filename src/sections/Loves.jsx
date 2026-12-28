@@ -1,19 +1,77 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import Kopitiam from '../scenes/Kopitiam.jsx';
 import { calm } from '../scenes/Scene.jsx';
 import Postcard from '../scenes/Postcards.jsx';
 import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
+import { play } from '../sound/sound.js';
 
 const SPRING = 'cubic-bezier(.34,1.36,.64,1)';
+
+const photo = (src, small) => `/assets/loves/${src}${small ? '-s' : ''}.webp`;
+
+/* One photo over the whole card. The arrows, the arrow keys and a swipe go to the next one. */
+const Viewer = ({ photos, at, onAt, onClose }) => {
+  const box = useRef(null);
+  const from = useRef(0);
+  const { src, alt } = photos[at];
+  const go = (by) => onAt((at + by + photos.length) % photos.length);
+
+  useEffect(() => box.current.focus(), []);
+
+  return (
+    <div
+      ref={box}
+      className="lv-big"
+      tabIndex={-1}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      }}
+      onTouchStart={(e) => {
+        from.current = e.changedTouches[0].clientX;
+      }}
+      onTouchEnd={(e) => {
+        const x = e.changedTouches[0].clientX - from.current;
+        if (Math.abs(x) > 40) go(x < 0 ? 1 : -1);
+      }}
+    >
+      {/* The small copy is already here, so there is something to look at while the large one loads. */}
+      <img key={src} src={photo(src)} alt={alt} style={{ backgroundImage: `url(${photo(src, true)})` }} />
+      <p aria-live="polite">
+        {alt}
+        <span>
+          {at + 1} of {photos.length}
+        </span>
+      </p>
+      <button type="button" className="lv-prev" onClick={() => go(-1)} aria-label="Previous photo">
+        <ChevronLeft size={22} aria-hidden="true" />
+      </button>
+      <button type="button" className="lv-next" onClick={() => go(1)} aria-label="Next photo">
+        <ChevronRight size={22} aria-hidden="true" />
+      </button>
+      <button type="button" className="lv-x" onClick={onClose} aria-label="Back to the list">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </div>
+  );
+};
 
 /* A thing, taken off the table. It flies from its place to the corner of its card while the card grows out of
    the same spot. Closing plays the same thing backwards, from wherever it is. */
 const Taken = ({ entry, from, onDone }) => {
   const box = useRef(null);
   const run = useRef([]);
+  const [big, setBig] = useState(null); // { photos, at } while a photo is open
+  const print = useRef(null);
+  const shut = () => setBig(null);
+
+  // The list is inert under an open photo, so the print can only take the focus back once the photo is gone.
+  useEffect(() => {
+    if (!big) print.current?.focus();
+  }, [big]);
 
   // The page behind stays where it is, and keeps the width its scrollbar left it.
   useEffect(() => {
@@ -84,12 +142,13 @@ const Taken = ({ entry, from, onDone }) => {
       aria-labelledby="lv-t"
       onCancel={(e) => {
         e.preventDefault();
-        close();
+        if (big) shut();
+        else close();
       }}
       onClose={onDone}
       onClick={(e) => e.target === box.current && close()}
     >
-      <div className="lv-card">
+      <div className="lv-card" inert={big ? '' : undefined}>
         <div className="lv-side">
           <h3 id="lv-t">{entry.label}</h3>
           <p>{entry.line}</p>
@@ -102,6 +161,25 @@ const Taken = ({ entry, from, onDone }) => {
               {p.by && <span> by {p.by}</span>}
               {p.at && <p>{p.at}</p>}
               {p.why && <p>{p.why}</p>}
+              {p.photos && (
+                <ul className="lv-prints">
+                  {p.photos.map((f, at) => (
+                    <li key={f.src}>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          print.current = e.currentTarget;
+                          play('camera');
+                          setBig({ photos: p.photos, at });
+                        }}
+                        aria-label={`Open the photo: ${f.alt}`}
+                      >
+                        <img src={photo(f.src, true)} width="198" height="264" alt="" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {p.link && (
                 <a href={p.link.href} target="_blank" rel="noopener noreferrer">
                   {p.link.name}
@@ -115,6 +193,7 @@ const Taken = ({ entry, from, onDone }) => {
         </button>
       </div>
       <Thing name={entry.art} className="lv-fly" />
+      {big && <Viewer {...big} onAt={(at) => setBig({ ...big, at })} onClose={shut} />}
     </dialog>
   );
 };

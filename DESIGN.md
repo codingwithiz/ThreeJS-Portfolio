@@ -23,6 +23,7 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
   outline. No gradients except the sky and the lamplight.
 - `Scene.jsx` stacks layers that share one set of coordinates. A `Spot` is a real link or button placed in the same
   coordinates, so it always sits on the thing it belongs to. Never put a click handler on the SVG.
+- Food, games and sport are drawn. Photos are only my own, from my own trips, and show places instead of people.
 - Words in a drawing are scenery. Anything a visitor has to read is HTML.
 
 - A picture that sits beside a heading is a whole scene at a fixed 3:2 (`Rooms.jsx`, `NotFound.jsx`), so nothing is cut off at any
@@ -120,8 +121,8 @@ Most visitors come on a phone, so it is designed there first.
   entries with a `brief` are on the home page.
 - **A project:** add it to `src/live/projects.js` and `src/content/systems.js`, draw its picture in `Posters.jsx`, and add
   its address to `public/sitemap.xml`. Its demo is a file in `src/live/`, listed in `LOAD` in `core.js`.
-- **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. A place can also have a
-  postcard from `Postcards.jsx`. A new kind of thing also needs a
+- **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. It can also have a
+  drawn card from `Postcards.jsx` and photos from `public/assets/loves`. A new kind of thing also needs a
   drawing in `things.jsx` and a place in `Kopitiam.jsx`.
 - **A page:** give it a shop on the street and a room in `Rooms.jsx`, and open it with `ShopHead`.
 
