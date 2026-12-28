@@ -152,6 +152,19 @@ const SOUNDS = {
     o.frequency.linearRampToValueAtTime(760, t + 0.17);
     o.frequency.linearRampToValueAtTime(430, t + 0.52);
   },
+  // up, a pause, then the bang and the crackle
+  firework() {
+    tone(0, 420, 0.5, { f2: 1500, v: 0.04 });
+    tone(0.55, 110, 0.5, { f2: 38, v: 0.6 });
+    noise(0.55, 700, 0.5, { f2: 180, v: 0.4, q: 0.5 });
+    many(14, (i) => noise(0.75 + i * 0.05 + Math.random() * 0.04, 3200 + Math.random() * 2600, 0.03, { v: 0.09, q: 2 }));
+  },
+  // a rubber stamp on a card, on a table
+  stamp() {
+    tone(0, 150, 0.14, { f2: 62, v: 0.6 });
+    noise(0, 900, 0.07, { v: 0.4, q: 0.8 });
+    noise(0.16, 2600, 0.05, { v: 0.08, q: 1 });
+  },
   // the clock turns the light: birds by day, a bell at dusk, crickets at night
   day() {
     many(5, (i) => tone(0.1 + i * 0.11 + (i > 2 ? 0.15 : 0), 2600 + (i % 2) * 500, 0.08, { f2: 3500, v: 0.07 }));

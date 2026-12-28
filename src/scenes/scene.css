@@ -72,6 +72,12 @@
 .st-bar > *{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:rgb(20 17 15/.78);padding:0 12px;border-radius:99px}
 .st-bar button{position:relative;cursor:pointer}
 @media (max-width:639px){.st-bar .still{width:40px;justify-content:center;padding:0}.st-bar .still span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* the kopi card, in the other corner */
+.st-stamps{position:absolute;left:max(16px,env(safe-area-inset-left));top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px;border-radius:99px;background:var(--cream);color:var(--night);border:2px solid var(--night);font:600 14px/1 var(--body);cursor:pointer;transition:transform .2s cubic-bezier(.34,1.5,.64,1)}
+.st-stamps::after{content:'';position:absolute;inset:-7px 0}
+.st-stamps:hover{transform:rotate(-2deg) scale(1.04)}
+.st-stamps:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
+@media (max-width:639px){.st-stamps{left:12px;top:56px}}
 .st-bar button::after{content:'';position:absolute;inset:-6px 0}
 .st-bar button:hover{background:rgb(20 17 15)}
 .st-bar button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}

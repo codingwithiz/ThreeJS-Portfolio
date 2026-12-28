@@ -7,6 +7,7 @@ import Postcard from '../scenes/Postcards.jsx';
 import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
 import { play } from '../sound/sound.js';
+import { stamp } from '../stamps/stamps.js';
 
 const SPRING = 'cubic-bezier(.34,1.36,.64,1)';
 
@@ -200,7 +201,10 @@ const Taken = ({ entry, from, onDone }) => {
 
 const Loves = ({ onAsk }) => {
   const [taken, setTaken] = useState(null);
-  const done = useCallback(() => setTaken(null), []);
+  const done = useCallback(() => {
+    setTaken(null);
+    stamp('kopi');
+  }, []);
 
   return (
     <section className="lv" id="things" aria-labelledby="lv-h">

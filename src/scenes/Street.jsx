@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -6,6 +6,7 @@ import { play } from '../sound/sound.js';
 import SoundButton from '../sound/SoundButton.jsx';
 import { StreetRadio } from '../sound/RadioDock.jsx';
 import { useRadio } from '../sound/radio.js';
+import { StampButton } from '../stamps/StampCard.jsx';
 import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
@@ -352,11 +353,16 @@ export const Cat = () => (
 );
 
 /* The cat is Oyen, who answers questions: this puts a real button and a speech bubble on the drawn one. */
-export const CatSpot = ({ at, depth = -28, up, onAsk }) => (
-  <Spot at={at} depth={depth} className={up ? 'st-pet up' : 'st-pet'} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
-    <span className="oy-b">Ask me</span>
-  </Spot>
-);
+export const CatSpot = ({ at, depth = -28, up, onAsk }) => {
+  useEffect(() => {
+    window.dispatchEvent(new Event('oyen')); // so that the one in the corner goes away (oyen/Corner.jsx)
+  }, []);
+  return (
+    <Spot at={at} depth={depth} className={up ? 'st-pet up' : 'st-pet'} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
+      <span className="oy-b">Ask me</span>
+    </Spot>
+  );
+};
 
 export const Front = ({ bare }) => (
   <g>
@@ -425,7 +431,7 @@ const Lights = () => (
 
 /* On a narrow window the street is wider than the screen. This starts it at the middle shop, says which way there is more
    to see, and rocks it once so that it is clear it can be swiped. */
-const usePan = () => {
+export const usePan = () => {
   const pan = useRef(null);
   const [more, setMore] = useState([false, false]);
   useLayoutEffect(() => {
@@ -608,6 +614,7 @@ const Street = ({ name, onAsk }) => {
         <ChevronRight size={22} aria-hidden="true" />
       </button>
               <StreetRadio />
+              <StampButton className="st-stamps" />
               <div className="st-bar">
                 <SoundButton />
                 <StillButton />

@@ -2,6 +2,7 @@ import { profile } from '../constants/index.js';
 import Roofs from '../scenes/Roofs.jsx';
 import StillButton from '../scenes/StillButton.jsx';
 import SoundButton from '../sound/SoundButton.jsx';
+import { StampButton } from '../stamps/StampCard.jsx';
 
 const links = [
   ['GitHub', profile.socials.github],
@@ -24,6 +25,7 @@ const Footer = () => (
           </a>
         ))}
         <a href={`mailto:${profile.email}`}>Email</a>
+        <StampButton />
         <SoundButton />
         <StillButton />
       </p>

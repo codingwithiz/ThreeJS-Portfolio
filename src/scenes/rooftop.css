@@ -1,0 +1,19 @@
+/* The roof (Rooftop.jsx) and the fireworks (Fireworks.jsx). */
+.fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.st-w.rf-w{--road:#4d3d63;padding-bottom:0}
+.rf .sky i:nth-child(3){background:linear-gradient(#070a28,#141a55 42%,#3f3c8e 66%,#8a4f92 84%)}
+.rf-sky{z-index:0!important;cursor:crosshair}
+.rf-sky:focus-visible{outline-offset:-8px}
+.rf-g svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rf-g path{fill:none;stroke:#fff7e6;stroke-width:1.6;opacity:.4;transition:opacity .2s}
+.rf-g circle{fill:#fff7e6}
+.rf-g b{position:absolute;left:50%;top:calc(100% + 2px);translate:-50% 0;padding:3px 8px;border-radius:99px;font:600 14px/1.2 var(--body);white-space:nowrap;color:#fff7e6;text-shadow:0 1px 4px #070a28;transition:background-color .15s,color .15s}
+.rf-g:is(:hover,:focus-visible) path{opacity:1}
+.rf-g:is(:hover,:focus-visible) b{background:#fff7e6;color:var(--night);text-shadow:none}
+.live .rf-tw{animation:rf-tw 3.4s ease-in-out calc(var(--i) * -.37s) infinite alternate}
+.live .rf-steam{animation:st-steam 3.2s ease-in-out infinite}
+@keyframes rf-tw{from{opacity:.15}to{opacity:1}}
+.rf-t{display:grid;gap:4px;padding:28px var(--in) 12px}
+.rf-t h1{font-size:40px;line-height:1.1}
+.rf-t > p{font-size:20px;line-height:1.45;color:var(--sky);max-width:52ch;margin-top:8px}
+.rf-t .sc{margin-top:0}

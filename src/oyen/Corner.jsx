@@ -21,8 +21,12 @@ const Corner = ({ hidden, onAsk }) => {
       },
       { threshold: [0, 0.9, 1] },
     );
-    document.querySelectorAll('.st-pet').forEach((el) => io.observe(el));
+    // A page that loads late brings its cat with it, and that cat says so (CatSpot).
+    const look = () => document.querySelectorAll('.st-pet').forEach((el) => io.observe(el));
+    look();
+    window.addEventListener('oyen', look);
     return () => {
+      window.removeEventListener('oyen', look);
       io.disconnect();
       setDrawn(false);
     };

@@ -8,10 +8,11 @@ export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').
 
 /* A drawing made of layers that share one set of coordinates. `view` is [x, y, width, height], and it fills the box like
    object-fit: cover. scene.css turns the same numbers into --u, the length of one drawing unit, so real links and
-   buttons (Spot) can sit exactly on top of what they belong to. */
-const Scene = ({ view, className = '', children, ...rest }) => {
+   buttons (Spot) can sit exactly on top of what they belong to. `light` fixes the hour: day, dusk or night. */
+const Scene = ({ view, light, className = '', children, ...rest }) => {
   const ref = useRef(null);
-  const { phase } = usePhase();
+  const clock = usePhase();
+  const phase = light ?? clock.phase;
   const still = useStill();
   const [seen, setSeen] = useState(calm);
   const [live, setLive] = useState(false);

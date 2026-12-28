@@ -1,5 +1,6 @@
 import { play } from '../sound/sound.js';
 import { pressRadio, useRadio } from '../sound/radio.js';
+import { stamp } from '../stamps/stamps.js';
 import Iz from './Iz.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
 import { usePastime } from './pastime.js';
@@ -314,7 +315,12 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
               onFocus={point(e.art, true)}
               onBlur={point(e.art, false)}
               {...(e.art === 'radio'
-                ? { onClick: pressRadio }
+                ? {
+                    onClick: () => {
+                      pressRadio();
+                      stamp('kopi');
+                    },
+                  }
                 : {
                     'aria-haspopup': 'dialog',
                     onClick: (ev) => {

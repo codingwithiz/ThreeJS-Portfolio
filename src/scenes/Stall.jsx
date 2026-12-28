@@ -3,6 +3,7 @@ import { FastForward, Play, RotateCcw } from 'lucide-react';
 
 import { BADGE } from '../live/projects.js';
 import { play } from '../sound/sound.js';
+import { stamp } from '../stamps/stamps.js';
 import { calm } from './Scene.jsx';
 import './stall.css';
 
@@ -57,7 +58,11 @@ const Stall = ({ project }) => {
     if (!open) return undefined;
     play('shutter');
     const t = setTimeout(() => !touched.current && go(), calm() ? 0 : 1100);
-    return () => clearTimeout(t);
+    const s = setTimeout(() => stamp('demo'), 2200);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(s);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 

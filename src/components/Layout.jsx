@@ -6,6 +6,8 @@ import Navbar from '../sections/Navbar.jsx';
 import Footer from '../sections/Footer.jsx';
 import RadioDock from '../sound/RadioDock.jsx';
 import { play } from '../sound/sound.js';
+import StampCard from '../stamps/StampCard.jsx';
+import { stamp, stampFor } from '../stamps/stamps.js';
 
 // Loaded on first open, so the chat costs nothing until someone asks.
 const Chat = lazy(() => import('../oyen/Chat.jsx'));
@@ -39,6 +41,8 @@ const Layout = () => {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
+  useEffect(() => stampFor(pathname), [pathname]);
+
   // Any cat on the site opens the chat, and gets the focus back when it closes.
   const openChat = (e) => {
     play('meow');
@@ -47,6 +51,7 @@ const Layout = () => {
   };
   const closeChat = useCallback(() => {
     setChat(null);
+    stamp('oyen');
     // The cat has to be back on the page before it can take the focus.
     requestAnimationFrame(() => (opener.current.isConnected ? opener.current : document.querySelector('.oyk')).focus({ preventScroll: true }));
   }, []);
@@ -69,6 +74,7 @@ const Layout = () => {
       </div>
 
       <RadioDock />
+      <StampCard />
       <Corner hidden={Boolean(chat)} onAsk={openChat} />
       {chat && (
         <Suspense fallback={null}>
