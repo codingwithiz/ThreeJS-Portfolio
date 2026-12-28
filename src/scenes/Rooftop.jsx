@@ -6,6 +6,7 @@ import { play } from '../sound/sound.js';
 import { useRadio } from '../sound/radio.js';
 import Fireworks from './Fireworks.jsx';
 import Iz from './Iz.jsx';
+import Rain from './Rain.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
 import { Cat, CatSpot, Far, Mid, Pot, Train, usePan } from './Street.jsx';
 import { usePastime } from './pastime.js';
@@ -215,6 +216,7 @@ const Rooftop = ({ onAsk }) => {
                   <Pot x={500} s={0.8} c="var(--pink)" />
                 </g>
               </Layer>
+              <Rain />
               <Spot at={[0, 0, 1600, 560]} className="rf-sky" onClick={fire} aria-label="Set off a firework" />
               {PROJECTS.map((p, i) => (
                 <Spot key={p.slug} as={Link} to={`/work/${p.slug}`} at={[AT[i][0] - 62, AT[i][1] - 46, 124, 92]} depth={-3} className="rf-g">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { usePhase } from './phase.js';
 import { useStill } from './still.js';
+import { useWeather } from './weather.js';
 import './scene.css';
 
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,6 +14,7 @@ const Scene = ({ view, light, className = '', children, ...rest }) => {
   const ref = useRef(null);
   const clock = usePhase();
   const phase = light ?? clock.phase;
+  const { sky, wet } = useWeather();
   const still = useStill();
   const [seen, setSeen] = useState(calm);
   const [live, setLive] = useState(false);
@@ -62,7 +64,7 @@ const Scene = ({ view, light, className = '', children, ...rest }) => {
   return (
     <div
       ref={ref}
-      className={`scene ${phase} ${seen ? 'seen' : ''} ${live && !still ? 'live' : ''} ${className}`}
+      className={`scene ${phase} w-${sky} ${wet ? 'wet' : ''} ${seen ? 'seen' : ''} ${live && !still ? 'live' : ''} ${className}`}
       style={{ '--vw': w, '--vh': h, '--cx': x + w / 2, '--cy': y + h / 2 }}
       {...rest}
     >

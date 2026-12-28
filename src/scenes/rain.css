@@ -1,0 +1,52 @@
+/* The weather (weather.js, Rain.jsx). Scene.jsx puts w-clear, w-cloudy, w-mist, w-rain or w-storm on every drawing, and .wet
+   for the last two. */
+.sky::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background:linear-gradient(#7b8ea2,#aebccb 62%,#d3dade)}
+.dusk .sky::after{background:linear-gradient(#3f3a5e,#76607f 55%,#b08a8c)}
+.night .sky::after{background:linear-gradient(#0a0d26,#1c2242 55%,#363b5d)}
+.w-cloudy .sky::after{opacity:.6}
+.w-mist .sky::after{opacity:.8}
+.wet .sky::after{opacity:1}
+
+.day.w-cloudy{--far:#a3bcc9;--far-l:#bacdd6;--blk:#86a3b3;--blk-d:#708d9d}
+.day.wet{--far:#90a5b5;--far-l:#a5b8c5;--blk:#7690a2;--blk-d:#627b8c;--win:#ffe08a;--win-far:#e9d08e;--room:#f3bd70;--lit:.5}
+.day.w-mist{--far:#c2ced6;--far-l:#cdd7dd;--blk:#adbec9;--blk-d:#9fb2be}
+.dusk.wet{--far:#7f5f8d;--far-l:#9a7a9f;--blk:#5f4579;--blk-d:#4a3568;--lit:.9}
+.night.wet{--far:#262d62;--far-l:#363f7d;--blk:#1a2150;--blk-d:#12183f}
+.day.wet .st-near{filter:brightness(.88) saturate(.86)}
+.day.wet .st-front{filter:brightness(.84) saturate(.86)}
+
+:is(.st-sun,.st-moon,.st-stars){transition:opacity 1.2s,translate 1.2s cubic-bezier(.3,.7,.2,1),fill 1.2s}
+.w-cloudy .st-sun{opacity:.45}
+:is(.wet,.w-mist) :is(.st-sun,.st-moon,.st-stars){opacity:0}
+.st-clouds path{transition:fill 1.2s}
+.wet .st-clouds{opacity:1}
+.day.wet .st-clouds path{fill:#8696a6}
+.dusk.wet .st-clouds path{fill:#4e4468}
+.night.wet .st-clouds path{fill:#262c50}
+.st-clouds.more{animation:wet-in 1.2s ease-out}
+.st-wash{transition:opacity .4s}
+.wet .st-wash{opacity:0}
+
+/* streaks, leaning a little */
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;animation:wet-in 1s ease-out}
+.rain i{--tile:320px;position:absolute;inset:calc(var(--tile) * -1.4) -25% -20%;rotate:9deg;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='320' stroke='%23eaf5ff' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M18 20v34M66 92v40M112 10v28M150 150v42M206 60v36M30 190v38M88 250v34M176 262v30M224 206v40M130 88v24M52 296v20M196 130v22'/%3E%3C/svg%3E") 0 0/240px var(--tile);opacity:.62}
+.rain i:nth-child(2){--tile:210px;background-size:158px var(--tile);opacity:.34}
+.live .rain i{animation:rain .62s linear infinite}
+.live .rain i:nth-child(2){animation-duration:.66s}
+@keyframes rain{to{transform:translate3d(0,var(--tile),0)}}
+@keyframes wet-in{from{opacity:0}}
+
+.wet-in{animation:wet-in .9s ease-out}
+.wet-ring{fill:none;stroke:#eef8ff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.live .wet-ring{animation:wet-ring 1.3s ease-out calc(var(--i) * -.37s) infinite}
+@keyframes wet-ring{0%{opacity:0;transform:scale(.1)}20%{opacity:.95}100%{opacity:0;transform:scale(1)}}
+.wet-drip{opacity:0}
+.live .wet-drip{animation:wet-drip 1.5s cubic-bezier(.5,0,.9,.6) calc(var(--i) * -.43s) infinite}
+@keyframes wet-drip{0%{opacity:0;translate:0 -4px}25%{opacity:1;translate:0 0}90%{opacity:1}100%{opacity:0;translate:0 158px}}
+.wet-umb{transform-box:fill-box;transform-origin:60% 100%;animation:wet-umb .5s cubic-bezier(.34,1.5,.64,1) backwards}
+@keyframes wet-umb{from{opacity:0;transform:scale(.2,.6) rotate(14deg)}}
+
+/* one soft light behind the towers every nine seconds. It never flickers. */
+.bolt{opacity:0}
+.live .bolt{animation:bolt 9s linear 1.5s infinite}
+@keyframes bolt{0%{opacity:0}2.5%{opacity:.85}16%,100%{opacity:0}}

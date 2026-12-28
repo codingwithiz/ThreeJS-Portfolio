@@ -4,6 +4,7 @@ import { play } from '../sound/sound.js';
 import { useRadio } from '../sound/radio.js';
 import Iz from './Iz.jsx';
 import { Bot } from './Posters.jsx';
+import Rain from './Rain.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
 import { Cat, CatSpot, Far } from './Street.jsx';
 import { usePastime } from './pastime.js';
@@ -71,6 +72,7 @@ export const Workshop = ({ onAsk }) => {
               <Far />
             </g>
           </Layer>
+          <Rain />
           <Layer box={b} depth={-12} className="rm-in">
             <Wall c="#f8dba6" floor="#c98d5a" hole={box(604, 74, 246, 198)} />
             <Frame x={604} y={74} w={246} h={198} />
@@ -188,6 +190,7 @@ export const PressRoom = ({ onAsk }) => {
               <Far />
             </g>
           </Layer>
+          <Rain />
           <Layer box={b} depth={-12} className="rm-in">
             <Wall c="#cfe7f3" floor="#b98a62" hole={box(56, 178, 190, 196)} />
             <Frame x={56} y={178} w={190} h={196} />

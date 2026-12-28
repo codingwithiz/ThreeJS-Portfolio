@@ -14,20 +14,22 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       {
-        // Serve the /api/chat serverless function during `npm run dev`
-        // (Vite doesn't run /api functions on its own — this bridges to the same handler Vercel uses)
-        name: 'dev-api-chat',
+        // Serve the functions in api/ during `npm run dev`
+        // (Vite doesn't run /api functions on its own — this bridges to the same handlers Vercel uses)
+        name: 'dev-api',
         configureServer(server) {
-          server.middlewares.use('/api/chat', async (req, res) => {
-            try {
-              const mod = await server.ssrLoadModule('/api/chat.js');
-              await mod.default(req, res);
-            } catch (e) {
-              console.error('dev /api/chat error', e);
-              if (!res.headersSent) res.statusCode = 500;
-              res.end('chat error');
-            }
-          });
+          for (const name of ['chat', 'weather']) {
+            server.middlewares.use(`/api/${name}`, async (req, res) => {
+              try {
+                const mod = await server.ssrLoadModule(`/api/${name}.js`);
+                await mod.default(req, res);
+              } catch (e) {
+                console.error(`dev /api/${name} error`, e);
+                if (!res.headersSent) res.statusCode = 500;
+                res.end(`${name} error`);
+              }
+            });
+          }
         },
       },
     ],

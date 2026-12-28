@@ -9,12 +9,14 @@ import { useRadio } from '../sound/radio.js';
 import { StampButton } from '../stamps/StampCard.jsx';
 import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
+import Rain, { Bolt, BoltDefs, Cover, Drips, Puddles, Stand, Umbrella } from './Rain.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
 import { usePastime } from './pastime.js';
 import { resetPhase, usePhase } from './phase.js';
 import { range } from './range.js';
 import { resetSeason, useSeason } from './season.js';
 import { THINGS } from './things.jsx';
+import { resetWeather, useWeather } from './weather.js';
 
 // The decorations load only when the street is dressed for something.
 const Festive = lazy(() => import('./Festive.jsx'));
@@ -541,11 +543,13 @@ const Street = ({ name, onAsk }) => {
       </Suspense>
     );
   // Whatever the visitor has turned by hand, in words. Nothing means the street is as it is in Kuala Lumpur.
-  const turned = [!live && phase, !cal.live && cal.name].filter(Boolean).join(', ');
+  const w = useWeather();
+  const turned = [!live && phase, !w.live && w.word, !cal.live && cal.name].filter(Boolean).join(', ');
   const now = () => {
     play('page');
     resetPhase();
     resetSeason();
+    resetWeather();
   };
   const [h, m] = hands(min);
   const [pose, , setPose] = usePastime(DAY, 7000);
@@ -575,6 +579,7 @@ const Street = ({ name, onAsk }) => {
                 <stop offset="0" stopColor="#ffd98a" stopOpacity=".85" />
                 <stop offset="1" stopColor="#ffd98a" stopOpacity="0" />
               </radialGradient>
+              <BoltDefs />
             </defs>
             <g className="st-stars" fill="#fff7e6">
               {range(60).map((i) => (
@@ -591,6 +596,14 @@ const Street = ({ name, onAsk }) => {
               <path d="M1330 150a20 20 0 0 1 34-14 30 30 0 0 1 56 4 20 20 0 0 1 24 20h-124a12 12 0 0 1 10-10z" />
               <path d="M800 124a14 14 0 0 1 24-10 22 22 0 0 1 40 3 15 15 0 0 1 18 15h-90a9 9 0 0 1 8-8z" />
             </g>
+            {w.wet && (
+              <g className="st-clouds more" fill="#fff">
+                <path d="M330 118a34 34 0 0 1 58-26 50 50 0 0 1 92 6 36 36 0 0 1 42 34H316a20 20 0 0 1 14-14z" />
+                <path d="M930 104a38 38 0 0 1 66-28 56 56 0 0 1 102 8 40 40 0 0 1 48 36H914a22 22 0 0 1 16-16z" />
+                <path d="M590 88a26 26 0 0 1 44-20 38 38 0 0 1 70 5 28 28 0 0 1 33 26H579a15 15 0 0 1 11-11z" />
+              </g>
+            )}
+            {w.sky === 'storm' && <Bolt />}
           </Layer>
           {dress('sky')}
           <Layer box={box} depth={-9} className="rise r1">
@@ -625,18 +638,24 @@ const Street = ({ name, onAsk }) => {
           </Layer>
           <Layer box={box} depth={-28} className="rise r4 st-front">
             <Front />
+            {w.wet && <Puddles />}
             {dress('floor')}
+            <Stand wet={w.wet} />
             <Cat />
             {dress('wear')}
+            {w.wet && <Umbrella />}
             <Scooter />
+            {w.wet && <Cover />}
           </Layer>
           <Layer box={box} depth={-24} className="rise r4">
             <Lights />
           </Layer>
           <Layer box={box} depth={-28} className="rise r4">
+            {w.wet && <Drips />}
             {dress('flames')}
             {dress('over')}
           </Layer>
+          <Rain />
 
                         <Spot as="div" at={[516, 436, 568, 106]} depth={-20} className="st-name">
                 <h1>{name}</h1>
@@ -666,6 +685,18 @@ const Street = ({ name, onAsk }) => {
               >
                 <span>{cal.next.name}</span>
               </Spot>
+              <Spot
+                at={[588, 714, 56, 100]}
+                depth={-28}
+                className="st-umb"
+                onClick={() => {
+                  play(w.wet ? 'latch' : 'rain');
+                  w.turn();
+                }}
+                aria-label={w.wet ? 'Stop the rain' : 'Make it rain'}
+              >
+                <span>{w.wet ? 'Stop the rain' : 'Make it rain'}</span>
+              </Spot>
               <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen" onPointerEnter={() => setPose('wave')} onFocus={() => setPose('wave')}>
                 <span>That’s me</span>
               </Spot>
@@ -688,10 +719,15 @@ const Street = ({ name, onAsk }) => {
                 <StillButton />
                 {turned ? (
                   <button type="button" onClick={now} aria-label={`${turned} on Jalan IZ. Back to now, in Kuala Lumpur`}>
-                    {turned[0].toUpperCase() + turned.slice(1)} on Jalan IZ <RotateCcw width="14" height="14" aria-hidden="true" />
+                    {turned[0].toUpperCase() + turned.slice(1)}
+                    <span className="st-long">on Jalan IZ</span> <RotateCcw width="14" height="14" aria-hidden="true" />
                   </button>
                 ) : (
-                  <p>{clock(min)} in Kuala Lumpur</p>
+                  <p>
+                    {[clock(min), w.known && `${w.temp}°`, w.known && w.now].filter(Boolean).join(', ')} in{' '}
+                    <span className="st-long">Kuala Lumpur</span>
+                    <span className="st-short">KL</span>
+                  </p>
                 )}
               </div>
     </div>

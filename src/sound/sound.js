@@ -152,6 +152,12 @@ const SOUNDS = {
     o.frequency.linearRampToValueAtTime(760, t + 0.17);
     o.frequency.linearRampToValueAtTime(430, t + 0.52);
   },
+  // an umbrella opening, and rain on it
+  rain() {
+    noise(0, 500, 0.12, { f2: 1400, v: 0.3, q: 1, a: 0.03 });
+    noise(0.12, 5200, 2.4, { f2: 3800, v: 0.1, q: 0.4, a: 0.7 });
+    many(30, (i) => tone(0.2 + i * 0.065 + Math.random() * 0.05, 700 + Math.random() * 900, 0.03, { f2: 380, v: 0.05 }));
+  },
   // up, a pause, then the bang and the crackle
   firework() {
     tone(0, 420, 0.5, { f2: 1500, v: 0.04 });

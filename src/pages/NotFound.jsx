@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 
+import Rain from '../scenes/Rain.jsx';
 import Scene, { Layer } from '../scenes/Scene.jsx';
 import { Cat, CatSpot, Facade, Far, Front, Mid, NB, Pot } from '../scenes/Street.jsx';
 import { range } from '../scenes/range.js';
@@ -79,6 +80,7 @@ const NotFound = () => {
                   <Cat />
                 </g>
               </Layer>
+              <Rain />
               <CatSpot at={[378, 752, 98, 66]} depth={-20} onAsk={openChat} />
             </>
           )}

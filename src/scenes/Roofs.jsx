@@ -1,3 +1,4 @@
+import Rain from './Rain.jsx';
 import Scene, { Layer } from './Scene.jsx';
 import { Far, Mid, Train } from './Street.jsx';
 
@@ -18,6 +19,7 @@ const Roofs = () => (
           <Mid />
           <Train />
         </Layer>
+        <Rain />
       </>
     )}
   </Scene>

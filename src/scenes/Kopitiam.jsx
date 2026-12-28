@@ -2,6 +2,7 @@ import { play } from '../sound/sound.js';
 import { pressRadio, useRadio } from '../sound/radio.js';
 import { stamp } from '../stamps/stamps.js';
 import Iz from './Iz.jsx';
+import Rain from './Rain.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
 import { usePastime } from './pastime.js';
 import { range } from './range.js';
@@ -260,6 +261,7 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
         <Layer box={box} depth={-16} className="kp-out">
           <Across />
         </Layer>
+        <Rain />
         <Layer box={box} depth={-24} className="kp-room">
           <Room />
           <Fan x={283} />
