@@ -4,7 +4,7 @@
 export const PROJECTS = [
   { id: 'maxis', slug: 'maxis-agents', no: '01', name: 'Maxis agents', title: 'The relay', color: 'clay', front: '30→5', unit: 'minutes a case', badges: ['sample'],
     usp: 'Five specialised agents and a master agent take a case from about 30 minutes to about 5.',
-    port: 'The architecture of my production system. The documents, prompts and field names are not shown; this form is made up.' },
+    port: 'The architecture of my production system. Real documents, prompts and internal names are not shown. Both documents here are made up.' },
   { id: 'iz', slug: 'iz-finance', no: '02', name: 'IZ Finance', title: 'The sorter', color: 'amber', front: '0 taps', unit: 'to log a payment', badges: ['real'],
     usp: 'Malaysia’s anti-pokai money app. Your payments log themselves.',
     port: 'Ported from PaymentFilter.java, transactionText.ts and merchantRules.ts. Formats from real alerts and the app’s own tests; names and amounts changed.' },

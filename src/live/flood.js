@@ -131,6 +131,7 @@ import FLOOD from './flood.json';
       const b = api.board;
       ui = { net: $('.fl-net', b), svg: $('.fl-svg', b), cv: $('.fl-rain', b), clock: $('.fl-clock', b), rainv: $('.fl-rainv', b), over: $('.fl-over', b), play: $('.fl-play', b), sel: $('.fl-sel', b),
         track: $('.fl-track', b), scrub: $('.fl-scrub', b), time: $('.fl-time', b), gt: $('.fl-gt', b), sc: $$('.fl-score li', b) };
+      lw = 0; lastI = -1; // this board is new, so nothing is drawn on it yet
       layout(); pick(sel, true);
       RO(() => { const had = lw; layout(); if (had && tw !== ui.track.clientWidth) { timeline(); render(0); } }).observe(ui.net);
       ui.scrub.addEventListener('input', () => { pause(); pos = +ui.scrub.value; render(0); });

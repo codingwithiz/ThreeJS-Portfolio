@@ -54,7 +54,7 @@ const FEATURED = [
   {
     slug: 'maxis-agents',
     title: 'Document agents at Maxis',
-    text: 'Five agents and a master agent read the documents on a case, check them and update Salesforce. About 30 minutes became about 5.',
+    text: 'Agents read the SSM profile and authorisation letter on a case, compare them with the API data and update the CRM. About 30 minutes became about 5.',
     stack: 'Amazon Bedrock, Step Functions, Lambda',
   },
   {

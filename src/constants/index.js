@@ -361,7 +361,7 @@ export const technicalExperience = [
     story:
       'I came back to Maxis as one of its Tech Scholars and volunteered to help the AI team, because that was the work I wanted. Then RPA needed an owner too, so I learned the systems and the business from scratch. The first two months were tough. It turned when I learned to ask the business people how things really work, share the work out, and teach what I had just learned.',
     points: [
-      ['Agents in production', 'Two multi-agent systems on Amazon Bedrock (Claude) check case documents and update Salesforce. A case went from about 30 minutes to about 5, at 30 to 40 cases a day each, with 95%+ accuracy every month. The first won Maxis’s AI First Innovation Award for Q2 2026.'],
+      ['Agents in production', 'Two multi-agent systems on Amazon Bedrock (Claude) read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API, and update Salesforce. A case went from about 30 minutes to about 5, at 30 to 40 cases a day each, with 95%+ accuracy every month. The first won Maxis’s AI First Innovation Award for Q2 2026.'],
       ['Built to be checked', 'Each system is five single-purpose AWS Lambda agents (convert, classify, validate, extract, compare) run by Step Functions. When a check fails, the case goes to a person.'],
       ['Control tower', 'One place on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots.'],
       ['Mobile lines, end to end', 'Rebuilt the bots that take a webform through billing (Kenan) and CRM (Amdocs, Salesforce) to activate or terminate a line. They handle 200+ transactions a day.'],

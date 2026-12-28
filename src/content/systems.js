@@ -9,14 +9,14 @@ export const systems = [
     title: 'Document agents and a bot control tower',
     kicker: 'Maxis · 2026 · production',
     summary:
-      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read the documents on a case and update Salesforce. Plus a control tower that routes jobs to idle VMs and schedules 20+ bots.',
+      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API and update the case in Salesforce. Plus a control tower that routes jobs to idle VMs and schedules 20+ bots.',
     metric: '~30 → ~5 min per case',
     card: {
       name: 'Maxis agents',
       big: '30→5',
       cap: 'minutes per case',
       color: '#ff6b3d',
-      usp: 'Five specialised agents on AWS Lambda, run by a master agent on Step Functions. They convert, classify, validate, extract and compare the documents on a case, then update Salesforce.',
+      usp: 'Five specialised agents on AWS Lambda, run by a master agent on Step Functions. They read the SSM profile and letter of authorisation on a case, compare them with the data logged through the API, then update Salesforce.',
     },
     stack: ['Amazon Bedrock (Claude)', 'AWS Step Functions', 'AWS Lambda', 'Salesforce', 'UiPath'],
     links: [],
@@ -27,20 +27,20 @@ export const systems = [
       { value: '95%+', label: 'accuracy every month' },
     ],
     pipeline: {
-      input: 'A case with documents attached',
+      input: 'A case with an SSM profile, an LOA or other business documents',
       stages: [
         { name: 'Convert', detail: 'Each document becomes images the model can read.' },
-        { name: 'Classify', detail: 'Works out what each document is.' },
+        { name: 'Classify', detail: 'Works out what each document is: SSM, LOA or something else.' },
         { name: 'Validate', detail: 'Checks each document before anything is read from it.' },
         { name: 'Extract', detail: 'Pulls out the fields the case needs.' },
-        { name: 'Compare', detail: 'Cross-checks the fields across documents and analyses the result.' },
+        { name: 'Compare', detail: 'Checks the fields against the data logged through the API.' },
       ],
       output: 'Case updated in Salesforce',
       metric: '~30 min → ~5 min',
     },
     body: `## The problem
 
-A case arrives with documents attached. Someone has to work out what each document is, check it, pull out the fields, compare them across documents and then update Salesforce. By hand that took about 30 minutes a case.
+A case arrives with business documents attached, such as an SSM company profile and a letter of authorisation (LOA). Someone has to work out what each document is, check it, pull out the fields, compare them with the data already logged through the API and then update Salesforce. By hand that took about 30 minutes a case.
 
 ## What I built
 
@@ -52,10 +52,10 @@ Two production systems on Amazon Bedrock (Claude). Each one is five specialised 
 Together the agents work like an OCR engine that checks its own reading:
 
 1. Convert each document to images.
-2. Classify what each document is.
+2. Classify what each document is, for example SSM or LOA.
 3. Validate it before anything is read from it.
 4. Extract the fields the case needs.
-5. Compare the fields across documents and analyse the result.
+5. Compare the fields with the data logged through the API and analyse the result.
 
 The system is integrated with Salesforce, so the outcome lands on the case with its reasoning attached. If a check fails, the case goes to a person to handle manually.
 
@@ -71,7 +71,7 @@ The same idea applied to the bots themselves. The control tower runs on AWS Lamb
 
 ## What this page leaves out
 
-Prompts, document types, internal names and data belong to Maxis. The diagram shows the shape of the system and nothing inside it.`,
+Prompts, internal names and real data belong to Maxis. The two documents in the demo are made up.`,
   },
   {
     slug: 'iz-finance',
