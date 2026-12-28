@@ -30,7 +30,9 @@ const Corner = ({ hidden, onAsk }) => {
 
   return (
     <button type="button" className={`oyk ${hidden || drawn ? 'away' : ''}`} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
-      <span className="oy-b">Ask me</span>
+      <span key={pathname} className="oy-b">
+        Ask me
+      </span>
       <Oyen ref={cat} pose="peek" />
     </button>
   );
