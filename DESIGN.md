@@ -66,7 +66,7 @@ has the same few lines, so the first paint already has the right sky.
 - Chinese New Year, Raya and Deepavali move every year. The browser's own calendars work them out, and can be a day off. The
   dates the government publishes go in `PUBLISHED`, and win. Add the next year's when they come out.
 - The calendar on the kopitiam's wall goes through all of them. `?festival=raya` in the address shows one.
-- Decorate the street, not the religion: lamps, lanterns, food and lights, never a symbol of worship.
+- Decorate the way the shops here do: lanterns, lamps, food, lights, flags, a crescent moon. Nothing that people pray to.
 
 ## The kopi card
 - Six stamps, one for each thing worth seeing (`src/stamps/list.js`). A full card opens the roof. It is kept on the visitor's
