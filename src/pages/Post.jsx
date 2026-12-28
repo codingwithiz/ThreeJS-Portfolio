@@ -49,7 +49,7 @@ const Post = () => {
 
   return (
     <article className="section-shell min-h-screen">
-      <Link to="/blog" className="label inline-flex min-h-11 items-center gap-1.5 hover:text-amber">
+      <Link to="/blog" className="label inline-flex min-h-11 items-center gap-1.5 hover:text-accent">
         <ArrowLeft className="h-4 w-4" /> All writing
       </Link>
 
@@ -58,7 +58,7 @@ const Post = () => {
         <span>·</span>
         <span>{readingTime(post.content)} min read</span>
       </div>
-      <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl">
+      <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold tracking-tight text-ink">
         {post.title}
       </h1>
       <p className="label mt-5">{post.tags.join(' · ')}</p>
@@ -67,7 +67,7 @@ const Post = () => {
         <img
           src={post.cover}
           alt=""
-          className="mt-8 aspect-video w-full max-w-3xl rounded-sm border border-edge object-cover"
+          className="mt-8 aspect-video w-full max-w-3xl rounded-xl border border-edge object-cover"
         />
       )}
 
@@ -85,7 +85,7 @@ const Post = () => {
               <span className="label inline-flex items-center gap-1.5">
                 <ArrowLeft className="h-3.5 w-3.5" /> Newer
               </span>
-              <p className="mt-2 font-display text-lg font-bold text-ink group-hover:text-amber">
+              <p className="mt-2 font-display text-lg font-bold text-ink group-hover:text-accent">
                 {newer.title}
               </p>
             </Link>
@@ -97,7 +97,7 @@ const Post = () => {
               <span className="label inline-flex items-center gap-1.5">
                 Older <ArrowRight className="h-3.5 w-3.5" />
               </span>
-              <p className="mt-2 font-display text-lg font-bold text-ink group-hover:text-amber">
+              <p className="mt-2 font-display text-lg font-bold text-ink group-hover:text-accent">
                 {older.title}
               </p>
             </Link>

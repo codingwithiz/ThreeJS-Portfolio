@@ -6,10 +6,11 @@ import { Analytics } from '@vercel/analytics/react';
 import Layout from './components/Layout.jsx';
 import Work from './pages/Work.jsx';
 import Home from './pages/Home.jsx';
+import WorkIndex from './pages/WorkIndex.jsx';
+import About from './pages/About.jsx';
 import '@fontsource/bricolage-grotesque/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/caveat/latin-600.css';
 import './index.css';
 import './live/table.css';
 
@@ -25,7 +26,7 @@ const PageFallback = () =>
   FIRST.html && window.location.pathname === FIRST.path ? (
     <div dangerouslySetInnerHTML={{ __html: FIRST.html }} />
   ) : (
-    <div className="flex min-h-screen items-center justify-center text-sm text-ink-muted/60">Loading…</div>
+    <div className="flex min-h-screen items-center justify-center text-sm text-ink-muted">Loading…</div>
   );
 
 // The static block in index.html is the first paint (and the LCP). React replaces it, so wait until the browser
@@ -64,7 +65,9 @@ function mount() {
                 </Suspense>
               }
             />
+            <Route path="/work" element={<WorkIndex />} />
             <Route path="/work/:slug" element={<Work />} />
+            <Route path="/about" element={<About />} />
             <Route
               path="*"
               element={

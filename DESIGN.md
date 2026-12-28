@@ -1,58 +1,47 @@
-# Art direction: The hand
+# Art direction: calm page, one hand of cards
 
-The home page is a card table. Under a very large name sits a hand of seven cards: six projects and a
-joker. Tokens live in `tailwind.config.js` and `:root` in `src/index.css`.
+The page is quiet so the hand of cards can be the thing people remember. Tokens live in `:root` in `src/index.css`;
+`tailwind.config.js` maps them to class names.
 
 ## The one idea
-Each project is a playing card (`src/components/Hand.jsx`, data in `card` on each entry of
-`src/content/systems.js`).
-- Front: one number and a short caption. Back: the selling point and a link to `/work/:slug`.
-- The seventh card is the joker. It opens the chat.
-- Phone: a swipe deck with scroll snap. From 900 px: a fan that spreads into a 4 + 3 grid as the page
-  scrolls (`--p` goes 0 to 1 on a scroll timeline). Browsers without scroll timelines, and reduced
-  motion, keep the fan.
-- On load the cards are dealt one at a time (skipped under reduced motion).
+Each project is a playing card. The hand (`Hand` in `src/pages/Home.jsx`, data in `src/live/projects.js`) fans all of them
+out beside my name, plus a joker that opens the chat. A card opens its project.
+- The fan works out its angles from the number of cards, so adding one needs no maths.
+- The hand is the only thing that tilts, overlaps or casts a hard shadow. It is dealt once on load.
+- A card's little picture plays while the card is pointed at or focused, and rests otherwise.
 
-## Palette
+## Colour
 | Token | Hex | Use |
 |---|---|---|
-| `bg` | `#2338C4` | the table (page) |
-| `night` | `#14110F` | card borders, hard shadows, ticker band, code blocks, text on cards |
-| `surface` | `#1B2CA3` | panels and inputs |
-| `edge` | `#5565E0` | hairlines |
-| `ink` | `#FFF7E6` | primary text |
-| `ink-muted` | `#CDD3FF` | secondary text |
-| `amber` | `#FFD23F` | primary button, links, metrics |
-| `sage` | `#3DDC97` | pass / done |
-| `clay` | `#FF6B3D` | fail / error (fills only, too weak for small text on the table) |
+| `bg` | `#F6F7F9` | the page |
+| `surface` | `#FFFFFF` | fields, year cards, tabs |
+| `edge` | `#DBDFE6` | hairlines |
+| `ink` | `#15171C` | text |
+| `ink-muted` / `--sky` | `#545B68` | secondary text |
+| `accent` | `#2338C4` | links, buttons, focus. The only accent. |
 
-Card colours, one per project, set in `card.color`: `#FF6B3D` Maxis, `#FFD23F` IZ Finance, `#FFF7E6`
-Crux, `#3DDC97` Bina, `#F7A8D8` flood, `#B9A5FF` NiagaMap. The joker is `night` with a cream border.
-A project's case page takes its card colour.
+The seven card colours (`clay`, `amber`, `cream`, `sage`, `pink`, `lilac`, `aqua`) appear on cards, on the picture of a
+featured project and on the header of a case page. Nowhere else. Text on them is always `night`.
+
+Dark panels (the demo boards, the pipeline, the chat) carry `.on-dark` or are listed beside it in `index.css`. Inside them the
+same token names read light-on-dark values, so a component does not need two versions.
 
 ## Type
-- Display: Bricolage Grotesque 700 (the name, card numbers, headings).
-- Body: General Sans (self-hosted variable, `public/fonts/`).
-- Labels and data: JetBrains Mono 400/500, uppercase with wide tracking via `.label`.
-- Minimum 12 px. Text on a card is always `night`, never a tint.
+- Six sizes: 14, 16, 20, 28, 40, 56 px. The Tailwind size names map onto these six and nothing else.
+- Bricolage Grotesque 700 for headings and card numbers. General Sans for everything else.
+- JetBrains Mono for code, and still inside the demo boards on `/work`.
+- One 56 px heading, the name on the home page. Other pages open at 40 px, sections at 28 px.
 
-## Forms
-- Cards: 2 px `night` border, 14 px radius, hard `5px 5px 0` shadow. No blur shadows, no gradients.
-- Everything that is not a card stays flat on the table: hairline rules and rows.
+## Layout
+- The content column is 1120 px, with 20 px gutters on a phone and 32 px from 720 px.
+- The home page has five parts: intro with the hand, selected work, experience, life, writing and contact. A new kind of
+  content gets its own page and at most one line on the home page.
+- Boxes are for things you can open. Lists are rows with hairlines.
 - Tap targets are at least 44 px.
-- A case page opens as its card: the header is the card (`.case-card`, colour from `--c`) and the clicked card
-  morphs into it with a view transition. The page ends on the next card (`.next-card`).
-- Wins are small cards that flip on tap (`.aw`): result on the front, story on the back, four colours in rotation.
-- Experience is the score sheet (`.sheet`): one cream card, one dashed row per round.
-- The pipeline and the chat ("the joker") are the two `night` surfaces.
 
-## Motion
-- Transform and opacity only, plus the scroll-driven `--p`.
-- Card moves use a slight overshoot (`cubic-bezier(.34,1.56,.64,1)`); the flip is 550 ms.
-- The results ticker is the only thing that moves while idle.
-- Route change is one 150 ms fade.
-
-## Rules
-- A card front carries one number. If a project has no number worth a card, it goes in the archive line.
+## Content rules
 - Copy is first person and plain. Facts come from the repos, the résumé or the paper.
+- `brief` in `src/constants/index.js` is the one line the home page shows; `points` are the full story on `/about` and in
+  the chat.
+- The Life row is `src/content/year2026.js`, one entry per card. An entry without a title is a card still face down.
 - The Maxis page shows the shape of the system only: no internal names, prompts, screenshots or data.

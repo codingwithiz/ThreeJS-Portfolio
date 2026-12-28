@@ -22,11 +22,10 @@ export const profile = {
 };
 
 export const navLinks = [
-  { name: 'Work', href: '#machines' },
-  { name: 'Experience', href: '#sheet' },
-  { name: 'Awards', href: '#wins' },
-  { name: 'Writing', href: '#writing' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', to: '/work' },
+  { name: 'Writing', to: '/blog' },
+  { name: 'Life', to: '/#life' },
+  { name: 'About', to: '/about' },
 ];
 
 export const clientReviews = [
@@ -351,11 +350,13 @@ export const myProjects = [
 ];
 
 // ── Technical experience ─────────────────────────────────────────────
+// `brief` is the one line the home page shows; `points` are the full story on /about and in the chat.
 export const technicalExperience = [
   {
     company: 'Maxis',
     role: 'Software Engineer · AI & Automation',
     duration: 'May 2026 — Present',
+    brief: 'Two multi-agent systems on Amazon Bedrock that take a case from about 30 minutes to about 5. I lead 5 vendor engineers and 2 interns.',
     location: 'Kuala Lumpur, MY',
     icon: '/assets/Maxis_Communications_logo.svg',
     animation: 'victory',
@@ -371,6 +372,7 @@ export const technicalExperience = [
     company: 'Maxis',
     role: 'Innovation Software Intern',
     duration: 'Aug 2024 — Jan 2025',
+    brief: 'An HR platform for about 1,300 workers that saves about RM370k a year, and a live dashboard for 2,000+ routers.',
     location: 'Kuala Lumpur, MY',
     icon: '/assets/Maxis_Communications_logo.svg',
     animation: 'clapping',
@@ -388,6 +390,7 @@ export const leadershipExperience = [
     org: 'AIESEC in Universiti Malaya',
     role: 'Local Committee President',
     duration: 'Feb 2024 — Feb 2025',
+    brief: 'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia.',
     featured: true,
     points: [
       'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia — the entity’s first in 15 years.',
@@ -430,6 +433,7 @@ export const education = [
     credential: 'B.CS. (Hons) Software Engineering',
     detail: 'First-Class Honours · CGPA 3.81 · Dean’s List ×5',
     duration: 'Oct 2022 — Feb 2026',
+    brief: 'First-class honours, CGPA 3.81, on the Dean’s List five times.',
   },
   {
     school: 'Malacca Matriculation College',

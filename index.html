@@ -10,10 +10,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png?v=2" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://ingzhenlee-portfolio.vercel.app/" />
-    <meta name="theme-color" content="#2338C4" />
+    <meta name="theme-color" content="#F6F7F9" />
     <link rel="preload" href="/fonts/general-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <title>Ing Zhen Lee — Software Engineer (AI &amp; Automation)</title>
     <meta
@@ -70,26 +69,29 @@
   <body>
     <!-- The static block is what paints (and what crawlers read) before the JS arrives. It mirrors
          the bar and the top of pages/Home.jsx; React replaces it on mount. scripts/prerender.mjs swaps
-         the <main> for the page's own heading on /blog and /work pages. -->
+         the <main> for the page's own heading on every other page. -->
     <div id="root"><!--static-->
       <div class="proto">
-        <nav class="pnav" aria-label="Site"><div class="pnav-in"><a class="pnav-m" href="/" aria-label="IZ, Lee Ing Zhen, home">IZ</a></div></nav>
+        <nav class="pnav" aria-label="Site"><div class="pnav-in"><a class="pnav-m" href="/" aria-label="IZ, Lee Ing Zhen, home">IZ</a><div class="pnav-l"><a href="/work">Work</a><a href="/blog">Writing</a><a href="/#life">Life</a><a href="/about">About</a></div><div class="pnav-r"><a class="btn sm" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé</a></div></div></nav>
         <main>
           <div class="home">
             <header class="hero">
-              <p class="hero-k">Software Engineer · AI &amp; Automation · Maxis, Malaysia</p>
-              <h1 class="hero-n">Ing Zhen Lee</h1>
-              <p class="hero-t">I build systems that take the manual work out.</p>
-              <ul class="hero-g">
-                <li><b>30 → 5 min</b> a case, with the agents I built at Maxis</li>
-                <li><b>AI First Innovation Award</b> Maxis, Q2 2026</li>
-                <li><b>2nd of 264 teams</b> UrbanFloodBench, with a published paper</li>
-              </ul>
-              <div class="hero-cta">
-                <a class="btn" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé (PDF)</a>
-                <a class="btn quiet" href="mailto:ingzhen2003@gmail.com">Email me</a>
+              <div>
+                <p class="hero-k">Software Engineer, AI &amp; Automation, at Maxis in Malaysia</p>
+                <h1 class="hero-n">Ing Zhen Lee</h1>
+                <p class="hero-t">I build systems that take the manual work out.</p>
+                <p class="hero-b">By day I ship AI agents that run in production. The rest of the time I build my own apps and enter hackathons.</p>
+                <ul class="hero-g">
+                  <li><b>30 → 5 minutes</b> a case, with the agents I built at Maxis</li>
+                  <li><b>AI First Innovation Award</b>, Maxis, Q2 2026</li>
+                  <li><b>2nd of 264 teams</b> on Kaggle, with a published paper</li>
+                </ul>
+                <div class="hero-cta">
+                  <a class="btn" href="/assets/iz_resume.pdf" target="_blank" rel="noreferrer">Résumé (PDF)</a>
+                  <a class="btn quiet" href="mailto:ingzhen2003@gmail.com">Email me</a>
+                </div>
               </div>
-              <p class="hero-s">Amazon Bedrock · Step Functions · Lambda · Python · TypeScript · React · Kotlin</p>
+              <div class="hand"><div class="deck"></div><p class="hand-h">Every card is a project. The joker answers questions.</p></div>
             </header>
           </div>
         </main>

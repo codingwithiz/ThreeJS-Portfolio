@@ -82,7 +82,7 @@ const ChatPanel = ({ onClose }) => {
     <div
       role="dialog"
       aria-label="Ask about Ing Zhen"
-      className="page-fade fixed inset-x-0 bottom-0 z-50 flex h-[100dvh] flex-col border-ink bg-night sm:inset-x-auto sm:bottom-4 sm:right-4 sm:h-[32rem] sm:max-h-[calc(100dvh-2rem)] sm:w-[24rem] sm:rounded-[14px] sm:border-2 sm:shadow-[5px_5px_0_#14110f]">
+      className="on-dark page-fade fixed inset-x-0 bottom-0 z-50 flex h-[100dvh] flex-col bg-night sm:inset-x-auto sm:bottom-4 sm:right-4 sm:h-[32rem] sm:max-h-[calc(100dvh-2rem)] sm:w-[24rem] sm:rounded-[14px] sm:shadow-2xl">
       <div className="flex items-center justify-between border-b border-ink/15 pl-4">
         <p className="label">The joker · ask me anything</p>
         <button
@@ -112,7 +112,7 @@ const ChatPanel = ({ onClose }) => {
               key={s}
               type="button"
               onClick={() => send(s)}
-              className="min-h-11 text-left text-sm text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber">
+              className="min-h-11 text-left text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">
               {s}
             </button>
           ))}
@@ -131,13 +131,13 @@ const ChatPanel = ({ onClose }) => {
           onChange={(e) => setInput(e.target.value)}
           aria-label="Your question"
           placeholder="Ask a question"
-          className="min-h-11 min-w-0 flex-1 rounded-sm border border-ink/40 bg-night px-3 text-base text-ink placeholder:text-ink-muted/60 focus:border-amber focus:outline-none sm:text-sm"
+          className="min-h-11 min-w-0 flex-1 rounded-lg border border-ink/40 bg-night px-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none sm:text-sm"
         />
         <button
           type="submit"
           disabled={loading}
           aria-label="Send"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-amber text-bg disabled:opacity-50">
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent text-night disabled:opacity-50">
           <ArrowUp className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
         </button>
       </form>

@@ -33,8 +33,8 @@ export function frame(p) {
 function next(p) {
   const n = PROJECTS[PROJECTS.indexOf(p) + 1];
   return n
-    ? h('a', { class: 'mach-next c-' + n.color, href: '#m-' + n.id }, h('span', { text: 'Next machine' }), h('b', { text: `${n.no} ${n.name} →` }))
-    : h('a', { class: 'mach-next c-amber', href: '#dealer' }, h('span', { text: 'That was all seven' }), h('b', { text: 'On to the dealer ↓' }));
+    ? h('a', { class: 'mach-next c-' + n.color, href: '#m-' + n.id }, h('span', { text: 'Next demo' }), h('b', { text: `${n.no} ${n.name} →` }))
+    : h('a', { class: 'mach-next c-amber', href: '#dealer' }, h('span', { text: 'That was the last one' }), h('b', { text: 'Ask about any of them ↓' }));
 }
 
 /* One machine shows at a time (`is-on`); the tabs, the cards, the menu and Play all come through here. */
@@ -55,7 +55,7 @@ function build(m) {
   catch (e) { console.error(e); m.api.board.append(h('p', { class: 'broke', text: 'This demo failed to load: ' + e.message })); }
 }
 function tabs() {
-  return h('div', { class: 'mach-tabs', role: 'tablist', 'aria-label': 'Machines' },
+  return h('div', { class: 'mach-tabs', role: 'tablist', 'aria-label': 'Demos' },
     PROJECTS.map((p, i) => h('button', { class: 'c-' + p.color, type: 'button', role: 'tab', id: 'mtab-' + p.id, 'data-id': p.id, 'aria-controls': 'm-' + p.id, 'aria-selected': String(i === 0), tabindex: i ? '-1' : '0' },
       h('i', { text: p.no }), h('span', { class: 't-n', text: p.name }), h('small', { text: p.title }))));
 }
@@ -107,7 +107,7 @@ export async function runMachine(id) {
 
 export function addWork(p, n, label) {
   WORK.total += n; const w = WORK.by[p.id] || (WORK.by[p.id] = { name: p.name, n: 0, label }); w.n += n; w.label = label;
-  if (paintWork()) anim($('#work-n'), [{ transform: 'translateY(-5px)', color: '#FFD23F' }, { transform: 'none' }], { duration: 300 });
+  if (paintWork()) anim($('#work-n'), [{ transform: 'translateY(-5px)' }, { transform: 'none' }], { duration: 300 });
 }
 /* the count outlives the page, so coming back to the table shows what already ran */
 export function paintWork() {

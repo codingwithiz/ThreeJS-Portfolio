@@ -50,7 +50,8 @@ function upsertMeta(html, attr, key, content) {
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
-const STATIC_NAV = `<nav class="pnav" aria-label="Site"><div class="pnav-in"><a class="pnav-m" href="/" aria-label="IZ, Lee Ing Zhen, home">IZ</a></div></nav>`;
+// The bar as index.html already has it, so there is one static copy to keep in step with sections/Navbar.jsx.
+const STATIC_NAV = readFileSync(join(ROOT, 'index.html'), 'utf8').match(/<nav class="pnav"[\s\S]*?<\/nav>/)[0];
 
 // Swap the home page's static hero for this page's own heading, so the first paint
 // (and what a crawler reads) matches the URL.
@@ -66,15 +67,15 @@ function patchStatic(html, { label, heading, text, card, post, posts }) {
       <main>
         <article class="section-shell" style="--c:${esc(card.color)}">
           <header class="case-card">
-            <a href="/#hand" class="label inline-flex min-h-11 items-center gap-1.5">← Back to the hand</a>
+            <a href="/work" class="label inline-flex min-h-11 items-center gap-1.5">← All work</a>
             <div class="mt-2 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
               <div class="min-w-0 max-w-3xl">
                 <p class="label">${esc(label)}</p>
-                <h1 class="mt-3 font-display text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">${esc(heading)}</h1>
+                <h1 class="mt-3 font-display text-4xl font-bold tracking-tight">${esc(heading)}</h1>
                 <p class="mt-5 max-w-2xl text-lg font-medium">${esc(text)}</p>
               </div>
               <p class="shrink-0">
-                <span class="block font-display text-6xl font-bold leading-[0.9] tracking-tight sm:text-8xl">${esc(card.big)}</span>
+                <span class="block font-display text-5xl font-bold tracking-tight">${esc(card.big)}</span>
                 <span class="mt-2 block max-w-[14rem] font-medium">${esc(card.cap)}</span>
               </p>
             </div>
@@ -87,11 +88,12 @@ function patchStatic(html, { label, heading, text, card, post, posts }) {
       <div class="proto">
         ${STATIC_NAV}
       <main>
-        <section class="section-shell">
-          <p class="label">${esc(label)}</p>
-          <h1 class="mt-3 max-w-4xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl">${esc(heading)}</h1>
-          <p class="mt-5 max-w-2xl text-lg text-ink-muted">${esc(text)}</p>
-        </section>
+        <div class="home">
+          <header class="page-h">
+            <h1>${esc(heading)}</h1>
+            ${text ? `<p>${esc(text)}</p>` : ''}
+          </header>
+        </div>
       </main>
       </div>
     <!--/static-->`;
@@ -196,8 +198,30 @@ async function run() {
     console.log('  ✓ /blog/' + post.slug);
   }
 
-  // 4. Case studies: /work/<slug>.
+  // 4. /work and /about. The headings mirror pages/WorkIndex.jsx and pages/About.jsx.
   const { systems } = await import('../src/content/systems.js');
+  const { PROJECTS } = await import('../src/live/projects.js');
+  const pages = [
+    {
+      path: 'work',
+      title: 'Work — Ing Zhen Lee',
+      description: `${PROJECTS.length} projects by Ing Zhen Lee, each with a demo that runs in the browser: production AI agents, a flood forecast that placed 2nd of 264, and apps.`,
+      page: { heading: 'Work', text: `${PROJECTS.length} projects, each with a demo that runs on this page. Pick one, watch it, then change the input.` },
+    },
+    {
+      path: 'about',
+      title: 'About — Ing Zhen Lee',
+      description: 'Experience, leadership, education, awards and references of Ing Zhen Lee, Software Engineer (AI & Automation) at Maxis.',
+      page: { heading: 'About' },
+    },
+  ];
+  for (const p of pages) {
+    mkdirSync(join(DIST, p.path), { recursive: true });
+    writeFileSync(join(DIST, p.path, 'index.html'), patchHead(template, { ...p, url: `${SITE}/${p.path}`, image: `${SITE}/og/default.png` }));
+    console.log('  ✓ /' + p.path);
+  }
+
+  // 5. Case studies: /work/<slug>.
   for (const s of systems) {
     const image = `${SITE}/og/work-${s.slug}.png`;
     writeFileSync(
@@ -220,7 +244,7 @@ async function run() {
     console.log('  ✓ /work/' + s.slug);
   }
 
-  console.log(`\n✅ Prerendered ${posts.length} post + ${systems.length} work page(s) → dist/`);
+  console.log(`\n✅ Prerendered ${posts.length} post + ${pages.length + systems.length} other page(s) → dist/`);
 }
 
 run().catch((e) => {

@@ -1,4 +1,4 @@
-import { $, $$, fast, sleep, flush, h, anim, popIn, fadeUp, ghost, draw, countTo, IO, dispose } from './util.js';
+import { $, $$, fast, sleep, flush, h, popIn, ghost, dispose } from './util.js';
 import { PROJECTS, cardFor } from './projects.js';
 import { MACH, initMachines, skip, runMachine, AUTO, watchMachines, paintWork, show } from './core.js';
 import './maxis.js';
@@ -10,9 +10,10 @@ import './niaga.js';
 import './akar.js';
 import './mach.css';
 
-/* The page around the machines: the dealer, the score sheet, Play, and the command menu.
-   React renders the markup (pages/Home.jsx); this file wires it up in boot() and lets go of it in destroy(). */
-const SECTIONS = [['hand', 'the top'], ['machines', 'the work · seven machines'], ['dealer', 'ask about my work'], ['sheet', 'experience'], ['wins', 'awards'], ['refs', 'references'], ['writing', 'writing'], ['contact', 'contact'], ['receipt', 'the build receipt']];
+/* The page around the machines: the dealer, Play, and the command menu.
+   React renders the markup (pages/WorkIndex.jsx); this file wires it up in boot() and lets go of it in destroy(). */
+const SECTIONS = [['machines', 'the demos'], ['dealer', 'ask about my work'], ['receipt', 'the build receipt']];
+const PAGES = [['/', 'Home'], ['/blog', 'Writing'], ['/#life', 'Life'], ['/about', 'About']];
 let go = () => {}, resume = '';   // the router's navigate and the résumé link, handed in by boot()
 export function goTo(t) {
   const el = typeof t === 'string' ? document.getElementById(t) : t; if (!el) return;
@@ -20,11 +21,6 @@ export function goTo(t) {
   el.scrollIntoView({ behavior: fast() ? 'auto' : 'smooth', block: 'start' });
   if (typeof t === 'string') history.replaceState(history.state, '', '#' + t);
 }
-function onSeen(el, fn) {
-  const io = IO(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: '0px 0px -6% 0px' });
-  io.observe(el);
-}
-
 const miniCard = p => h('button', { class: 'card sm c-' + p.color, type: 'button', onclick: () => { goTo('m-' + p.id); runMachine(p.id); } },
   h('span', { class: 'card-no', text: p.no }), h('b', { class: 'card-f', text: p.front }), h('span', { class: 'card-u', text: p.unit }), h('span', { class: 'card-n', text: p.name + ' →' }));
 
@@ -79,23 +75,9 @@ async function ask(q, i = -1) {
   c.classList.remove('pre'); popIn(c, { duration: 220 }); if (live) lit(3, 'ok');
 }
 
-/* ---------- the score sheet: React drew it, this makes it count ---------- */
-function initSheet() {
-  $$('.tile').forEach((t, i) => onSeen(t, () => {
-    fadeUp(t, { delay: (i % 4) * 50 });
-    $$('.num[data-to]', t).forEach(n => {
-      const d = n.dataset, dp = +d.dp || 0, pre = d.pre || '', suf = d.suf || '';
-      countTo(n, +d.to, { from: +d.from || 0, duration: 1200, fmt: v => pre + (dp ? v.toFixed(dp) : Math.round(v).toLocaleString('en-MY')) + suf });
-    });
-    $$('.tly path', t).forEach((p, k) => draw(p, { duration: 240, delay: 250 + k * 90 }));
-    $$('.ba i', t).forEach((b, k) => anim(b, [{ transform: 'scaleX(0)' }, {}], { duration: 900, delay: 250 + k * 250 }));
-  }));
-  $$('.win, .rc-l li').forEach((el, i) => onSeen(el, () => fadeUp(el, { delay: (i % 4) * 60 })));
-}
-
 /* ---------- Play: the table runs itself ---------- */
 function setWork(open) { const pop = $('#work-pop'); if (!pop) return; pop.hidden = !open; $('#work-btn').setAttribute('aria-expanded', open); }
-function setPlay(n) { $$('.js-play').forEach(b => { b.innerHTML = n ? `■ Stop<span class="w"> · ${n} of ${PROJECTS.length}</span>` : '▶ Play<span class="w"> the table</span>'; }); }
+function setPlay(n) { $$('.js-play').forEach(b => { b.innerHTML = n ? `■ Stop · ${n} of ${PROJECTS.length}` : '▶ Play all demos'; }); }
 let playTok = 0;
 async function stopTable() { if (!AUTO.on) return; AUTO.on = false; playTok++; setPlay(0); flush(); await skip(); }
 async function playTable() {
@@ -111,14 +93,14 @@ async function playTable() {
   if (my === playTok) { AUTO.on = false; setPlay(0); }
 }
 
-/* ---------- ⌘K: also the phone menu ---------- */
+/* ---------- ⌘K ---------- */
 const PAL = { wrap: null, input: null, list: null, items: [], sel: 0, from: null };
 function palCommands() {
   return [
-    { t: AUTO.on ? 'Stop the table' : 'Play the whole table', k: 'play', fn: playTable },
+    { t: AUTO.on ? 'Stop the demos' : 'Play all demos', k: 'play', fn: playTable },
     ...PROJECTS.map(p => ({ t: `Run ${p.name} · ${p.title.toLowerCase()}`, k: 'machine ' + p.no, fn: async () => { await stopTable(); goTo('m-' + p.id); runMachine(p.id); } })),
     ...SECTIONS.map(([id, n]) => ({ t: 'Go to ' + n, k: 'go', fn: () => goTo(id) })),
-    { t: 'Read the blog', k: 'page', fn: () => go('/blog') },
+    ...PAGES.map(([to, n]) => ({ t: 'Open ' + n, k: 'page', fn: () => go(to) })),
     { t: 'Open my résumé', k: 'pdf', fn: () => window.open(resume, '_blank', 'noopener') },
   ];
 }
@@ -175,14 +157,14 @@ function openPage(a) {
   vt.ready.catch(() => {});   // a skipped transition is fine: the route change still happened
 }
 
-/* ---------- mount and unmount (the home page comes and goes with the route) ---------- */
+/* ---------- mount and unmount (the page comes and goes with the route) ---------- */
 let ac = null, down = Promise.resolve();
 export async function boot(o = {}) {
   const mine = ac = new AbortController(), { signal } = mine, on = (el, ev, fn) => el && el.addEventListener(ev, fn, { signal });
   await down;   // a previous visit may still be letting go of a running machine
   if (signal.aborted) return;
   go = o.navigate; resume = o.resume;
-  initSheet(); initMachines($('#mach-host')); paintWork();
+  initMachines($('#mach-host')); paintWork();
   await Promise.all(Object.values(MACH).map(m => m.ready));   // the Maxis board paints its resting picture under turbo; wait before anything animates
   if (signal.aborted) return;
 
@@ -190,7 +172,6 @@ export async function boot(o = {}) {
   $$('.dl-qs button').forEach(b => on(b, 'click', () => ask(b.textContent, +b.dataset.q)));
   on($('#dl-f'), 'submit', e => { e.preventDefault(); const f = $('#dl-in'); ask(f.value); f.value = ''; });
   on($('#work-btn'), 'click', () => setWork($('#work-pop').hidden));
-  on($('#k-btn'), 'click', palOpen);
   on(document, 'click', e => {
     const a = e.target.closest('a[href^="#"]:not(.skip)'), r = e.target.closest('a[data-route]');
     if (a) { e.preventDefault(); goTo(a.getAttribute('href').slice(1)); }
@@ -201,8 +182,6 @@ export async function boot(o = {}) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); PAL.wrap && !PAL.wrap.hidden ? palClose() : palOpen(); }
     else if (e.key === 'Escape') setWork(false);
   });
-  const io = IO(es => es.forEach(e => e.target.classList.toggle('is-off', !e.isIntersecting)));   // loops only run while they are on screen
-  $$('[data-live]').forEach(el => io.observe(el));
   watchMachines();
   if (location.hash.length > 1) goTo(location.hash.slice(1));   // a link straight to a machine: it did not exist when the page first scrolled
 }

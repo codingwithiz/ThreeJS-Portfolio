@@ -1,0 +1,134 @@
+import { useEffect } from 'react';
+
+import Contact from '../sections/Contact.jsx';
+import {
+  clientReviews,
+  education,
+  honors,
+  leadershipExperience,
+  profile,
+  technicalExperience,
+} from '../constants/index.js';
+
+const withPhoto = honors.filter((h) => h.image);
+const others = honors.filter((h) => !h.image);
+// the three references closest to the work: a manager, a lecturer, a leadership role
+const refs = clientReviews.filter((r) => r.id !== 2);
+
+const Rows = ({ items }) => (
+  <ol className="rows">
+    {items.map((e) => (
+      <li key={e.role + e.when}>
+        <time>{e.when}</time>
+        <h3>
+          {e.org}
+          <span>{e.role}</span>
+        </h3>
+        {e.points?.length > 1 ? (
+          <ul className="dots">
+            {e.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        ) : (
+          (e.points?.[0] || e.detail) && <p>{e.points?.[0] || e.detail}</p>
+        )}
+      </li>
+    ))}
+  </ol>
+);
+
+const About = () => {
+  useEffect(() => {
+    document.title = 'About — Ing Zhen Lee';
+    return () => {
+      document.title = 'Ing Zhen Lee — Software Engineer (AI & Automation)';
+    };
+  }, []);
+
+  return (
+    <div className="home">
+      {/* mirrored in scripts/prerender.mjs */}
+      <header className="page-h">
+        <h1>About</h1>
+      </header>
+
+      <section className="sec who" aria-label="Bio">
+        <img src="/assets/iz-portrait.webp" width="168" height="168" alt="Portrait of Ing Zhen" />
+        <p>{profile.summary}</p>
+      </section>
+
+      <section className="sec" id="experience">
+        <div className="sec-h">
+          <h2>Experience</h2>
+        </div>
+        <Rows items={technicalExperience.map((e) => ({ ...e, when: e.duration, org: e.company }))} />
+      </section>
+
+      <section className="sec" id="leadership">
+        <div className="sec-h">
+          <h2>Leadership</h2>
+        </div>
+        <Rows items={leadershipExperience.map((e) => ({ ...e, when: e.duration }))} />
+      </section>
+
+      <section className="sec" id="education">
+        <div className="sec-h">
+          <h2>Education</h2>
+        </div>
+        <Rows
+          items={education.map((e) => ({ when: e.duration, org: e.school, role: e.credential, detail: e.detail }))}
+        />
+      </section>
+
+      <section className="sec" id="awards">
+        <div className="sec-h">
+          <h2>Awards</h2>
+        </div>
+        <ul className="win-grid">
+          {withPhoto.map((h) => (
+            <li className="win" key={h.title}>
+              <img src={h.image} alt="" loading="lazy" />
+              <b>{h.title}</b>
+              <span>{[h.date, h.field, !h.field?.startsWith(h.prize) && h.prize].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+        <ul className="hon">
+          {others.map((h) => (
+            <li key={h.title}>
+              {h.title}
+              <span>
+                {h.issuer}, {h.date}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="sec" id="references">
+        <div className="sec-h">
+          <h2>References</h2>
+        </div>
+        <div className="ref-row">
+          {refs.map((r) => (
+            <figure className="ref" key={r.id}>
+              <figcaption>
+                <img src={encodeURI('/' + r.img)} width="48" height="48" alt="" loading="lazy" />
+                <span>
+                  <b>{r.name}</b>
+                  {r.position}
+                </span>
+              </figcaption>
+              <blockquote>{r.review}</blockquote>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <Contact />
+    </div>
+  );
+};
+
+export default About;

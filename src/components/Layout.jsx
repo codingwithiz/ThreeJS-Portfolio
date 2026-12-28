@@ -37,7 +37,7 @@ const Layout = () => {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
-  // The chat opens from the floating button or the dealer; focus goes back to whichever it was.
+  // The chat opens from the floating button, the joker or the dealer; focus goes back to whichever it was.
   const openChat = () => {
     opener.current = document.activeElement;
     setChatOpen(true);
@@ -64,8 +64,8 @@ const Layout = () => {
         <Footer />
       </div>
 
-      {/* the home page has the dealer instead */}
-      {pathname !== '/' && !chatOpen && (
+      {/* /work has the dealer instead */}
+      {pathname !== '/work' && !chatOpen && (
         <button type="button" onClick={openChat} aria-haspopup="dialog" className="btn sm fixed bottom-4 right-4 z-40">
           <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask
         </button>

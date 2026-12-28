@@ -43,9 +43,9 @@ const Pipeline = ({ pipeline, name, autoRun = true }) => {
   const status = finished ? 'Done' : running ? `${step + 1}/${done} ${stages[step].name}` : 'Ready';
 
   return (
-    <figure ref={ref} className="overflow-hidden rounded-[14px] border-2 border-night bg-night">
+    <figure ref={ref} className="on-dark overflow-hidden rounded-[14px] bg-night text-ink">
       <figcaption className="flex items-center justify-between gap-4 border-b border-ink/15 px-4 py-2.5">
-        <span className="label min-w-0 truncate">pipeline / {name}</span>
+        <span className="label min-w-0 truncate">How it runs: {name}</span>
         <span className="label flex shrink-0 items-center gap-2 whitespace-nowrap" aria-live="polite">
           <span
             aria-hidden="true"
@@ -86,7 +86,7 @@ const Pipeline = ({ pipeline, name, autoRun = true }) => {
                     }`}
                   />
                   <span className="label">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="font-mono text-sm font-medium text-ink">{stage.name}</span>
+                  <span className="font-semibold text-ink">{stage.name}</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{stage.detail}</p>
               </li>
@@ -102,10 +102,10 @@ const Pipeline = ({ pipeline, name, autoRun = true }) => {
           }`}>
           <span className="label w-16 shrink-0">Output</span>
           <span className="text-ink">
-            {output} <span className="font-mono text-sm text-amber">· {metric}</span>
+            {output} <span className="text-accent">· {metric}</span>
           </span>
         </p>
-        <button type="button" onClick={() => setStep(0)} disabled={running} className="btn-ghost !border-ink/40 !bg-night">
+        <button type="button" onClick={() => setStep(0)} disabled={running} className="btn-ghost !border-ink/40">
           {finished ? <RotateCcw className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
           {finished ? 'Replay' : running ? 'Running' : 'Run'}
         </button>
