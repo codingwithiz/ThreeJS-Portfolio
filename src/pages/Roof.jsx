@@ -48,7 +48,7 @@ const Roof = () => {
         <h1>You found the roof</h1>
         <p>
           You walked the whole street, so the view is yours. Each group of stars is one of my projects. Press the sky for
-          fireworks.
+          fireworks. The way up stays open: look for the lit hut on top of the kopitiam.
         </p>
         <div className="hero-cta">
           <a className="btn" href={`mailto:${profile.email}?subject=${encodeURIComponent('I found the roof')}`}>

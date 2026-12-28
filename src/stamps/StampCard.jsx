@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUp, X } from 'lucide-react';
 
 import { play } from '../sound/sound.js';
 import { STAMPS } from './list.js';
@@ -172,9 +172,15 @@ const Whole = () => {
   );
 };
 
-/* Says how full the card is, and opens it. */
-export const StampButton = ({ className = '' }) => {
-  const { got } = useStamps();
+/* Says how full the card is, and opens it. With `up`, a full card turns it into the way to the roof. */
+export const StampButton = ({ className = '', up = false }) => {
+  const { got, full } = useStamps();
+  if (up && full)
+    return (
+      <Link to="/roof" className={`sc-b ${className}`} onClick={() => play('door')}>
+        <ArrowUp size={18} aria-hidden="true" /> Up to the roof
+      </Link>
+    );
   return (
     <button type="button" className={`sc-b ${className}`} onClick={openCard} aria-haspopup="dialog">
       <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">

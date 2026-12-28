@@ -14,9 +14,9 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
 | A project | A picture of what it does, the same one everywhere it appears. | `src/scenes/Posters.jsx` |
 | Its demo | A stall on the project's own page. The shutter rolls up when the demo is ready. | `src/scenes/Stall.jsx` |
 | The assistant | Oyen, the orange cat who already sat on the street. | `src/oyen/` |
-| My 2026 | The cinema on the left of the street. It plays the year as a story of cards. | `src/pages/Wrapped.jsx`, `src/wrapped/Art.jsx` |
+| My 2026 | The cinema on the left of the street, and the brightest thing on it. On a phone it is around the corner, so the arrow says what is there until it has been seen. It plays the year as a story of cards. | `src/pages/Wrapped.jsx`, `src/wrapped/Art.jsx` |
 | Badminton | The back lane, behind the racket on the kopitiam's table. | `src/pages/Rally.jsx`, `src/rally/` |
-| The roof | Above the shops, at night. It opens with a full kopi card and is not linked from anywhere else. | `src/pages/Roof.jsx`, `src/scenes/Rooftop.jsx` |
+| The roof | Above the shops, at night. It opens with a full kopi card. From then on a lit hut on the kopitiam's roof, and the button that was the card, lead back up. | `src/pages/Roof.jsx`, `src/scenes/Rooftop.jsx` |
 | 404 | A shop with its shutter down. | `src/pages/NotFound.jsx` |
 | Footer | The skyline. | `src/scenes/Roofs.jsx` |
 
@@ -44,6 +44,14 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
   component needs.
 - Sound is off until the visitor turns it on, from the street or the footer, and it is remembered on their device. Only things
   that open or get pressed make a sound. Nothing sounds on hover or on scroll, apart from a shutter that rolls up.
+- The weather is the one thing that goes on by itself: rain, wind, thunder a moment after each lightning, birds by day, crickets
+  and a gecko at night (`air.js`, `ambience.js`). It follows the drawing on screen. `air="out"` on a `Scene` is the street, and
+  `air="in"` is a room, where the same rain comes through the walls. It is quieter while the radio plays. When it rains and
+  sound is off, the sound button offers it: "Hear the rain".
+- My 2026 has its own music (`music.js`), played live by the browser: one set of chords, and a different band for each card
+  (`tune` in `content/wrapped.js`). Two bars last as long as a card, so the band changes on the beat. Change one, change both.
+  Opening the story is asking for it, so it plays without the switch, after the first press. Holding a card muffles it.
+- An iPhone with its silent switch on stays silent, and that is right.
 - The radio (`radio.js`, `RadioDock.jsx`) is Spotify's own player. It stands on the street and on the kopitiam's table, and a
   small one follows to the other pages. All three share one face. Nothing is loaded from Spotify until somebody presses the
   radio. While it plays, I put my headphones on, in every room. To change the playlist, change `PLAYLIST` in `radio.js`.

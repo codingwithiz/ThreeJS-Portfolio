@@ -16,6 +16,7 @@ in a browser. More people open the site on a phone than on a laptop, so start wi
 - `Pause motion` stops every loop. With "reduce motion" set on the device nothing loops or flies.
 
 - `?weather=rain`, `storm`, `cloudy`, `mist` and `clear` each look right by day and at night, and the umbrella stand turns them.
+  On the roof, rain brings an umbrella for me and one for the cat.
 - `?festival=newyear`, `cny`, `raya`, `merdeka`, `deepavali` and `christmas` each dress the street, and the calendar turns them.
   The button at the top goes back to the real day and weather.
 - `/api/weather` answers with the weather in Kuala Lumpur right now.
@@ -23,6 +24,7 @@ in a browser. More people open the site on a phone than on a laptop, so start wi
 
 ## The kopi card, the roof, the year and the rally
 - With an empty card, visiting Work, a demo, Writing, About, the kopitiam and Oyen gives six stamps, and the card opens the roof.
+- With a full card, the street has a lit hut on the roof and a yellow button, and both lead to `/roof`.
 - `/roof` without a full card shows what is still missing.
 - `/wrapped` goes forward and back by tap, swipe and arrow key, holds while pressed, and ends with a picture to share.
 - `/rally` can be won with one thumb and with the space bar. It ends after 20 seconds and remembers the best score.
@@ -32,7 +34,11 @@ in a browser. More people open the site on a phone than on a laptop, so start wi
 - Leave a page in the middle of a demo. The console stays empty.
 
 ## Sound and radio
-- Nothing makes a sound before the visitor turns sound on.
+- Nothing makes a sound before the visitor turns sound on. The one exception is the music of `/wrapped`, after the first press.
+- In a storm the thunder follows the lightning. Inside the kopitiam and the other rooms the rain is muffled, and away from the
+  drawings it is quiet. Another tab is silent.
+- On `/wrapped` the band changes with every card, by itself and by hand. Holding muffles it, pausing stops it, and the button
+  turns it off for good.
 - The radio on the street and the one in the kopitiam start the same playlist, and a small radio follows to other pages.
 - With Spotify blocked, the radio says so and offers a link.
 

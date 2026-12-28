@@ -408,7 +408,7 @@ const PARTS = {
     floor: () => <Fir />,
     flames: () =>
       FIR.map(([x, y], i) => (
-        <g key={x} transform={`translate(${x} ${y})`} className="fx-bulb" style={{ '--i': i }}>
+        <g key={i} transform={`translate(${x} ${y})`} className="fx-bulb" style={{ '--i': i }}>
           <Halo x={0} y={0} r={20} />
           <circle r="5.5" fill={COLOURS[i % 4]} stroke={INK} strokeWidth="2" />
         </g>

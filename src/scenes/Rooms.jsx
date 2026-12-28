@@ -63,7 +63,7 @@ export const Workshop = ({ onAsk }) => {
     setPose(awake ? 'fix' : 'wave');
   };
   return (
-    <Scene view={VIEW} className={`rm ${awake ? 'awake' : ''}`}>
+    <Scene view={VIEW} air="in" className={`rm ${awake ? 'awake' : ''}`}>
       {(b) => (
         <>
           <Sky />
@@ -181,7 +181,7 @@ export const PressRoom = ({ onAsk }) => {
     setDing((n) => n + 1);
   };
   return (
-    <Scene view={VIEW} className="rm">
+    <Scene view={VIEW} air="in" className="rm">
       {(b) => (
         <>
           <Sky />
@@ -293,7 +293,7 @@ export const Studio = ({ onAsk }) => {
   }, []);
   useEffect(pop, [pose, pop]);
   return (
-    <Scene view={VIEW} className="rm">
+    <Scene view={VIEW} air="in" className="rm">
       {(b) => (
         <>
           <Layer box={b} depth={-8} className="rm-in">

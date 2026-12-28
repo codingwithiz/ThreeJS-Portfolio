@@ -4,7 +4,7 @@ import { Far, Mid, Train } from './Street.jsx';
 
 /* The skyline that closes every page, with the train going by. */
 const Roofs = () => (
-  <Scene view={[0, 90, 1600, 290]} className="roofs" aria-hidden="true">
+  <Scene view={[0, 90, 1600, 290]} air="out" className="roofs" aria-hidden="true">
     {(box) => (
       <>
         <div className="sky">

@@ -6,11 +6,12 @@ import { play } from '../sound/sound.js';
 import { useRadio } from '../sound/radio.js';
 import Fireworks from './Fireworks.jsx';
 import Iz from './Iz.jsx';
-import Rain from './Rain.jsx';
+import Rain, { Umbrella } from './Rain.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
 import { Cat, CatSpot, Far, Mid, Pot, Train, usePan } from './Street.jsx';
 import { usePastime } from './pastime.js';
 import { range } from './range.js';
+import { useWeather } from './weather.js';
 import './rooftop.css';
 
 const INK = 'var(--night)';
@@ -141,6 +142,21 @@ const Table = () => (
   </g>
 );
 
+/* In the rain the table gets the big umbrella of every coffee shop that spills onto the pavement. */
+const Pole = () => (
+  <g className="wet-umb">
+    <path d="M905 850V500" stroke={INK} strokeWidth="12" />
+    <path d="M905 848V500" stroke="#c9935c" strokeWidth="6" />
+  </g>
+);
+const Parasol = () => (
+  <g className="wet-umb" stroke={INK} strokeWidth="3">
+    <path d="M590 588c30-66 130-108 205-108s175 42 205 108l-6 26c-18-12-50-12-66 0-18-12-48-12-66 0-18-12-46-12-66 0-18-12-46-12-66 0-18-12-48-12-66 0-16-12-50-12-68 0z" fill="#fff7e6" />
+    <path d="M590 588c30-66 130-108 205-108-60 22-112 62-131 108zM728 588c8-46 36-88 67-108 31 20 60 62 68 108zM1000 588c-30-66-130-108-205-108 62 22 116 62 135 108z" fill="#e8412f" />
+    <path d="M590 588h410M795 480v-14" />
+  </g>
+);
+
 const UP_HERE = ['wave', 'kopi', 'music', 'stretch', 'peace'];
 
 /* The roof of the kopitiam, always at night. The seven groups of stars are the seven projects, and the sky takes fireworks. */
@@ -148,6 +164,7 @@ const Rooftop = ({ onAsk }) => {
   const [pose, next] = usePastime(UP_HERE, 9000);
   const music = useRadio() === 'playing';
   const [pan] = usePan();
+  const { wet } = useWeather();
   const burst = useRef(null);
   const fire = (e) => {
     const r = e.currentTarget.closest('.scene').getBoundingClientRect();
@@ -159,7 +176,7 @@ const Rooftop = ({ onAsk }) => {
   return (
     <div className="st-w night rf-w">
       <div className="st-pan" ref={pan}>
-        <Scene view={VIEW} light="night" className="st rf">
+        <Scene view={VIEW} air="out" light="night" className="st rf">
           {(box) => (
             <>
               <div className="sky" aria-hidden="true">
@@ -179,7 +196,7 @@ const Rooftop = ({ onAsk }) => {
                     <circle key={i} className={i % 6 ? undefined : 'rf-tw'} style={{ '--i': i }} cx={(i * 397) % 1600} cy={20 + ((i * 173) % 470)} r={i % 7 ? 1.2 : 2.2} opacity=".7" />
                   ))}
                 </g>
-                <circle cx="1130" cy="352" r="34" fill="#fff3cf" />
+                <circle className="rf-moon" cx="1130" cy="352" r="34" fill="#fff3cf" />
               </Layer>
               <Fireworks sky={burst} />
               <Layer box={box} depth={-8} className="rise r1">
@@ -199,6 +216,7 @@ const Rooftop = ({ onAsk }) => {
                 <Hut />
                 <g transform="translate(92 -170)">
                   <Cat />
+                  {wet && <Umbrella />}
                 </g>
                 <path d="M620 700V424M1000 700V424" stroke={INK} strokeWidth="9" />
                 <path d="M620 698V426M1000 698V426" stroke="#8d6a4a" strokeWidth="4" />
@@ -208,7 +226,9 @@ const Rooftop = ({ onAsk }) => {
               </Layer>
               <Layer box={box} depth={-26} className="rise r4">
                 <ellipse cx="800" cy="840" rx="250" ry="24" fill={INK} opacity=".3" />
+                {wet && <Pole />}
                 <Iz pose={pose} x={800} y={774} s={1.36} music={music} />
+                {wet && <Parasol />}
                 <Table />
                 <Racket />
                 <g transform="translate(0 32)">

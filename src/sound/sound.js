@@ -1,14 +1,24 @@
 import { useSyncExternalStore } from 'react';
 
 /* Every sound effect on the site, made here from noise and tones, so there are no files to load. It is off until the visitor
-   turns it on, and it is remembered on this device. Only things that open, or that the visitor presses, make a sound. */
+   turns it on, and it is remembered on this device. Only things that open, or that the visitor presses, make a sound.
+   The weather (air.js) goes on by itself while the street is on screen, under the same switch. */
 const KEY = 'iz-sound';
-let on = false;
-try {
-  on = localStorage.getItem(KEY) === '1';
-} catch {
-  // Private windows may refuse storage; the switch still works on this page.
-}
+export const remembered = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null; // Private windows may refuse storage; the switch still works on this page.
+  }
+};
+export const remember = (key, value) => {
+  try {
+    localStorage.setItem(key, value ? '1' : '0');
+  } catch {
+    // as above
+  }
+};
+let on = remembered(KEY) === '1';
 const subs = new Set();
 const subscribe = (f) => {
   subs.add(f);
@@ -30,11 +40,38 @@ const wake = () => {
     const d = hiss.getChannelData(0);
     for (let i = 0; i < d.length; i += 1) d[i] = Math.random() * 2 - 1;
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  // also 'interrupted', after a phone call
+  if (ctx.state !== 'running') ctx.resume();
+};
+// Nothing goes on playing behind another tab.
+document.addEventListener('visibilitychange', () => ctx && (document.hidden ? ctx.suspend() : ctx.resume()));
+
+/* A browser stays silent until the first press or key on the page. `f` runs then, or now if that has happened already.
+   Returns the way to call it off. */
+export const isAwake = () => Boolean(navigator.userActivation?.hasBeenActive);
+export const whenAwake = (f) => {
+  if (isAwake()) {
+    f();
+    return () => {};
+  }
+  const on = ['pointerup', 'keydown', 'click'];
+  const off = () => on.forEach((e) => window.removeEventListener(e, go, true));
+  function go() {
+    if (!isAwake()) return;
+    off();
+    f();
+  }
+  on.forEach((e) => window.addEventListener(e, go, true));
+  return off;
+};
+/* the same machine, for what plays longer than a moment: air and music */
+export const engine = () => {
+  wake();
+  return { ctx, out, hiss };
 };
 
 /* a tone: from f to f2 over `d` seconds, starting `at` seconds from now */
-const tone = (at, f, d, { f2 = f, v = 0.2, type = 'sine', a = 0.004, to = out } = {}) => {
+export const tone = (at, f, d, { f2 = f, v = 0.2, type = 'sine', a = 0.004, to = out } = {}) => {
   const t = ctx.currentTime + at;
   const o = ctx.createOscillator();
   const g = ctx.createGain();
@@ -50,7 +87,7 @@ const tone = (at, f, d, { f2 = f, v = 0.2, type = 'sine', a = 0.004, to = out } 
   return o;
 };
 /* a breath of noise through a filter that moves from f to f2 */
-const noise = (at, f, d, { f2 = f, v = 0.2, type = 'bandpass', q = 1, a = 0.004 } = {}) => {
+export const noise = (at, f, d, { f2 = f, v = 0.2, type = 'bandpass', q = 1, a = 0.004, to = out } = {}) => {
   const t = ctx.currentTime + at;
   const s = ctx.createBufferSource();
   const b = ctx.createBiquadFilter();
@@ -64,7 +101,7 @@ const noise = (at, f, d, { f2 = f, v = 0.2, type = 'bandpass', q = 1, a = 0.004 
   g.gain.setValueAtTime(0, t);
   g.gain.linearRampToValueAtTime(v, t + a);
   g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-  s.connect(b).connect(g).connect(out);
+  s.connect(b).connect(g).connect(to);
   s.start(t, Math.random());
   s.stop(t + d + 0.05);
 };
@@ -157,11 +194,10 @@ const SOUNDS = {
     o.frequency.linearRampToValueAtTime(760, t + 0.17);
     o.frequency.linearRampToValueAtTime(430, t + 0.52);
   },
-  // an umbrella opening, and rain on it
+  // an umbrella opening, and the first drops on it
   rain() {
     noise(0, 500, 0.12, { f2: 1400, v: 0.3, q: 1, a: 0.03 });
-    noise(0.12, 5200, 2.4, { f2: 3800, v: 0.1, q: 0.4, a: 0.7 });
-    many(30, (i) => tone(0.2 + i * 0.065 + Math.random() * 0.05, 700 + Math.random() * 900, 0.03, { f2: 380, v: 0.05 }));
+    many(12, (i) => tone(0.2 + i * 0.07 + Math.random() * 0.05, 700 + Math.random() * 900, 0.03, { f2: 380, v: 0.05 }));
   },
   // up, a pause, then the bang and the crackle
   firework() {
@@ -197,18 +233,13 @@ const SOUNDS = {
 };
 
 export const play = (name) => {
-  // A browser stays silent until the first press or key on the page, so a remembered "on" waits for that too.
-  if (!on || !navigator.userActivation?.hasBeenActive) return;
+  if (!on || !isAwake()) return;
   wake();
   SOUNDS[name]();
 };
 export const toggleSound = () => {
   on = !on;
-  try {
-    localStorage.setItem(KEY, on ? '1' : '0');
-  } catch {
-    // as above
-  }
+  remember(KEY, on);
   subs.forEach((f) => f());
   play('door');
 };

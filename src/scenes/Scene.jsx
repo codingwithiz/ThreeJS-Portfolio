@@ -3,14 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 import { usePhase } from './phase.js';
 import { useStill } from './still.js';
 import { useWeather } from './weather.js';
+import { useAir } from '../sound/air.js';
 import './scene.css';
 
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* A drawing made of layers that share one set of coordinates. `view` is [x, y, width, height], and it fills the box like
    object-fit: cover. scene.css turns the same numbers into --u, the length of one drawing unit, so real links and
-   buttons (Spot) can sit exactly on top of what they belong to. `light` fixes the hour: day, dusk or night. */
-const Scene = ({ view, light, className = '', children, ...rest }) => {
+   buttons (Spot) can sit exactly on top of what they belong to. `light` fixes the hour: day, dusk or night. `air` is where the
+   weather is heard from: 'out' on the street, or 'in' a room, through the walls. */
+const Scene = ({ view, light, air, className = '', children, ...rest }) => {
   const ref = useRef(null);
   const clock = usePhase();
   const phase = light ?? clock.phase;
@@ -19,10 +21,10 @@ const Scene = ({ view, light, className = '', children, ...rest }) => {
   const [seen, setSeen] = useState(calm);
   const [live, setLive] = useState(false);
   const [x, y, w, h] = view;
+  useAir(live ? air : null, phase, sky);
 
   useEffect(() => {
     const el = ref.current;
-    if (calm()) return undefined;
     let raf = 0;
     let on = false;
     const scroll = () => {
@@ -44,13 +46,13 @@ const Scene = ({ view, light, className = '', children, ...rest }) => {
     );
     io.observe(el);
     const move = (e) => {
-      if (!on || e.pointerType !== 'mouse') return;
+      if (!on || e.pointerType !== 'mouse' || calm()) return;
       const r = el.getBoundingClientRect();
       el.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     };
     const onScroll = () => on && scroll();
     // A phone scrolls more smoothly when the layers stay put.
-    const mouse = window.matchMedia('(hover: hover)').matches;
+    const mouse = window.matchMedia('(hover: hover)').matches && !calm();
     if (mouse) window.addEventListener('scroll', onScroll, { passive: true });
     el.addEventListener('pointermove', move);
     return () => {
@@ -64,7 +66,7 @@ const Scene = ({ view, light, className = '', children, ...rest }) => {
   return (
     <div
       ref={ref}
-      className={`scene ${phase} w-${sky} ${wet ? 'wet' : ''} ${seen ? 'seen' : ''} ${live && !still ? 'live' : ''} ${className}`}
+      className={`scene ${phase} w-${sky} ${wet ? 'wet' : ''} ${seen ? 'seen' : ''} ${live && !still && !calm() ? 'live' : ''} ${className}`}
       style={{ '--vw': w, '--vh': h, '--cx': x + w / 2, '--cy': y + h / 2 }}
       {...rest}
     >

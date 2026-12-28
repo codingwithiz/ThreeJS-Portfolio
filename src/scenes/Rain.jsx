@@ -1,3 +1,4 @@
+import { flash } from '../sound/air.js';
 import { useWeather } from './weather.js';
 import './rain.css';
 
@@ -85,9 +86,9 @@ export const Stand = ({ wet }) => (
   </g>
 );
 
-/* A soft light behind the towers, now and then. */
+/* A soft light behind the towers, now and then. The thunder comes after it. */
 export const Bolt = () => (
-  <g className="bolt">
+  <g className="bolt" onAnimationStart={flash} onAnimationIteration={flash}>
     <ellipse cx="1130" cy="150" rx="420" ry="220" fill="url(#bolt)" />
     <path d="M1142 20l-34 82h26l-30 92 78-112h-32l34-62z" fill="#fff" />
   </g>

@@ -54,7 +54,7 @@ const NotFound = () => {
             </Link>
           </div>
         </div>
-        <Scene view={[-8, 282, 816, 544]} className="st">
+        <Scene view={[-8, 282, 816, 544]} air="out" className="st">
           {(box) => (
             <>
               <div className="sky" aria-hidden="true">

@@ -241,7 +241,7 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
     if (on && WITH[art]) setPose(WITH[art]);
   };
   return (
-  <Scene view={VIEW} className="kp">
+  <Scene view={VIEW} air="in" className="kp">
     {(box) => (
       <>
         <div className="sky" aria-hidden="true">

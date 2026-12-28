@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, Download, Pause, Play, RotateCcw, Share2, X } from 'lucide-react';
+import { Check, Download, Pause, Play, RotateCcw, Share2, Volume2, VolumeX, X } from 'lucide-react';
 
 import { YEAR, slides, total } from '../content/wrapped.js';
 import { calm } from '../scenes/Scene.jsx';
-import { play } from '../sound/sound.js';
+import { play, remember } from '../sound/sound.js';
+import { useMusic } from '../sound/useMusic.js';
 import Art from '../wrapped/Art.jsx';
 import '../wrapped/wrapped.css';
 
@@ -23,12 +24,21 @@ const Wrapped = () => {
   const still = paused || held;
   const end = at === LAST;
   const slide = slides[at];
+  const music = useMusic({
+    card: at,
+    tune: end ? 'all' : slide.tune,
+    // what comes when the bar is full, so that the band can go on without a gap
+    next: end || calm() ? null : (slides[at + 1]?.tune ?? 'all'),
+    held,
+    resting: paused && !end,
+  });
 
   const go = useCallback((by) => setAt((n) => Math.max(0, Math.min(LAST, n + by))), []);
 
   useEffect(() => {
     const prev = document.title;
     document.title = `${YEAR}, wrapped · Ing Zhen Lee`;
+    remember('iz-wrapped', true); // the street stops pointing at the cinema
     return () => {
       document.title = prev;
     };
@@ -94,6 +104,9 @@ const Wrapped = () => {
           <Link to="/" className="yr-home">
             <img src="/iz.svg?v=3" width="32" height="32" alt="" /> Jalan IZ
           </Link>
+          <button type="button" className={music.waiting ? 'yr-wait' : ''} onClick={music.toggle} aria-label={music.on ? 'Turn off the music' : 'Turn on the music'}>
+            {music.on ? <Volume2 size={20} aria-hidden="true" /> : <VolumeX size={20} aria-hidden="true" />}
+          </button>
           {!calm() && !end && (
             <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Play' : 'Pause'}>
               {paused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
