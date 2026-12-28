@@ -8,7 +8,7 @@ export const profile = {
   openTo: 'Software Engineering & AI Engineering roles',
   tagline: 'I build systems that take the manual work out.',
   summary:
-    'Software Engineer (AI & Automation) at Maxis. I build production multi-agent LLM systems on AWS (Amazon Bedrock, Step Functions, Lambda) wired into enterprise CRM, and I lead 5 vendor engineers and 2 interns. Two document-processing agents I shipped cut case handling from about 30 minutes to about 5. Outside work I build my own products, and placed 2nd of 264 teams on Kaggle with a paper to show for it.',
+    'I’m a software engineer at Maxis, working on AI and automation. I build multi-agent systems that run in production, and I lead 5 vendor engineers and 2 interns. I like to learn how the work is really done from the people who do it, then build the part that takes the manual steps away. Outside work I ship my own apps and enter hackathons: 2nd of 264 teams on Kaggle, and National Champion in EY’s 2025 technology challenge.',
   location: 'Kuala Lumpur, Malaysia',
   email: 'ingzhen2003@gmail.com',
   resume: '/assets/iz_resume.pdf',
@@ -349,23 +349,24 @@ export const myProjects = [
 ];
 
 // ── Technical experience ─────────────────────────────────────────────
-// `brief` is the one line the home page shows; `points` are the full story on /about and in the chat.
+// Facts and figures match the résumé (public/assets/iz_resume.pdf); change both together.
+// `brief` is the short version on the home page. /about and the chat get `story`, how it felt, and `points`, what got done.
 export const technicalExperience = [
   {
     company: 'Maxis',
     role: 'Software Engineer · AI & Automation',
     duration: 'May 2026 — Present',
     shop: { sign: 'Maxis', art: 'robots' }, // its house in the terrace on the home page
-    brief: 'Two multi-agent systems on Amazon Bedrock that take a case from about 30 minutes to about 5. I lead 5 vendor engineers and 2 interns.',
-    location: 'Kuala Lumpur, MY',
-    icon: '/assets/Maxis_Communications_logo.svg',
-    animation: 'victory',
+    brief: 'I volunteered for the AI team, then took on RPA as well. Two agent systems in production, 30+ live use cases and a team of seven.',
+    story:
+      'I came back to Maxis as one of its Tech Scholars and volunteered to help the AI team, because that was the work I wanted. Then RPA needed an owner too, so I learned the systems and the business from scratch. The first two months were tough. It turned when I learned to ask the business people how things really work, share the work out, and teach what I had just learned.',
     points: [
-      'Built two production multi-agent systems on Amazon Bedrock, orchestrated by AWS Step Functions: specialised agents classify, verify, extract and cross-compare documents, then update Salesforce with their reasoning.',
-      'Cut case handling from ~30 to ~5 minutes at 30–40 cases a day per agent. One of the two won Maxis’s AI First Innovation Award (Q2 2026).',
-      'Architected a Control Tower on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots from one place.',
-      'Lead 5 vendor engineers and 2 interns. Resolved 90+ production issues in 2 months and took an 11-item, 3-month change backlog to 4 shipped and 5 in build within 2 weeks.',
-      'Run a webform-to-Salesforce pipeline handling 200+ transactions a day, and delivered 30+ production UiPath automations.',
+      ['Agents in production', 'Two multi-agent systems on Amazon Bedrock (Claude) check case documents and update Salesforce. A case went from about 30 minutes to about 5, at 30 to 40 cases a day each, with 95%+ accuracy every month. The first won Maxis’s AI First Innovation Award for Q2 2026.'],
+      ['Built to be checked', 'Each system is five single-purpose AWS Lambda agents (convert, classify, validate, extract, compare) run by Step Functions. When a check fails, the case goes to a person.'],
+      ['Control tower', 'One place on AWS Lambda that auto-routes jobs to idle VMs and schedules 20+ bots.'],
+      ['Mobile lines, end to end', 'Rebuilt the bots that take a webform through billing (Kenan) and CRM (Amdocs, Salesforce) to activate or terminate a line. They handle 200+ transactions a day.'],
+      ['Bots that watch bots', 'An AIOps agent watches the bot VMs like CCTV, spots faults such as a popup in the way, clears them and emails an AI-written alert. I guided an intern on the build.'],
+      ['Leading the team', 'Resolved 90+ production issues in 2 months. I now lead 5 vendor engineers and 2 interns on 30+ production use cases across payment services, logistics, enterprise and consumer business.'],
     ],
   },
   {
@@ -373,14 +374,12 @@ export const technicalExperience = [
     role: 'Innovation Software Intern',
     duration: 'Aug 2024 — Jan 2025',
     shop: { sign: 'Maxis', art: 'plants' },
-    brief: 'An HR platform for about 1,300 workers that saves about RM370k a year, and a live dashboard for 2,000+ routers.',
-    location: 'Kuala Lumpur, MY',
-    icon: '/assets/Maxis_Communications_logo.svg',
-    animation: 'clapping',
+    brief: 'My first stretch at Maxis, as a Tech Scholar. An HR platform that saves about RM370k a year, and a live view of 2,000+ routers.',
+    story: 'I joined as a Maxis Tech Scholar, one of 16 picked from 1,200 applicants, and shipped two systems: one for HR and one for the network.',
     points: [
-      'Built an HR platform on Joget (OSGi-based) migrating ~1,300 contingent workers off their previous platform — saving ~RM370k/year.',
-      'Engineered a real-time IoT dashboard monitoring 2,000+ routers nationwide in ThingsBoard via the Zabbix API.',
-      'Maintained an IoT dashboard and a Smart Hydroponics IoT system; presented Maxis’s in-house GenAI assistant at the AI & Analytics Symposium 2024.',
+      ['HR platform', 'Built it on Joget (Java, OSGi) and moved about 1,300 contingent workers onto it, saving about RM370k a year.'],
+      ['Router dashboard', 'A real-time ThingsBoard dashboard that monitors 2,000+ routers nationwide through the Zabbix API.'],
+      ['Also', 'Looked after a smart hydroponics IoT system, and presented Maxis’s in-house GenAI assistant at the AI & Analytics Symposium 2024.'],
     ],
   },
 ];
@@ -392,7 +391,7 @@ export const leadershipExperience = [
     role: 'Local Committee President',
     duration: 'Feb 2024 — Feb 2025',
     shop: { sign: 'AIESEC', art: 'globe' },
-    brief: 'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia.',
+    brief: 'Where I learned to lead. 70 members, 7 national awards, and Best Local Entity out of 12 in Malaysia.',
     featured: true,
     points: [
       'Led 70 members to 7 national awards, including Best Local Entity out of 12 in Malaysia — the entity’s first in 15 years.',
@@ -431,12 +430,12 @@ export const leadershipExperience = [
 // ── Education ────────────────────────────────────────────────────────
 export const education = [
   {
-    school: 'University of Malaya',
-    credential: 'B.CS. (Hons) Software Engineering',
-    detail: 'First-Class Honours · CGPA 3.81 · Dean’s List ×5',
+    school: 'Universiti Malaya',
+    credential: 'Bachelor of Computer Science (Software Engineering)',
+    detail: 'First-class honours, CGPA 3.81, and on the Dean’s List five times. Maxis Tech Scholar, one of 16 picked from 1,200 applicants.',
     duration: 'Oct 2022 — Feb 2026',
     shop: { sign: 'UM', art: 'books' },
-    brief: 'First-class honours, CGPA 3.81, on the Dean’s List five times.',
+    brief: 'First-class honours, CGPA 3.81, and on the Dean’s List five times.',
   },
   {
     school: 'Malacca Matriculation College',

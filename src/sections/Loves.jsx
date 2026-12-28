@@ -3,7 +3,6 @@ import { X } from 'lucide-react';
 
 import Kopitiam from '../scenes/Kopitiam.jsx';
 import { calm } from '../scenes/Scene.jsx';
-import { Cat } from '../scenes/Street.jsx';
 import { Thing } from '../scenes/things.jsx';
 import { loves } from '../content/loves.js';
 
@@ -124,7 +123,7 @@ const Taken = ({ entry, from, onDone }) => {
   );
 };
 
-const Loves = () => {
+const Loves = ({ onAsk }) => {
   const [taken, setTaken] = useState(null);
   const done = useCallback(() => setTaken(null), []);
 
@@ -134,7 +133,7 @@ const Loves = () => {
         <h2 id="lv-h">Things I love</h2>
         <p className="sec-l">Come in and sit down. Everything with a story is on or around the table.</p>
       </div>
-      <Kopitiam entries={loves} open={taken?.entry} onOpen={(entry, from) => setTaken({ entry, from })} Cat={Cat} />
+      <Kopitiam entries={loves} open={taken?.entry} onOpen={(entry, from) => setTaken({ entry, from })} onAsk={onAsk} />
       {taken && <Taken key={taken.entry.art} {...taken} onDone={done} />}
     </section>
   );

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import ShopHead from '../scenes/ShopHead.jsx';
+import { House } from '../scenes/Terrace.jsx';
 import Contact from '../sections/Contact.jsx';
 import {
   clientReviews,
@@ -39,6 +40,28 @@ const Rows = ({ items }) => (
   </ol>
 );
 
+/* A job, told beside its shop from the terrace on the home page. */
+const Job = ({ e, i }) => (
+  <li>
+    <House sign={e.shop.sign} art={e.shop.art} i={i} />
+    <div>
+      <p className="job-w">
+        {e.company}, <time>{e.duration}</time>
+      </p>
+      <h3>{e.role}</h3>
+      <p className="job-s">{e.story}</p>
+      <dl>
+        {e.points.map(([what, how]) => (
+          <div key={what}>
+            <dt>{what}</dt>
+            <dd>{how}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </li>
+);
+
 const About = () => {
   useEffect(() => {
     document.title = 'About — Ing Zhen Lee';
@@ -62,7 +85,11 @@ const About = () => {
         <div className="sec-h">
           <h2>Experience</h2>
         </div>
-        <Rows items={technicalExperience.map((e) => ({ ...e, when: e.duration, org: e.company }))} />
+        <ol className="jobs">
+          {technicalExperience.map((e, i) => (
+            <Job key={e.duration} e={e} i={3 - i} />
+          ))}
+        </ol>
       </section>
 
       <section className="sec" id="leadership">

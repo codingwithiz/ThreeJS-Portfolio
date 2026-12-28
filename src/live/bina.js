@@ -71,7 +71,7 @@ import { MACH, defMachine } from './core.js';
             <span class="bn-pill" hidden>Offline</span>
             <span class="bn-lang" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></span></div>
           <div class="bn-screen">
-            <h4 class="bn-w"></h4>
+            <h3 class="bn-w"></h3>
             <div class="bn-w bn-cam" role="img" aria-label="Camera input"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
             <ul class="bn-w bn-list">${'<li><i></i><span></span></li>'.repeat(6)}</ul>
             <div class="bn-w bn-prog"><div><i></i></div><span>0 / 6</span></div>
@@ -86,7 +86,7 @@ import { MACH, defMachine } from './core.js';
       </div>`;
       const b = api.board;
       ui = { pre: $('.bn-yaml', b), lines: $$('.bn-yaml .l', b), step: $('.bn-step', b), vis: $('.bn-vis', b), age: $('.bn-age', b), air: $('.bn-air', b), pill: $('.bn-pill', b), langB: $$('.bn-lang button', b),
-        w: $$('.bn-w', b), title: $('h4.bn-w', b), items: $$('.bn-list li', b), bar: $('.bn-prog', b), barN: $('.bn-prog span', b), next: $('.bn-next', b), sum: $('.bn-sum', b), out: $('.bn-out', b), prompt: $('.bn-prompt', b), gemma: $('.bn-gemma', b) };
+        w: $$('.bn-w', b), title: $('h3.bn-w', b), items: $$('.bn-list li', b), bar: $('.bn-prog', b), barN: $('.bn-prog span', b), next: $('.bn-next', b), sum: $('.bn-sum', b), out: $('.bn-out', b), prompt: $('.bn-prompt', b), gemma: $('.bn-gemma', b) };
       fresh();
       const idle = fn => () => { if (!MACH.bina.busy) fn(); };
       ui.next.addEventListener('click', idle(step));
@@ -103,7 +103,7 @@ import { MACH, defMachine } from './core.js';
         const ls = ui.lines.filter(l => +l.dataset.w === i);
         ls.forEach(l => l.classList.add('hl')); show(ls[0]); await sleep(280);
         await ghost(gchip(B.widgets[i], 'g-bina'), ls[0], ui.w[i], { size: false, scale: 1, duration: 480 });
-        ui.w[i].classList.remove('pre'); popIn(ui.w[i]); api.work(1, 'widgets built'); api.say(`${B.widgets[i]}: ${WHAT[i]}.`);
+        ui.w[i].classList.remove('pre'); popIn(ui.w[i]); api.say(`${B.widgets[i]}: ${WHAT[i]}.`);
         await sleep(320); ls.forEach(l => l.classList.remove('hl'));
       }
       api.say(`Seven widgets from ${B.yaml.length} lines. Now switch the internet off.`); await sleep(500);

@@ -1,19 +1,19 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { MessageSquare } from 'lucide-react';
 
+import Corner from '../oyen/Corner.jsx';
 import Navbar from '../sections/Navbar.jsx';
 import Footer from '../sections/Footer.jsx';
 
 // Loaded on first open, so the chat costs nothing until someone asks.
-const ChatPanel = lazy(() => import('./ChatPanel.jsx'));
+const Chat = lazy(() => import('../oyen/Chat.jsx'));
 
 // The first page is already on screen as static HTML, so only later route changes fade in.
 const LANDING = window.location.pathname;
 
 const Layout = () => {
   const { pathname, hash } = useLocation();
-  const [chatOpen, setChatOpen] = useState(false);
+  const [chat, setChat] = useState(null); // while open: where the cat was sitting when it was asked
   const opener = useRef(null);
 
   // Scroll to the target section on hash navigation (retrying while it mounts),
@@ -37,15 +37,16 @@ const Layout = () => {
     window.scrollTo(0, 0);
   }, [pathname, hash]);
 
-  // The chat opens from the floating button, the joker or the dealer; focus goes back to whichever it was.
-  const openChat = () => {
-    opener.current = document.activeElement;
-    setChatOpen(true);
+  // Any cat on the site opens the chat, and gets the focus back when it closes.
+  const openChat = (e) => {
+    opener.current = e.currentTarget;
+    setChat(opener.current.getBoundingClientRect());
   };
-  const closeChat = () => {
-    setChatOpen(false);
-    opener.current?.focus();
-  };
+  const closeChat = useCallback(() => {
+    setChat(null);
+    // The cat has to be back on the page before it can take the focus.
+    requestAnimationFrame(() => (opener.current.isConnected ? opener.current : document.querySelector('.oyk')).focus({ preventScroll: true }));
+  }, []);
 
   return (
     <>
@@ -64,15 +65,10 @@ const Layout = () => {
         <Footer />
       </div>
 
-      {/* /work has the dealer instead */}
-      {pathname !== '/work' && !chatOpen && (
-        <button type="button" onClick={openChat} aria-haspopup="dialog" className="btn sm fixed bottom-4 right-4 z-40">
-          <MessageSquare className="h-4 w-4" aria-hidden="true" /> Ask
-        </button>
-      )}
-      {chatOpen && (
+      <Corner hidden={Boolean(chat)} onAsk={openChat} />
+      {chat && (
         <Suspense fallback={null}>
-          <ChatPanel onClose={closeChat} />
+          <Chat from={chat} onClose={closeChat} />
         </Suspense>
       )}
     </>

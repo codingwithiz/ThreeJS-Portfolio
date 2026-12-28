@@ -143,7 +143,6 @@ import FLOOD from './flood.json';
       layout(); narrate = true; lastI = -1; pos = 0; render(0);
       api.say('One real storm from the competition data. Three hours, replayed in ten seconds.'); await sleep(900);
       const whole = await playback(0, STEPS - 1, 10000); narrate = false;
-      api.work(STEPS, 'time steps replayed');
       if (whole) { await sleep(500); api.say(`Back to the worst moment: ${overAt(PEAK).length} manholes above ground level.`); await playback(STEPS - 1, PEAK, 900); }
       await sleep(500); pick(sel); api.say('The model is a graph network: each manhole learns from the ones its pipes reach.'); await sleep(1700);
       scores(true); api.say('Four scored runs. The first was wrecked by a rainfall column bug; the last finished 2nd of 264 teams.'); await sleep(1500);

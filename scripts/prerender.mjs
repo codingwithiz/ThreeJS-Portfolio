@@ -192,7 +192,7 @@ async function run() {
       path: 'work',
       title: 'Work — Ing Zhen Lee',
       description: `${PROJECTS.length} projects by Ing Zhen Lee, each with a demo that runs in the browser: production AI agents, a flood forecast that placed 2nd of 264, and apps.`,
-      page: { heading: 'Work', text: `${PROJECTS.length} projects, each with a demo that runs on this page. Pick one to read how it was built.` },
+      page: { heading: 'Work', text: `${PROJECTS.length} projects. Open one to try its demo and read how it was built.` },
     },
     {
       path: 'about',

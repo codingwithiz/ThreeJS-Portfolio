@@ -96,7 +96,6 @@ import { MACH, defMachine } from './core.js';
     await sleep(Math.round(G.R / step) * 110 + 450);
     for (const k of KEYS) { mode = k; paintMap(); API.say(`${N.labels[k]}: ${N.hints[k].toLowerCase()}.`); await sleep(620); }
     mode = 'score'; paintMap(true); ui.top.forEach((li, j) => fadeUp(li, { delay: j * 120 })); ui.ranks.forEach((b, j) => popIn(b, { delay: j * 120 }));
-    API.work(G.hexes.length, 'hexagons scored');
     ui.info.textContent = 'Tap a hexagon to see its five scores.';
     API.say(`${G.hexes.length} hexagons scored and ranked. Drag a weight: the map re-ranks while you move.`);
     await sleep(700);

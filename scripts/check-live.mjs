@@ -1,5 +1,5 @@
 // The one runnable check for src/live: the ported logic against the real samples from the project repos.
-// Runs in postbuild, and vite.config.js imports it so the receipt on the home page shows the real count.
+// Runs in postbuild.
 import assert from 'node:assert';
 import { L } from '../src/live/logic.js';
 import { D } from '../src/live/data.js';
@@ -76,10 +76,9 @@ ok(!L.isSmurfing([0, 1, 2, 3], 4)); ok(L.isSmurfing([0, 1, 2, 3, 4], 4)); ok(!L.
 eq(L.pagePlan(350, 40, true), { hold: 160, vault: 120, loan: 70 }); eq(L.pagePlan(40, 0, true), { hold: 32, vault: 0, loan: 8 });
 
 
-// the dealer: which card an answer points at
+// the chat: which project an answer points at
 eq(cardFor('It scored 2nd of 264. Case study: /work/urbanfloodbench'), 'flood'); eq(cardFor('Bina runs offline; IZ Finance does not.'), 'bina');
 eq(cardFor('He works at Maxis.'), 'maxis'); eq(cardFor('You can email him.'), null);
 eq(PROJECTS.length, 7);
 
-export { n };
 console.log(n + ' live checks pass');

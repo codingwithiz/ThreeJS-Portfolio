@@ -361,6 +361,13 @@ export const Cat = () => (
   </g>
 );
 
+/* The cat is Oyen, who answers questions: this puts a real button and a speech bubble on the drawn one. */
+export const CatSpot = ({ at, depth = -28, onAsk }) => (
+  <Spot at={at} depth={depth} className="st-pet" onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
+    <span className="oy-b">Ask me</span>
+  </Spot>
+);
+
 export const Front = ({ bare }) => (
   <g>
     <path d="M-80 790h1760v26H-80z" fill="#e6d8c3" />
@@ -545,10 +552,10 @@ const Street = ({ shop, name, onAsk }) => {
                 </Spot>
               ))}
               <Spot at={[772, 196, 56, 56]} depth={-20} className="st-clock" onClick={turn} aria-label={`Turn the clock to ${next}`} />
-              <Spot at={[664, 618, 106, 134]} depth={-20} className="st-ask" onClick={onAsk} aria-haspopup="dialog">
-                <span>Ask the AI about me</span>
+              <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen">
+                <span>That’s me</span>
               </Spot>
-              <Spot at={[898, 748, 98, 66]} depth={-28} className="st-pet" aria-label="Stroke the cat" onClick={(e) => e.currentTarget.closest('.scene').classList.toggle('purr')} />
+              <CatSpot at={[898, 748, 98, 66]} onAsk={onAsk} />
               <Spot as="a" href="#things" at={[994, 730, 72, 80]} depth={-28} className="st-in" aria-label="Come in: things I love" />
               <div className="st-bar">
                 <StillButton />

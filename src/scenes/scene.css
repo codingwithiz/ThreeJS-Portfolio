@@ -96,6 +96,11 @@
 @keyframes st-wash{from{transform:skewX(-3deg)}to{transform:skewX(4deg)}}
 @keyframes st-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 
+/* the bubble by the cat stays, so it is clear who to ask; the other labels wait to be pointed at */
+.st-pet > .oy-b{left:-6px;translate:-100% 0;bottom:auto;top:-4px;opacity:1;padding:9px 13px;border-radius:14px}
+.st-pet:is(:hover,:focus-visible) > .oy-b{translate:-100% -3px;background:#ffe9a6}
+.st-pet:hover > .oy-b::after{background:#ffe9a6}
+
 /* the street is put up from the back to the front */
 .scene:not(.seen) .rise{opacity:0}
 .scene.seen .rise{animation:st-rise .8s cubic-bezier(.22,1.2,.36,1) backwards}

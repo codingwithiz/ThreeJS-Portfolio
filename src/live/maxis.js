@@ -31,9 +31,9 @@ import { defMachine } from './core.js';
 
   /* one case through the relay. quiet = paint the finished picture without talking or counting */
   async function play(kind, quiet) {
-    const say = t => { if (!quiet) API.say(t); }, work = () => { if (!quiet) API.work(1, 'agent steps'); };
+    const say = t => { if (!quiet) API.say(t); };
     const go = async (i, t) => { await hop(i); ui.st[i].className = 'on'; say(t); };
-    const pass = async i => { ui.st[i].className = 'ok'; work(); await hop(-1); };
+    const pass = async i => { ui.st[i].className = 'ok'; await hop(-1); };
     const fail = async (i, why) => {
       ui.st[i].className = 'no'; shake(ui.st[i]); await hop(-1);
       ui.st.slice(i + 1).forEach(s => { s.className = 'skip'; });
@@ -82,7 +82,7 @@ import { defMachine } from './core.js';
     await pass(4);
 
     await go(5, 'Every agent agrees, so the record is updated.');
-    await stamp(ui.done); ui.st[5].className = 'ok'; work(); await hop(-1);
+    await stamp(ui.done); ui.st[5].className = 'ok'; await hop(-1);
     say('Done: the record is updated.');
     return true;
   }

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
+import Oyen from '../oyen/Oyen.jsx';
 import Poster from '../scenes/Posters.jsx';
 import Street from '../scenes/Street.jsx';
 import Terrace from '../scenes/Terrace.jsx';
@@ -8,25 +9,25 @@ import Loves from '../sections/Loves.jsx';
 import Writing from '../sections/Writing.jsx';
 import { education, leadershipExperience, profile, technicalExperience } from '../constants/index.js';
 import { year2026 } from '../content/year2026.js';
-import { PROJECTS, MINI } from '../live/projects.js';
+import { PROJECTS, MINI, demoPath } from '../live/projects.js';
 
 // Links from before the demos, experience and awards had their own pages.
 const MOVED = {
   machines: '/work',
-  dealer: '/work#dealer',
-  receipt: '/work#receipt',
+  dealer: '/work',
+  receipt: '/work',
   sheet: '/about#experience',
   wins: '/about#awards',
   refs: '/about#references',
 };
 
-const Hand = ({ onJoker }) => (
+const Hand = ({ onAsk }) => (
   <div className="hand">
     <div className="deck" style={{ '--n': PROJECTS.length + 1 }}>
       {PROJECTS.map((p, i) => (
         <Link
           key={p.id}
-          to={p.slug ? `/work/${p.slug}` : `/work#m-${p.id}`}
+          to={`/work/${p.slug}`}
           className={`card c-${p.color}`}
           style={{ '--i': i }}
         >
@@ -37,18 +38,15 @@ const Hand = ({ onJoker }) => (
           <span className="card-n">{p.name}</span>
         </Link>
       ))}
-      <button type="button" className="card c-joker" style={{ '--i': PROJECTS.length }} onClick={onJoker}>
+      <button type="button" className="card c-oyen" style={{ '--i': PROJECTS.length }} onClick={onAsk} aria-haspopup="dialog">
         <span className="card-no">★</span>
-        <span className="jk-q" aria-hidden="true">
-          ?
-        </span>
-        <img src="/assets/iz-portrait.webp" width="60" height="60" alt="" />
-        <b className="card-f">Joker</b>
-        <span className="card-u">ask the AI about me</span>
-        <span className="card-n">{profile.name}</span>
+        <Oyen pose="peek" />
+        <b className="card-f">Oyen</b>
+        <span className="card-u">the street cat, answers questions</span>
+        <span className="card-n">Ask me</span>
       </button>
     </div>
-    <p className="hand-h">Or pick a card. Every card is a project, and the joker answers questions.</p>
+    <p className="hand-h">Or pick a card. Every card is a project, and the last one is the street cat, who answers questions.</p>
   </div>
 );
 
@@ -87,8 +85,8 @@ const Home = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    const to = id.startsWith('m-') ? `/work#${id}` : MOVED[id];
+    const { hash } = window.location;
+    const to = demoPath(hash) ?? MOVED[hash.slice(1)];
     if (to) navigate(to, { replace: true });
   }, [navigate]);
 
@@ -131,7 +129,7 @@ const Home = () => {
       <section className="sec" id="work">
         <div className="sec-h">
           <h2>Selected work</h2>
-          <Link to="/work">All {PROJECTS.length} projects, with demos →</Link>
+          <Link to="/work">All {PROJECTS.length} projects →</Link>
         </div>
         <div className="feats">
           {FEATURED.map((f) => (
@@ -143,7 +141,7 @@ const Home = () => {
             </Link>
           ))}
         </div>
-        <Hand onJoker={openChat} />
+        <Hand onAsk={openChat} />
       </section>
 
       <section className="sec" id="experience">
@@ -179,7 +177,7 @@ const Home = () => {
         </div>
       </section>
 
-      <Loves />
+      <Loves onAsk={openChat} />
 
       <div className="sec duo">
         <Writing />

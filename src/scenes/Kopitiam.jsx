@@ -1,5 +1,5 @@
 import Scene, { Layer, Spot } from './Scene.jsx';
-import { Far, Mid, Train, Facade, NB, range } from './Street.jsx';
+import { Cat, CatSpot, Far, Mid, Train, Facade, NB, range } from './Street.jsx';
 import { THINGS } from './things.jsx';
 import './kopitiam.css';
 
@@ -204,7 +204,7 @@ const Stool = () => (
   </g>
 );
 
-const Kopitiam = ({ entries, open, onOpen, Cat }) => (
+const Kopitiam = ({ entries, open, onOpen, onAsk }) => (
   <Scene view={VIEW} className="kp">
     {(box) => (
       <>
@@ -280,6 +280,7 @@ const Kopitiam = ({ entries, open, onOpen, Cat }) => (
             </Spot>
           );
         })}
+        <CatSpot at={[580, 630, 98, 66]} depth={-32} onAsk={onAsk} />
       </>
     )}
   </Scene>

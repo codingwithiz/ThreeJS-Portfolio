@@ -1,5 +1,5 @@
 import Scene, { Layer } from './Scene.jsx';
-import { Cat, Facade, NB, range } from './Street.jsx';
+import { Facade, NB, Pot, range } from './Street.jsx';
 import { Bot } from './Posters.jsx';
 
 const INK = 'var(--night)';
@@ -64,9 +64,7 @@ const DOORS = {
       <text x="120" y="698" className="tr-let">
         To let
       </text>
-      <g transform="translate(-836 6)">
-        <Cat />
-      </g>
+      <Pot x={176} s={0.8} c="var(--amber)" />
     </>
   ),
 };
@@ -80,7 +78,7 @@ const LOOKS = [
   { wall: '#f9c26b', trim: '#fff1d8', shut: '#2f8f86' },
 ];
 
-const House = ({ sign, art, i }) => (
+export const House = ({ sign, art, i }) => (
   <Scene view={VIEW} className="house" aria-hidden="true">
     {(box) => (
       <Layer box={box}>

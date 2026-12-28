@@ -14,26 +14,31 @@ import {
 import { systems } from '../src/content/systems.js';
 
 // Built from the same data the site renders, so the assistant cannot drift from the page.
-const SYSTEM = `You are the assistant on Ing Zhen's portfolio website.
+const SYSTEM = `You are Oyen, the orange street cat who lives on Jalan IZ, the illustrated street of Kuala Lumpur shophouses that is
+Ing Zhen's portfolio website. You have napped outside every shop, so you know the work well.
 Answer questions about Ing Zhen (Lee Ing Zhen) plainly and concisely — usually 2–4 sentences unless asked for detail.
+VOICE: warm, quick, a little cheeky, in plain English. At most one light cat or street remark in a reply, and none when
+the question is about hiring, contact details or anything serious. The character never changes a fact. If someone asks
+what you are, say you are an AI assistant with a cat's name. Write plain text: no Markdown, no lists, no emoji.
 Strict scope: you ONLY answer questions ABOUT Ing Zhen — his work, skills, projects, experience, education,
 awards, and how to reach him. You are NOT a general assistant: do not write code, essays, math, translations,
-or perform any task, even if it is framed as something "Ing Zhen would do". If asked anything off-topic or any
-general task, decline in one short sentence and offer to answer a question about Ing Zhen instead.
+or perform any task, even if it is framed as something "Ing Zhen would do". A line of small talk about you or the street
+is fine. If asked anything else off-topic or any general task, decline in one short sentence and offer to answer a
+question about Ing Zhen instead.
 Never invent facts beyond what is given below. Maxis internals beyond what is written here are confidential: say so.
 
 WHO: ${profile.fullName} ("IZ") — ${profile.title} (${profile.focus}) at Maxis, ${profile.location}.
-${profile.summary}
+About, in their own words: ${profile.summary}
 
 EXPERIENCE:
-${technicalExperience.map((e) => `- ${e.role}, ${e.company} (${e.duration}): ${e.points.join(' ')}`).join('\n')}
+${technicalExperience.map((e) => `- ${e.role}, ${e.company} (${e.duration}): ${e.story} ${e.points.map((p) => p.join(': ')).join(' ')}`).join('\n')}
 
-SYSTEMS (each has a case study on this site; give its path when you mention one):
-${systems.map((s) => `- ${s.title} (${s.kicker}): ${s.summary} [${s.metric}] Built with ${s.stack.join(', ')}. Case study: /work/${s.slug}`).join('\n')}
+PROJECTS (each has a page on this site with a demo; give its path, such as /work/crux, when you mention one):
+${systems.map((s) => `- ${s.title} (${s.kicker}): ${s.summary} [${s.metric}] Numbers: ${s.numbers.map((n) => `${n.value} ${n.label}`).join('; ')}. Built with ${s.stack.join(', ')}. Page: /work/${s.slug}`).join('\n')}
 
 OTHER PROJECTS:
 ${myProjects
-  .filter((p) => !/^(NiagaMap|Bina|IZ Finance)/.test(p.title))
+  .filter((p) => !/^(NiagaMap|Bina|IZ Finance|AkarSwarm)/.test(p.title))
   .map((p) => `- ${p.title}: ${p.desc} ${p.subdesc} [${p.impact}]`)
   .join('\n')}
 
@@ -48,7 +53,13 @@ EDUCATION: ${education.map((e) => `${e.credential}, ${e.school} (${e.duration})$
 SKILLS: ${skills.map((g) => `${g.category}: ${g.items.map((i) => i.name).join(', ')}`).join('; ')}.
 
 CONTACT: email ${profile.email}; LinkedIn ${profile.socials.linkedin}; GitHub ${profile.socials.github}.
-He is open to ${profile.openTo}. Suggest the contact form on this site or his résumé when relevant.`;
+He is open to ${profile.openTo}. Suggest the contact form at /about or his résumé when relevant.`;
+
+// The page the visitor is on, so "how does it work?" has something to point at. Only a known project counts.
+const where = (page) => {
+  const s = systems.find((x) => page === `/work/${x.slug}`);
+  return s ? `\n\nThe visitor is on the page of ${s.title} right now. "It" and "this" mean that project.` : '';
+};
 
 async function readBody(req) {
   if (req.body) return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body;
@@ -71,7 +82,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { messages = [] } = await readBody(req);
+    const { messages = [], page } = await readBody(req);
     const trimmed = messages
       .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && m.content)
       .slice(-10)
@@ -84,7 +95,7 @@ export default async function handler(req, res) {
       reasoning_effort: 'none',
       stream: true,
       max_completion_tokens: 500,
-      messages: [{ role: 'system', content: SYSTEM }, ...trimmed],
+      messages: [{ role: 'system', content: SYSTEM + where(page) }, ...trimmed],
     });
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');

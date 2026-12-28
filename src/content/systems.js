@@ -1,6 +1,6 @@
-// The six systems with a /work/<slug> case page. Order here is display order.
+// The write-up of each project, at /work/<slug>. Order here is display order. Its demo is in src/live, by the same slug.
 // `card` is the header of the case page (pages/Work.jsx): one number, its caption and the colour.
-// `pipeline` drives the runnable diagram (components/Pipeline.jsx); `body` is Markdown.
+// `pipeline` is the "Step by step" row of steps; `body` is Markdown.
 // Plain data only — scripts/prerender.mjs and api/chat.js import this file from Node.
 
 export const systems = [
@@ -252,7 +252,7 @@ Farm Buddy: photograph a leaf for a diagnosis, ask about fertiliser, work out pr
       'A graph neural network that forecasts urban flooding across drainage pipes and streets together. Second of 264 teams, and a co-authored paper.',
     metric: '2nd of 264 teams',
     card: {
-      name: 'Flood bench',
+      name: 'UrbanFloodBench',
       big: '2nd',
       cap: 'of 264 teams',
       color: '#f7a8d8',
@@ -341,6 +341,61 @@ We tested it with 30 unit, 13 integration and 11 system test cases.
 
 Grand Winner for Software Engineering at APAC 2026, and Silver at IFEST 2025.`,
   },
-];
+  {
+    slug: 'akarswarm',
+    title: 'AkarSwarm',
+    kicker: 'TNG Digital FinHack 2026',
+    summary:
+      'A financial-inclusion platform for Malaysians without a bank account. When money arrives, one agent decides what stays in the wallet, what is saved and what repays a loan.',
+    metric: '1 agent, 6 tools',
+    card: {
+      name: 'AkarSwarm',
+      big: '6 tools',
+      cap: 'for one agent',
+      color: '#8ee3f5',
+      usp: 'A financial-inclusion platform for Malaysians without a bank account. One agent decides what stays in the wallet, what is saved and what repays a loan.',
+    },
+    stack: ['Amazon Bedrock', 'Alibaba Cloud PAI-EAS (Qwen 2.5)', 'Amazon SageMaker', 'Fastify', 'Prisma', 'Expo'],
+    links: [{ name: 'GitHub', href: 'https://github.com/AsynchronousNotAvailable/TngHack' }],
+    numbers: [
+      { value: '6', label: 'tools the agent calls, in order' },
+      { value: 'RM200', label: 'the most the wallet may hold' },
+      { value: 'RM50', label: 'above this, a person confirms' },
+      { value: '5 in 10 min', label: 'transfers that freeze the wallet' },
+    ],
+    pipeline: {
+      input: 'Money arrives in the wallet',
+      stages: [
+        { name: 'Look', detail: 'Reads the wallet and vault balances.' },
+        { name: 'Check', detail: 'Runs the anti-money-laundering check.' },
+        { name: 'Route', detail: 'Works out where savings may go under Shariah rules.' },
+        { name: 'Loan', detail: 'Finds out if there is a loan to repay.' },
+        { name: 'Move', detail: 'Splits the money. Above RM50 it waits for a person to confirm.' },
+        { name: 'Tell', detail: 'Sends one short message about what happened.' },
+      ],
+      output: 'Money saved, loan repaid, user told',
+      metric: 'in under 50 words',
+    },
+    body: `## The problem
 
-export const getSystem =(slug) => systems.find((s) => s.slug === slug);
+People who are paid in cash often have no bank account, no savings and no credit history. The idea, "Unify and Uplift", was to let the neighbourhood kedai runcit act as the ATM: turn cash into a digital balance there, then make each ringgit that arrives do something useful.
+
+## How it is built
+
+- **One supervisor agent.** It runs on Amazon Bedrock and calls six tools in a fixed order. The demo above shows each call.
+- **Two clouds.** AWS, plus Qwen 2.5 on Alibaba Cloud PAI-EAS.
+- **Sign-up over WhatsApp.** Identity checks are made for a slow connection.
+
+## The rules around the agent
+
+The agent can suggest, but the rules decide.
+
+- The wallet holds RM200 at most. The rest goes to the vault.
+- Above RM50, nothing moves until a person confirms.
+- Five transfers inside ten minutes look like smurfing, so the wallet freezes.
+
+## A credit score made of habits
+
+The Cash Velocity Score looks at how often money moves, how steady it is, vault top-ups and repayments. A higher score opens larger pay-when-you-earn loans. Drag the sliders in the demo to see the formula work.`,
+  },
+];

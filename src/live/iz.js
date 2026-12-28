@@ -53,7 +53,6 @@ import { defMachine } from './core.js';
       ui.lamps[i].className = checks[i][0] ? 'ok' : 'no'; await z(checks[i][0] ? 230 : 120);
       if (!checks[i][0]) { fail = checks[i][1]; break; }
     }
-    API.work(1, 'notifications sorted');
     if (fail) {
       ui.why.textContent = fail + '.'; S.bin++;
       shake(card); await stamp($('.iz-stamp', card)); await z(420);

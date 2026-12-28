@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 import Poster from '../scenes/Posters.jsx';
-import Pipeline from '../components/Pipeline.jsx';
+import Stall from '../scenes/Stall.jsx';
+import { PROJECTS } from '../live/projects.js';
 import { systems } from '../content/systems.js';
 
 const Markdown = lazy(() => import('../components/Markdown.jsx'));
@@ -40,6 +41,27 @@ const visuals = {
 
 // Kaggle scores along the way (lower is better), from the paper and the leaderboard.
 const floodScores = [0.3275, 0.2689, 0.083, 0.0157];
+
+/* What happens to one input, from left to right. */
+const Steps = ({ pipeline: { input, stages, output, metric } }) => (
+  <section className="steps" aria-labelledby="how-h">
+    <h2 id="how-h">Step by step</h2>
+    <p>
+      <b>In</b> {input}
+    </p>
+    <ol style={{ '--n': stages.length }}>
+      {stages.map((s) => (
+        <li key={s.name}>
+          <b>{s.name}</b>
+          <span>{s.detail}</span>
+        </li>
+      ))}
+    </ol>
+    <p>
+      <b>Out</b> {output} <span>({metric})</span>
+    </p>
+  </section>
+);
 
 const Work = () => {
   const { slug } = useParams();
@@ -95,6 +117,8 @@ const Work = () => {
         </div>
       </header>
 
+      <Stall key={slug} project={PROJECTS.find((p) => p.slug === slug)} />
+
       <dl className="mt-10 grid grid-cols-2 border-l border-edge pt-px lg:grid-cols-4">
         {system.numbers.map((n) => (
           <div key={n.label} className="-mt-px flex flex-col-reverse justify-end gap-1 border-y border-r border-edge px-4 py-4">
@@ -104,9 +128,7 @@ const Work = () => {
         ))}
       </dl>
 
-      <div className="mt-8">
-        <Pipeline key={system.slug} pipeline={system.pipeline} name={system.slug} />
-      </div>
+      <Steps pipeline={system.pipeline} />
 
       {slug === 'urbanfloodbench' && (
         <figure className="mt-10">
@@ -160,14 +182,18 @@ const Work = () => {
         </aside>
       </div>
 
-      <nav aria-label="More projects" className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-edge pt-6">
-        <Link to="/work" className="label inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All work
+      <nav aria-label="More projects" className="mt-16 border-t border-edge pt-6">
+        <Link to={`/work/${next.slug}`} className="next-door">
+          <Poster slug={next.slug} />
+          <span>
+            Next door
+            <b>
+              {next.card.name} <ArrowRight className="inline h-5 w-5" aria-hidden="true" />
+            </b>
+          </span>
         </Link>
-        <Link to={`/work/${next.slug}`} className="next-card" style={{ '--c': next.card.color }}>
-          <span className="label">Next project</span>
-          <span className="font-display text-xl font-bold">{next.card.name}</span>
-          <ArrowRight className="h-5 w-5" aria-hidden="true" />
+        <Link to="/work" className="label mt-4 inline-flex min-h-11 items-center gap-1.5 hover:text-ink">
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> All work
         </Link>
       </nav>
     </article>

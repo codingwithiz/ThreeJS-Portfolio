@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 
 import Scene, { Layer } from '../scenes/Scene.jsx';
-import { Cat, Facade, Far, Front, Mid, NB, range } from '../scenes/Street.jsx';
+import { Cat, CatSpot, Facade, Far, Front, Mid, NB, range } from '../scenes/Street.jsx';
 
 const INK = 'var(--night)';
 
@@ -28,6 +28,7 @@ const Shut = () => (
 );
 
 const NotFound = () => {
+  const { openChat } = useOutletContext();
   useEffect(() => {
     const prev = document.title;
     document.title = '404 — Page not found · Ing Zhen Lee';
@@ -51,10 +52,10 @@ const NotFound = () => {
             </Link>
           </div>
         </div>
-        <Scene view={[150, 330, 500, 500]} className="st st-shop" aria-hidden="true">
+        <Scene view={[150, 440, 500, 444]} className="st st-shop">
           {(box) => (
             <>
-              <div className="sky">
+              <div className="sky" aria-hidden="true">
                 <i />
                 <i />
                 <i />
@@ -72,6 +73,7 @@ const NotFound = () => {
                   <Cat />
                 </g>
               </Layer>
+              <CatSpot at={[378, 752, 98, 66]} depth={-20} onAsk={openChat} />
             </>
           )}
         </Scene>

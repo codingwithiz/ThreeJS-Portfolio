@@ -48,9 +48,6 @@
   --rule: #2c3670;
   --dim: #a9b1e6;
   --dim2: #8f98d8;
-  /* on the command menu */
-  --line: #3b352d;
-  --mut: #b9af9f;
 
   --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --body: 'General Sans', ui-sans-serif, system-ui, sans-serif;
@@ -59,10 +56,7 @@
 
 /* Dark panels on the light page: everything inside reads the light-on-dark values. */
 .on-dark,
-.board,
-.dl-box,
-.c-joker,
-.pal {
+.board {
   color-scheme: dark;
   --c-bg: 20 17 15;
   --c-surface: 27 44 163;
@@ -121,8 +115,7 @@ h3 {
 }
 
 /* ---- Case page (pages/Work.jsx): the opened card, in the project's colour (--c) ---- */
-.case-card,
-.next-card {
+.case-card {
   color: var(--night);
   background: var(--c, var(--cream));
   border: 2px solid var(--night);
@@ -163,27 +156,112 @@ h3 {
     margin-top: -36px;
   }
 }
-.next-card {
-  display: inline-flex;
-  min-height: 56px;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 18px;
-  transition: translate 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.next-card:hover {
-  translate: 0 -4px;
-}
-.case-card .label,
-.next-card .label {
+.case-card .label {
   color: var(--night);
 }
 .case-card :focus-visible {
   outline-color: var(--night);
 }
-.next-card:focus-visible {
-  outline-color: var(--accent);
-  outline-offset: 4px;
+/* in, one step after another, out */
+.steps {
+  margin-top: 44px;
+}
+.steps h2 {
+  font: 700 28px/1.15 var(--display);
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.steps span {
+  color: var(--sky);
+}
+.steps p b {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--night);
+  color: #fff;
+  font: 600 14px/1.5 var(--body);
+}
+.steps ol {
+  counter-reset: s;
+  display: grid;
+  margin: 18px 0;
+}
+.steps li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 0 0 20px 52px;
+  counter-increment: s;
+}
+.steps li b {
+  font: 700 20px/1.4 var(--display);
+}
+.steps li::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--night);
+}
+.steps li:last-child::before {
+  display: none;
+}
+.steps li::after {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: -3px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--night);
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--night);
+  font: 700 16px/1 var(--display);
+}
+.next-door {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--sky);
+}
+.next-door .poster {
+  flex: none;
+  width: min(44%, 260px);
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s;
+}
+.next-door:is(:hover, :focus-visible) .poster {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--night);
+}
+.next-door b {
+  display: block;
+  color: var(--ink);
+  font: 700 28px/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 1000px) {
+  .steps ol {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .steps li {
+    padding: 46px 20px 0 0;
+  }
+  .steps li::before {
+    left: 0;
+    right: 0;
+    top: 13px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
 }
 ::view-transition-group(card) {
   animation-duration: 420ms;
