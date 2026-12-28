@@ -17,29 +17,6 @@ const others = honors.filter((h) => !h.image);
 // the three references closest to the work: a manager, a lecturer, a leadership role
 const refs = clientReviews.filter((r) => r.id !== 2);
 
-const Rows = ({ items }) => (
-  <ol className="rows">
-    {items.map((e) => (
-      <li key={e.role + e.when}>
-        <time>{e.when}</time>
-        <h3>
-          {e.org}
-          <span>{e.role}</span>
-        </h3>
-        {e.points?.length > 1 ? (
-          <ul className="dots">
-            {e.points.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
-        ) : (
-          (e.points?.[0] || e.detail) && <p>{e.points?.[0] || e.detail}</p>
-        )}
-      </li>
-    ))}
-  </ol>
-);
-
 /* A job, told beside its shop from the terrace on the home page. */
 const Job = ({ e, i }) => (
   <li>
@@ -61,6 +38,37 @@ const Job = ({ e, i }) => (
     </div>
   </li>
 );
+
+const Points = ({ list }) =>
+  list.length > 1 ? (
+    <ul className="dots">
+      {list.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  ) : (
+    <p>{list[0]}</p>
+  );
+
+/* Everything else happened somewhere too: a row of buildings, each with its story under it. */
+const Places = ({ items, from }) => (
+  <ul className="places">
+    {items.map((e, i) => (
+      <li key={e.shop.sign}>
+        <House sign={e.shop.sign} art={e.shop.art} i={i + from} />
+        <div>
+          <time>{e.duration}</time>
+          <h3>{e.org ?? e.school}</h3>
+          <p className="tr-r">{e.role ?? e.credential}</p>
+          {e.points ? <Points list={e.points} /> : e.detail && <p>{e.detail}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+);
+
+const AIESEC = leadershipExperience.filter((e) => e.org.startsWith('AIESEC'));
+const ALSO = leadershipExperience.filter((e) => !e.org.startsWith('AIESEC'));
 
 const About = () => {
   useEffect(() => {
@@ -96,16 +104,30 @@ const About = () => {
         <div className="sec-h">
           <h2>Leadership</h2>
         </div>
-        <Rows items={leadershipExperience.map((e) => ({ ...e, when: e.duration }))} />
+        <ul className="jobs">
+          <li>
+            <House sign={AIESEC[0].shop.sign} art={AIESEC[0].shop.art} i={1} />
+            <div className="job-r">
+              {AIESEC.map((e) => (
+                <div key={e.role}>
+                  <p className="job-w">
+                    {e.org}, <time>{e.duration}</time>
+                  </p>
+                  <h3>{e.role}</h3>
+                  <Points list={e.points} />
+                </div>
+              ))}
+            </div>
+          </li>
+        </ul>
+        <Places items={ALSO} from={4} />
       </section>
 
       <section className="sec" id="education">
         <div className="sec-h">
           <h2>Education</h2>
         </div>
-        <Rows
-          items={education.map((e) => ({ when: e.duration, org: e.school, role: e.credential, detail: e.detail }))}
-        />
+        <Places items={education} from={0} />
       </section>
 
       <section className="sec" id="awards">

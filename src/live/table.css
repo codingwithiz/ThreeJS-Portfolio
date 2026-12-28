@@ -128,15 +128,6 @@
 .feat-s{font-size:14px}
 
 /* ---------- experience ---------- */
-.rows{border-top:1px solid var(--edge)}
-.rows > li{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--edge)}
-.rows time{font-size:14px;color:var(--sky)}
-.rows h3{font-size:20px}
-.rows h3 span{display:block;font:400 16px/1.4 var(--body);letter-spacing:0;color:var(--sky)}
-.rows p{max-width:60ch}
-.rows .dots{list-style:disc;padding-left:20px;display:grid;gap:6px;max-width:66ch}
-.rows .dots li::marker{color:var(--sky)}
-
 /* ---------- experience, in full: each job beside its shop ---------- */
 .jobs{display:grid;gap:48px}
 .jobs > li{display:grid;gap:20px}
@@ -147,18 +138,19 @@
 .jobs dl{display:grid;gap:18px 40px;margin-top:24px;padding-top:22px;border-top:1px solid var(--edge)}
 .jobs dt{font:700 20px/1.3 var(--display);letter-spacing:-.01em}
 .jobs dd{color:var(--sky);margin-top:2px}
+.dots{list-style:disc;padding-left:20px;display:grid;gap:8px;max-width:66ch}
+.dots li::marker{color:var(--sky)}
+.job-r{display:grid;gap:28px;align-content:start}
+.job-r :is(.dots,p:last-child){margin-top:12px;color:var(--sky)}
+.places{display:grid;gap:36px 32px;margin-top:48px}
+.sec-h + .places{margin-top:0}
+.places > li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:start}
+.places .house{margin:0}
+.places time{font-size:14px;color:var(--sky)}
+.places h3{font-size:20px;margin-top:2px}
+.places .tr-r{color:var(--ink);font-weight:500}
+.places p{margin-top:4px;color:var(--sky)}
 
-/* ---------- life: the year as a row of cards, flat on the table ---------- */
-.year-w{overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--gut) * -1);padding:4px var(--gut) 12px;scroll-padding-inline:var(--gut);scrollbar-width:thin}
-.year{display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:12px;width:max-content}
-.yc{scroll-snap-align:start;min-height:224px;border-radius:12px;border:2px solid var(--night);background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
-.yc time{font:600 14px/1 var(--body);padding:12px 12px 0}
-.yc img{width:100%;height:92px;object-fit:cover;margin-top:10px;border-block:2px solid var(--night)}
-.yc b{font:700 20px/1.15 var(--display);letter-spacing:-.01em;padding:12px 12px 0}
-.yc span{font-size:14px;line-height:1.35;color:var(--sky);padding:6px 12px 12px}
-.yc.back{background:var(--accent);color:#fff;padding:12px;justify-content:center;align-items:center;text-align:center;
-  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 11px),repeating-linear-gradient(-45deg,rgba(255,255,255,.13) 0 2px,transparent 2px 11px)}
-.yc.back span{background:var(--accent);color:#fff;border-radius:8px;padding:8px 10px}
 
 /* ---------- writing and contact ---------- */
 .duo{display:grid;gap:36px}
@@ -203,7 +195,7 @@ textarea.fld{resize:vertical}
 .pfoot-l{display:flex;flex-wrap:wrap;gap:0 20px}
 .pfoot-l :is(a,button){min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pfoot-l button{gap:6px}
-@media (prefers-reduced-motion:reduce){.still{display:none!important}}
+@media (prefers-reduced-motion:reduce){.still:not(.snd){display:none!important}}
 
 @container proto (min-width:480px){.pnav-r{display:flex}}
 @container proto (min-width:720px){
@@ -217,20 +209,18 @@ textarea.fld{resize:vertical}
   .feats{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
   .feat:first-child{grid-row:span 2}
   .feat:first-child h3{font-size:28px}
-  .rows > li{grid-template-columns:150px minmax(0,1fr);column-gap:24px}
-  .rows time{grid-row:span 3;padding-top:4px}
   .jobs > li{grid-template-columns:200px minmax(0,1fr);gap:44px}
   .jobs .house{width:auto;position:sticky;top:84px;align-self:start}
   .jobs dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .places > li{grid-template-columns:minmax(0,1fr);align-content:start}
+  .places .house{width:200px}
   .who{grid-template-columns:auto minmax(0,1fr);gap:32px}
   .who img{width:168px;height:168px}
   .win-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ref-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @container proto (min-width:1040px){
-    .rows.brief > li{grid-template-columns:150px 300px minmax(0,1fr)}
-  .rows.brief time{grid-row:auto}
-  .year{grid-auto-columns:minmax(0,1fr);width:auto}
   .duo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:72px}
   .win-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }

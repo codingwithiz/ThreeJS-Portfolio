@@ -1,5 +1,10 @@
+import { play } from '../sound/sound.js';
+import { pressRadio, useRadio } from '../sound/radio.js';
+import Iz from './Iz.jsx';
 import Scene, { Layer, Spot } from './Scene.jsx';
-import { Cat, CatSpot, Far, Mid, Train, Facade, NB, range } from './Street.jsx';
+import { usePastime } from './pastime.js';
+import { range } from './range.js';
+import { Cat, CatSpot, Far, Mid, Train, Facade, NB } from './Street.jsx';
 import { THINGS } from './things.jsx';
 import './kopitiam.css';
 
@@ -9,10 +14,10 @@ const VIEW = [0, 0, 1600, 800];
 /* Where each thing stands. y is the top of its box. */
 const PLACE = {
   tv: [540, 163],
-  radio: [560, 484],
-  books: [716, 484],
-  kopi: [862, 516],
-  caps: [700, 586],
+  radio: [506, 488],
+  books: [656, 486],
+  kopi: [928, 512],
+  caps: [740, 588],
   case: [934, 664],
 };
 
@@ -24,6 +29,18 @@ const ARCHES = [
   [548, 1052],
   [1104, 1530],
 ].map(([a, b]) => arch(a, b, 112, 250));
+
+/* What he does while you look around, what each of those is called, and the sound it makes when you ask for it. Pointing at
+   a thing makes him pick up the matching one. */
+const DAY = ['kopi', 'read', 'lift', 'music', 'wave'];
+const IS = {
+  kopi: ['Kopi break', 'cup'],
+  read: ['Reading', 'page'],
+  lift: ['Gym day', 'clank'],
+  music: ['My playlist', 'radio'],
+  wave: ['Hello!', 'wood'],
+};
+const WITH = { kopi: 'kopi', books: 'read', caps: 'lift', radio: 'music' };
 
 /* floor tiles in one-point perspective */
 const EYE = [800, 430];
@@ -174,11 +191,11 @@ const Right = () => (
   </g>
 );
 
-const Table = () => (
+const Chairs = () => (
   <g stroke={INK} strokeWidth="3">
-    <ellipse cx="800" cy="772" rx="300" ry="24" fill={INK} opacity=".18" stroke="none" />
+    <ellipse cx="800" cy="772" rx="340" ry="26" fill={INK} opacity=".18" stroke="none" />
     {/* chairs behind */}
-    {[568, 1032].map((x) => (
+    {[532, 838, 1080].map((x) => (
       <g key={x} transform={`translate(${x} 0)`}>
         <path d="M-40 640v-96c0-30 80-30 80 0v96" fill="none" strokeWidth="13" />
         <path d="M-40 640v-96c0-30 80-30 80 0v96" fill="none" stroke="#9a5a34" strokeWidth="7" />
@@ -186,13 +203,18 @@ const Table = () => (
         <path d="M-18 530v90M0 526v94M18 530v90" stroke="#9a5a34" strokeWidth="4" />
       </g>
     ))}
+  </g>
+);
+
+const Table = () => (
+  <g stroke={INK} strokeWidth="3">
     {/* pedestal */}
     <path d="M782 660h36l8 74h-52z" fill="#6e3f28" />
     <path d="M774 730c-40 4-66 18-76 42h32c10-14 28-20 70-20s60 6 70 20h32c-10-24-36-38-76-42z" fill="#8a4b2a" />
     {/* marble top */}
-    <path d="M538 606v14c0 34 117 62 262 62s262-28 262-62v-14z" fill="#8a4b2a" />
-    <ellipse cx="800" cy="606" rx="262" ry="61" fill="#fdfbf7" />
-    <path d="M590 620c40-14 60 4 104 24M640 578c60-6 70 14 130 10M900 652c30-16 70-6 110-26M980 584c-30 8-40-4-70 2" fill="none" stroke="#c9cfdb" strokeWidth="3" />
+    <path d="M466 606v14c0 34 150 64 334 64s334-30 334-64v-14z" fill="#8a4b2a" />
+    <ellipse cx="800" cy="606" rx="334" ry="63" fill="#fdfbf7" />
+    <path d="M520 622c40-14 60 4 104 24M590 590c60-6 70 14 130 10M920 652c30-16 70-6 110-26M1060 596c-30 8-40-4-70 2" fill="none" stroke="#c9cfdb" strokeWidth="3" />
   </g>
 );
 
@@ -204,7 +226,15 @@ const Stool = () => (
   </g>
 );
 
-const Kopitiam = ({ entries, open, onOpen, onAsk }) => (
+const Kopitiam = ({ entries, open, onOpen, onAsk }) => {
+  const [pose, next, setPose] = usePastime(DAY, 8000);
+  const music = useRadio() === 'playing';
+  const doing = music && pose === 'wave' ? 'music' : pose;
+  const point = (art, on) => () => {
+    document.getElementById(`kp-${art}`).classList.toggle('on', on);
+    if (on && WITH[art]) setPose(WITH[art]);
+  };
+  return (
   <Scene view={VIEW} className="kp">
     {(box) => (
       <>
@@ -235,10 +265,14 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => (
           <path d="M522 292h176v10H522zM532 302l30 40" fill="#5c5f70" stroke={INK} strokeWidth="4" />
         </Layer>
         <Layer box={box} depth={-32} className="kp-room">
+          <Chairs />
+          <Iz pose={doing} x={846} y={550} s={1.4} music={music} />
           <Table />
-          <Stool />
-          <g transform="translate(-318 -118)">
-            <Cat />
+          <g transform="translate(50 0)">
+            <Stool />
+            <g transform="translate(-318 -118)">
+              <Cat />
+            </g>
           </g>
         </Layer>
         <Layer box={box} depth={-32} className="kp-things">
@@ -246,7 +280,7 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => (
             const [x, y] = PLACE[e.art];
             return (
               <g key={e.art} transform={`translate(${x} ${y})`} stroke={INK} strokeWidth="3" fill="none" className={open === e ? 'gone' : undefined}>
-                <g className={`kp-t kp-${e.art}`} id={`kp-${e.art}`}>
+                <g className={`kp-t kp-${e.art} ${music && e.art === 'radio' ? 'tuned' : ''}`} id={`kp-${e.art}`}>
                   {THINGS[e.art].draw}
                 </g>
               </g>
@@ -269,21 +303,38 @@ const Kopitiam = ({ entries, open, onOpen, onAsk }) => (
               depth={-32}
               className="kp-spot"
               data-art={e.art}
-              aria-haspopup="dialog"
-              onClick={(ev) => onOpen(e, ev.currentTarget)}
-              onPointerEnter={() => document.getElementById(`kp-${e.art}`).classList.add('on')}
-              onPointerLeave={() => document.getElementById(`kp-${e.art}`).classList.remove('on')}
-              onFocus={() => document.getElementById(`kp-${e.art}`).classList.add('on')}
-              onBlur={() => document.getElementById(`kp-${e.art}`).classList.remove('on')}
+              onPointerEnter={point(e.art, true)}
+              onPointerLeave={point(e.art, false)}
+              onFocus={point(e.art, true)}
+              onBlur={point(e.art, false)}
+              {...(e.art === 'radio'
+                ? { onClick: pressRadio }
+                : {
+                    'aria-haspopup': 'dialog',
+                    onClick: (ev) => {
+                      play(e.sound);
+                      onOpen(e, ev.currentTarget);
+                    },
+                  })}
             >
-              <span>{e.label}</span>
+              <span>{e.art === 'radio' ? (music ? 'Pause the music' : 'Play my playlist') : e.label}</span>
             </Spot>
           );
         })}
-        <CatSpot at={[580, 630, 98, 66]} depth={-32} onAsk={onAsk} />
+        <Spot
+          at={[784, 366, 124, 104]}
+          depth={-32}
+          className="kp-me"
+          onClick={() => play(IS[next()][1])}
+          aria-label={`Ing Zhen. ${IS[doing][0]}. Press to see something else`}
+        >
+          <span>{IS[doing][0]}</span>
+        </Spot>
+        <CatSpot at={[630, 630, 98, 66]} depth={-32} onAsk={onAsk} />
       </>
     )}
   </Scene>
-);
+  );
+};
 
 export default Kopitiam;

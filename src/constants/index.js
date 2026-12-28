@@ -23,7 +23,7 @@ export const profile = {
 export const navLinks = [
   { name: 'Work', to: '/work' },
   { name: 'Writing', to: '/blog' },
-  { name: 'Life', to: '/#life' },
+  { name: 'Loves', to: '/#things' },
   { name: 'About', to: '/about' },
 ];
 
@@ -409,18 +409,21 @@ export const leadershipExperience = [
   },
   {
     org: 'International Council of Malaysian Scholars',
+    shop: { sign: 'ICMS', art: 'mic' },
     role: 'External Outreach & Publicity Associate',
     duration: 'Feb 2024 — Jan 2025',
     points: ['Led publicity initiatives and forged partnerships with external organisations (HEYA, MASA).'],
   },
   {
     org: 'PEKOM · UM Computer Society',
+    shop: { sign: 'PEKOM', art: 'code' },
     role: 'UMHackathon Competition Committee',
     duration: 'Dec 2022 — Jul 2023',
     points: ['Designed competition tracks & judging and drove sponsorship and promotion for UMHackathon.'],
   },
   {
     org: 'Malacca Matriculation College',
+    shop: { sign: 'PAL', art: 'board' },
     role: 'PAL Leader President & National Council Exec',
     duration: '2021 — 2022',
     points: ['Led peer-assisted learning; the college earned the nation’s No.1 Best Academic award and the most CGPA-4.0 students.'],
@@ -434,16 +437,18 @@ export const education = [
     credential: 'Bachelor of Computer Science (Software Engineering)',
     detail: 'First-class honours, CGPA 3.81, and on the Dean’s List five times. Maxis Tech Scholar, one of 16 picked from 1,200 applicants.',
     duration: 'Oct 2022 — Feb 2026',
-    shop: { sign: 'UM', art: 'books' },
+    shop: { sign: 'UM', art: 'campus' },
     brief: 'First-class honours, CGPA 3.81, and on the Dean’s List five times.',
   },
   {
     school: 'Malacca Matriculation College',
+    shop: { sign: 'KMM', art: 'melaka' },
     credential: 'Matriculation · Physical Science',
     duration: 'Aug 2021 — Jun 2022',
   },
   {
     school: 'Catholic High School (CHSPJ)',
+    shop: { sign: 'CHSPJ', art: 'school' },
     credential: 'Sijil Pelajaran Malaysia (SPM)',
     duration: '2016 — 2020',
   },

@@ -1,13 +1,19 @@
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { play } from '../sound/sound.js';
+import SoundButton from '../sound/SoundButton.jsx';
+import { pressRadio, useRadio } from '../sound/radio.js';
+import Iz from './Iz.jsx';
 import StillButton from './StillButton.jsx';
 import Scene, { Layer, Spot, calm } from './Scene.jsx';
+import { usePastime } from './pastime.js';
 import { usePhase } from './phase.js';
+import { range } from './range.js';
+import { THINGS } from './things.jsx';
 
 const INK = 'var(--night)';
 const G = 790; // the ground
-export const range = (n) => Array.from({ length: n }, (_, i) => i);
 
 /* ---------- far away ---------- */
 const FAR = [[-60, 330, 90], [40, 262, 70], [120, 300, 80], [212, 236, 56], [276, 286, 88], [372, 214, 50], [430, 262, 66], [742, 178, 46], [796, 222, 70], [872, 160, 40], [918, 236, 56], [1092, 226, 66], [1262, 262, 60], [1330, 204, 54], [1392, 288, 90], [1490, 240, 60], [1556, 306, 110]];
@@ -210,30 +216,8 @@ const Lantern = ({ x, i }) => (
   </g>
 );
 
-const Iz = () => (
-  <g stroke={INK} strokeWidth="2.5">
-    {/* shoulders, shirt */}
-    <path d="M672 752c0-34 12-44 34-46h22c22 2 34 12 34 46z" fill="#24306f" />
-    <path d="M704 706l13 20 13-20-4-8h-18z" fill="#cfe0ff" />
-    <path d="M710 692h14v12c-4 6-10 6-14 0z" fill="#e9b288" strokeWidth="2" />
-    {/* head */}
-    <path d="M693 668c0-22 10-32 24-32s24 10 24 32c0 20-11 32-24 32s-24-12-24-32z" fill="#f6cda4" />
-    <path d="M692 676c-9-32 4-52 27-52 22 0 34 18 26 50-3-2-4-8-5-16-6-2-12-6-15-12-6 10-18 14-28 14-2 6-3 12-5 16z" fill={INK} />
-    <g fill="none" strokeWidth="2">
-      <circle cx="707" cy="673" r="7.5" />
-      <circle cx="727" cy="673" r="7.5" />
-      <path d="M714.5 672h5" />
-    </g>
-    <g className="st-blink" fill={INK} stroke="none">
-      <circle cx="707.5" cy="673.5" r="2.2" />
-      <circle cx="726.5" cy="673.5" r="2.2" />
-    </g>
-    <path d="M711 687c4 4 9 4 13 0" fill="none" strokeWidth="2" />
-  </g>
-);
-
 /* The shop in the middle. Its sign is the page's heading. */
-const Kopitiam = () => (
+const Kopitiam = ({ pose, music }) => (
   <g>
     <g stroke={INK} strokeWidth="2.5">
       <path d="M540 556h520v234H540z" fill="var(--room)" />
@@ -262,20 +246,24 @@ const Kopitiam = () => (
       <path d="M940 716v-28h30v28zM970 696h10l6-8M944 688h22l-4-8h-14z" fill="#c8ccd6" />
       <path className="st-steam" d="M893 680c-5-7 5-10 0-18M955 674c-5-7 5-10 0-18" fill="none" stroke="#fff7e6" strokeWidth="3" />
     </g>
-    <Iz />
+    <Iz pose={pose} x={717} y={752} music={music} />
+    {/* the radio on the counter */}
+    <g transform="translate(988 674) scale(.42)" stroke={INK} strokeWidth="5" fill="none" className={music ? 'tuned' : undefined}>
+      {THINGS.radio.draw}
+    </g>
     {/* the marble table and the laptop */}
     <g stroke={INK} strokeWidth="2.5">
       <path d="M716 760v30M690 790c4-12 14-18 26-18s22 6 26 18" fill="none" strokeWidth="7" />
       <path d="M624 750h188v11H624z" fill="#fff" />
       <path d="M686 750l6-34h52l6 34z" fill="#dfe4ee" />
       <path d="M715 730h7l-3.5 5z" fill="var(--accent)" stroke="none" />
-      <path d="M640 750v-13h20v13zM660 740h5v6h-5" fill="#fff7e6" />
+      {pose !== 'kopi' && <path d="M640 750v-13h20v13zM660 740h5v6h-5" fill="#fff7e6" />}
       <path d="M770 750c0-5 30-5 30 0zM774 744h22l3 4h-28z" fill="var(--amber)" />
     </g>
   </g>
 );
 
-const Near = () => (
+const Near = ({ pose, music }) => (
   <g>
     <Facade x={-190} w={210} {...NB} wall="#f3b8c6" trim="#fff1de" shut="#4a6fc4" />
     <Facade x={20} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b">
@@ -294,7 +282,7 @@ const Near = () => (
     {/* the tall one */}
     <g>
       <Facade x={500} w={600} ridge={206} eave={256} up={430} open={548} wall="#f58f73" trim="#fff1de" shut="#2f7f86" n={7} winH={92}>
-        <Kopitiam />
+        <Kopitiam pose={pose} music={music} />
       </Facade>
       <path d="M700 258c0-16 14-18 24-20 2-32 32-54 76-54s74 22 76 54c10 2 24 4 24 20z" fill="#fff1de" stroke={INK} strokeWidth="3" />
       <path d="M738 252c2-32 26-54 62-54s60 22 62 54" fill="none" stroke="#f58f73" strokeWidth="5" />
@@ -362,8 +350,8 @@ export const Cat = () => (
 );
 
 /* The cat is Oyen, who answers questions: this puts a real button and a speech bubble on the drawn one. */
-export const CatSpot = ({ at, depth = -28, onAsk }) => (
-  <Spot at={at} depth={depth} className="st-pet" onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
+export const CatSpot = ({ at, depth = -28, up, onAsk }) => (
+  <Spot at={at} depth={depth} className={up ? 'st-pet up' : 'st-pet'} onClick={onAsk} aria-haspopup="dialog" aria-label="Ask me about Ing Zhen. Opens a chat with Oyen, the AI cat.">
     <span className="oy-b">Ask me</span>
   </Spot>
 );
@@ -433,19 +421,15 @@ const Lights = () => (
   </g>
 );
 
-export const VIEWS = {
-  street: [0, 0, 1600, 900],
-  work: [214, 330, 400, 500],
-  blog: [1050, 330, 400, 500],
-  about: [1250, 330, 400, 500],
-};
+const VIEW = [0, 0, 1600, 900];
+// What he does at the table: hello first, then mostly work.
+const DAY = ['wave', 'type', 'kopi', 'type', 'stretch', 'type', 'lift', 'read'];
 
 const hands = (min) => [((min / 60) % 12) * 30, (min % 60) * 6];
 const clock = (min) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, '0')} ${min < 720 ? 'am' : 'pm'}`;
 
-/* The street. As the home page's header it carries the name, the shops' links and the clock; on a page of its own
-   (`shop`) it is just a picture of that shop. */
-const Street = ({ shop, name, onAsk }) => {
+/* The street, which is the home page's header. It carries the name, the shops' links and the clock. */
+const Street = ({ name, onAsk }) => {
   const navigate = useNavigate();
   const walking = useRef(false);
   // Walk into a shop: the view closes in on its door, then its page opens.
@@ -459,12 +443,15 @@ const Street = ({ shop, name, onAsk }) => {
     const u = Math.max(r.width / 1600, r.height / 900);
     el.style.transformOrigin = `${r.width / 2 + (x - 800) * u}px ${r.height / 2 + (690 - 450) * u}px`;
     el.classList.add('walk');
+    play('door');
     setTimeout(() => navigate(to), 430);
   };
   const { min, turn, next, live, phase } = usePhase();
   const [h, m] = hands(min);
+  const [pose, , setPose] = usePastime(DAY, 7000);
+  const music = useRadio() === 'playing';
   return (
-    <Scene view={VIEWS[shop ?? 'street']} className={shop ? 'st st-shop' : 'st'}>
+    <Scene view={VIEW} className="st">
       {(box) => (
         <>
           <div className="sky" aria-hidden="true">
@@ -512,7 +499,7 @@ const Street = ({ shop, name, onAsk }) => {
             <Train />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
-            <Near />
+            <Near pose={pose} music={music} />
           </Layer>
           <Layer box={box} depth={-20} className="rise r3 st-near">
             {[590, 700, 900, 1010].map((x, i) => (
@@ -537,9 +524,7 @@ const Street = ({ shop, name, onAsk }) => {
             <Lights />
           </Layer>
 
-          {!shop && (
-            <>
-              <Spot as="div" at={[516, 436, 568, 106]} depth={-20} className="st-name">
+                        <Spot as="div" at={[516, 436, 568, 106]} depth={-20} className="st-name">
                 <h1>{name}</h1>
               </Spot>
               {[
@@ -551,18 +536,23 @@ const Street = ({ shop, name, onAsk }) => {
                   <span>Walk in</span>
                 </Spot>
               ))}
-              <Spot at={[772, 196, 56, 56]} depth={-20} className="st-clock" onClick={turn} aria-label={`Turn the clock to ${next}`} />
-              <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen">
+              <Spot at={[772, 196, 56, 56]} depth={-20} className="st-clock" onClick={() => {
+                play(next);
+                turn();
+              }} aria-label={`Turn the clock to ${next}`} />
+              <Spot as={Link} to="/about" at={[664, 618, 106, 134]} depth={-20} className="st-me" aria-label="That’s me. About Ing Zhen" onPointerEnter={() => setPose('wave')} onFocus={() => setPose('wave')}>
                 <span>That’s me</span>
+              </Spot>
+              <Spot at={[984, 668, 68, 52]} depth={-20} className="st-radio" onClick={pressRadio}>
+                <span>{music ? 'Pause the music' : 'Play my playlist'}</span>
               </Spot>
               <CatSpot at={[898, 748, 98, 66]} onAsk={onAsk} />
               <Spot as="a" href="#things" at={[994, 730, 72, 80]} depth={-28} className="st-in" aria-label="Come in: things I love" />
               <div className="st-bar">
+                <SoundButton />
                 <StillButton />
                 <p>{live ? `${clock(min)} in Kuala Lumpur` : `${phase[0].toUpperCase()}${phase.slice(1)} on Jalan IZ`}</p>
               </div>
-            </>
-          )}
         </>
       )}
     </Scene>

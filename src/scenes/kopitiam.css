@@ -1,4 +1,5 @@
 /* The inside of the kopitiam, and the cards its things open into (sections/Loves.jsx). */
+.lv{scroll-margin-top:60px}
 .kp{height:max(clamp(440px,60svh,640px),48.5vw);max-height:900px;--kwall:#fbeed2}
 .kp.dusk{--kwall:#f6d7b0}
 .kp.night{--kwall:#eabf82}
@@ -30,6 +31,10 @@
 .m-note{opacity:0}
 .on .m-note{animation:kp-note 1s ease-out both}
 .on .m-needle{transform:translateX(26px)}
+.tuned .m-needle{animation:kp-tune 5s ease-in-out infinite alternate}
+.live .tuned .m-note{animation:kp-note 1.8s ease-out infinite}
+.live .tuned .m-late{animation-delay:.9s!important}
+@keyframes kp-tune{to{transform:translateX(30px)}}
 .on .m-hop{animation:kp-hop .5s ease-out both}
 .on .m-fly{animation:kp-plane .7s ease-in-out both}
 .on .m-steam{animation:st-steam 1.2s ease-out both}

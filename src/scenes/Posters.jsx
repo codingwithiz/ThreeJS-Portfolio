@@ -1,5 +1,6 @@
 import Scene, { Layer } from './Scene.jsx';
-import { Facade, NB, range } from './Street.jsx';
+import { Facade, NB } from './Street.jsx';
+import { range } from './range.js';
 import './posters.css';
 
 const INK = 'var(--night)';

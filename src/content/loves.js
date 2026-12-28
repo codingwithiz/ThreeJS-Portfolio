@@ -3,9 +3,12 @@
 //   colour  one of the card colours: amber, aqua, clay, lilac, pink, sage, cream
 //   picks   { title, by, why, link: { name, href } }; only `title` is required
 //   ask     shown as blank rows until there are picks
+//   sound   what it sounds like when it is picked up (sound/sound.js)
+// The radio has no card. It plays the playlist in sound/radio.js.
 export const loves = [
   {
     art: 'books',
+    sound: 'page',
     colour: 'aqua',
     label: 'Read',
     line: 'Books and posts that changed how I think.',
@@ -14,14 +17,10 @@ export const loves = [
   },
   {
     art: 'radio',
-    colour: 'amber',
-    label: 'Listen',
-    line: 'What is playing while I work.',
-    picks: [],
-    ask: ['An album or artist on repeat', 'A song for a long debugging night'],
   },
   {
     art: 'tv',
+    sound: 'tv',
     colour: 'lilac',
     label: 'Watch',
     line: 'Shows and films I would watch again.',
@@ -30,6 +29,7 @@ export const loves = [
   },
   {
     art: 'kopi',
+    sound: 'cup',
     colour: 'pink',
     label: 'Eat and drink',
     line: 'Where to take me if you are in town.',
@@ -38,14 +38,16 @@ export const loves = [
   },
   {
     art: 'caps',
+    sound: 'wood',
     colour: 'sage',
     label: 'Play',
     line: 'Sports and games, on or off a screen.',
-    picks: [],
+    picks: [{ title: 'The gym', why: 'I’m taking care of my health now.' }],
     ask: ['A sport or game you play', 'Who you play it with'],
   },
   {
     art: 'case',
+    sound: 'latch',
     colour: 'clay',
     label: 'Places',
     line: 'Places I would go back to.',

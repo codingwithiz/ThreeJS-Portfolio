@@ -131,7 +131,7 @@ const Loves = ({ onAsk }) => {
     <section className="lv" id="things" aria-labelledby="lv-h">
       <div className="sec lv-h">
         <h2 id="lv-h">Things I love</h2>
-        <p className="sec-l">Come in and sit down. Everything with a story is on or around the table.</p>
+        <p className="sec-l">Come in and sit down. Everything on or around the table opens, and the radio plays my playlist.</p>
       </div>
       <Kopitiam entries={loves} open={taken?.entry} onOpen={(entry, from) => setTaken({ entry, from })} onAsk={onAsk} />
       {taken && <Taken key={taken.entry.art} {...taken} onDone={done} />}

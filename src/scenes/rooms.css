@@ -1,0 +1,16 @@
+/* The inside of the shops (Rooms.jsx), beside a page's heading. */
+.dusk .rm-in{filter:brightness(.95) saturate(1.04)}
+.night .rm-in{filter:brightness(.88) saturate(1.06)}
+.rm-flash{position:absolute;inset:0;z-index:3;background:#fff;opacity:0;pointer-events:none}
+.rm-dot{opacity:.35}
+.live .rm-dot{animation:rm-dot 3.5s calc(var(--i) * .5s) infinite}
+@keyframes rm-dot{0%,14%{opacity:1}30%,100%{opacity:.35}}
+.rm-sheet{transform-origin:0 0}
+.live .rm-sheet{animation:rm-sheet 4.4s ease-in-out calc(var(--i) * -1.3s) infinite alternate}
+@keyframes rm-sheet{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.rm-ding .rm-paper{animation:rm-paper .62s steps(5) both}
+@keyframes rm-paper{from{transform:translateY(16px)}}
+.rm-bot .bot-eye{opacity:.25;transition:opacity .2s}
+.awake .rm-bot .bot-eye{opacity:1}
+.awake.live .rm-bot{animation:rm-hop .5s ease-in-out infinite alternate}
+@keyframes rm-hop{to{translate:0 -7px}}

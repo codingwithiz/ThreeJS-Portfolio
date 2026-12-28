@@ -1,0 +1,16 @@
+/* Ing Zhen in the drawings (Iz.jsx). The body is moved by the script; what they are holding is shown here. */
+.iz-p,.iz-band,.iz-cans,.iz-sweat,.iz-notes{opacity:0;transition:opacity .22s}
+.iz-kopi .iz-cup,.iz-read .iz-book,.iz-lift :is(.iz-bar,.iz-band),.iz-fix .iz-tool,.iz-peace .iz-v,.iz-music .iz-cans,.iz-phones .iz-cans{opacity:1}
+.iz-blink,.iz-page{transform-box:fill-box;transform-origin:50% 50%}
+.iz-page{transform-origin:0 100%;opacity:0}
+.live .iz-blink{animation:st-blink 5s infinite}
+.live .iz-steam{animation:st-steam 2.4s ease-in-out infinite}
+.live .iz-lift .iz-sweat{animation:iz-sweat 1.3s ease-in infinite}
+.live .iz-read .iz-page{animation:iz-page 3.2s ease-in-out infinite}
+.live :is(.iz-music,.iz-phones) .iz-notes{opacity:1}
+.live :is(.iz-music,.iz-phones) .iz-notes g{animation:iz-note 2.8s ease-out infinite both}
+.iz-notes g:nth-child(2){animation-delay:.9s!important}
+.iz-notes g:nth-child(3){animation-delay:1.8s!important}
+@keyframes iz-sweat{0%{opacity:0}20%{opacity:1}100%{opacity:0;translate:7px 24px}}
+@keyframes iz-page{0%,70%{opacity:0;transform:none}74%{opacity:1}96%{opacity:1;transform:scaleX(-1)}100%{opacity:0;transform:scaleX(-1)}}
+@keyframes iz-note{0%{opacity:0;translate:0 14px}25%,65%{opacity:1}100%{opacity:0;translate:6px -26px}}

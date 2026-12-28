@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 
 import Scene, { Layer } from '../scenes/Scene.jsx';
-import { Cat, CatSpot, Facade, Far, Front, Mid, NB, range } from '../scenes/Street.jsx';
+import { Cat, CatSpot, Facade, Far, Front, Mid, NB, Pot } from '../scenes/Street.jsx';
+import { range } from '../scenes/range.js';
 
 const INK = 'var(--night)';
 
 const Shut = () => (
   <g>
-    <Facade x={-20} w={240} {...NB} wall="#cbb6f2" trim="#fbf3ff" shut="#e06a92" />
     <Facade x={220} w={360} {...NB} n={4} wall="#f58f73" trim="#fff1de" shut="#2f7f86">
       <g stroke={INK} strokeWidth="2.5">
         <path d="M238 616h324v174H238z" fill="#aeb6c6" />
@@ -23,7 +23,8 @@ const Shut = () => (
         Tutup
       </text>
     </Facade>
-    <Facade x={580} w={240} {...NB} wall="#a9dcd0" trim="#fff6e4" shut="#e9806b" />
+    <Pot x={190} s={1.2} c="var(--aqua)" />
+    <Pot x={618} s={1.1} c="var(--amber)" />
   </g>
 );
 
@@ -52,7 +53,7 @@ const NotFound = () => {
             </Link>
           </div>
         </div>
-        <Scene view={[150, 440, 500, 444]} className="st st-shop">
+        <Scene view={[-8, 282, 816, 544]} className="st">
           {(box) => (
             <>
               <div className="sky" aria-hidden="true">
@@ -61,8 +62,13 @@ const NotFound = () => {
                 <i />
               </div>
               <Layer box={box} depth={-6}>
-                <Far />
-                <Mid />
+                <g transform="translate(76 190)">
+                  <Far />
+                </g>
+                <g transform="translate(-60 240)">
+                  <Mid />
+                </g>
+                <path d="M-80 730h960v70h-960z" fill="var(--blk-d)" />
               </Layer>
               <Layer box={box} depth={-14} className="st-near">
                 <Shut />

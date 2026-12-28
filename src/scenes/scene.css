@@ -53,7 +53,8 @@
 .st-hand{transition:rotate 1.2s cubic-bezier(.3,.7,.2,1)}
 .st-bar{position:absolute;right:max(16px,env(safe-area-inset-right));top:12px;z-index:2;display:flex;gap:8px;font:500 14px/1 var(--body);color:#fff}
 .st-bar > *{display:inline-flex;align-items:center;gap:6px;min-height:32px;background:rgb(20 17 15/.78);padding:0 12px;border-radius:99px}
-.st-bar button{position:relative}
+.st-bar button{position:relative;cursor:pointer}
+@media (max-width:639px){.st-bar .still{width:40px;justify-content:center;padding:0}.st-bar .still span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .st-bar button::after{content:'';position:absolute;inset:-6px 0}
 .st-bar button:hover{background:rgb(20 17 15)}
 .st-bar button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--accent)}
@@ -101,6 +102,10 @@
 .st-pet:is(:hover,:focus-visible) > .oy-b{translate:-100% -3px;background:#ffe9a6}
 .st-pet:hover > .oy-b::after{background:#ffe9a6}
 
+/* over the cat, where there is no room beside it */
+.st-pet.up > .oy-b,.st-pet.up:is(:hover,:focus-visible) > .oy-b{left:26%;top:-8px;translate:-50% -100%}
+.st-pet.up > .oy-b::after{right:auto;left:calc(50% - 6px);bottom:-8px;transform:rotate(135deg) skew(-10deg,-10deg)}
+
 /* the street is put up from the back to the front */
 .scene:not(.seen) .rise{opacity:0}
 .scene.seen .rise{animation:st-rise .8s cubic-bezier(.22,1.2,.36,1) backwards}
@@ -117,11 +122,10 @@
 .shop-h{display:grid;gap:24px;padding:28px var(--in) 8px}
 .shop-h h1{font-size:40px;line-height:1.1}
 .shop-h p{font-size:20px;line-height:1.45;color:var(--sky);max-width:44ch;margin-top:12px}
-.st.st-shop{height:auto;max-height:none;aspect-ratio:5/4;border:2px solid var(--night);border-radius:14px}
+.shop-h .scene{height:auto;max-height:none;aspect-ratio:3/2;border:2px solid var(--night);border-radius:14px}
 .poster{border:2px solid var(--night);border-radius:14px}
 @container proto (min-width:720px){
   .shop-h{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:48px;padding-block:40px 12px}
-  .st.st-shop{aspect-ratio:3/2}
 }
 
 /* the skyline that closes every page */

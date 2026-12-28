@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FastForward, Play, RotateCcw } from 'lucide-react';
 
 import { BADGE } from '../live/projects.js';
+import { play } from '../sound/sound.js';
 import { calm } from './Scene.jsx';
 import './stall.css';
 
@@ -54,6 +55,7 @@ const Stall = ({ project }) => {
   const touched = useRef(false);
   useEffect(() => {
     if (!open) return undefined;
+    play('shutter');
     const t = setTimeout(() => !touched.current && go(), calm() ? 0 : 1100);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

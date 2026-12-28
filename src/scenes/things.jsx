@@ -1,4 +1,4 @@
-import { range } from './Street.jsx';
+import { range } from './range.js';
 
 const INK = 'var(--night)';
 const mix = (a, b, t) => a + (b - a) * t;

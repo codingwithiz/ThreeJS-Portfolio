@@ -8,7 +8,6 @@ import Terrace from '../scenes/Terrace.jsx';
 import Loves from '../sections/Loves.jsx';
 import Writing from '../sections/Writing.jsx';
 import { education, leadershipExperience, profile, technicalExperience } from '../constants/index.js';
-import { year2026 } from '../content/year2026.js';
 import { PROJECTS, MINI, demoPath } from '../live/projects.js';
 
 // Links from before the demos, experience and awards had their own pages.
@@ -19,6 +18,7 @@ const MOVED = {
   sheet: '/about#experience',
   wins: '/about#awards',
   refs: '/about#references',
+  life: '/#things',
 };
 
 const Hand = ({ onAsk }) => (
@@ -77,7 +77,7 @@ const TERRACE = [
   ...leadershipExperience.map((e) => ({ ...e, when: e.duration })),
   ...education.map((e) => ({ ...e, when: e.duration, role: e.credential, org: e.school })),
 ]
-  .filter((e) => e.shop)
+  .filter((e) => e.brief)
   .sort((a, b) => new Date(a.when.split(' — ')[0]) - new Date(b.when.split(' — ')[0]));
 
 const Home = () => {
@@ -150,31 +150,6 @@ const Home = () => {
           <Link to="/about">Full story, awards and references →</Link>
         </div>
         <Terrace entries={TERRACE} />
-      </section>
-
-      <section className="sec" id="life">
-        <div className="sec-h">
-          <h2>Life</h2>
-          <p className="sec-l">My 2026, one card per moment.</p>
-        </div>
-        <div className="year-w" role="region" tabIndex={0} aria-label="2026, one card per moment">
-          <ol className="year">
-            {year2026.map((y) =>
-              y.title ? (
-                <li key={y.title} className="yc">
-                  <time>{y.when}</time>
-                  {y.image && <img src={y.image} alt="" loading="lazy" />}
-                  <b>{y.title}</b>
-                  <span>{y.note}</span>
-                </li>
-              ) : (
-                <li key={y.note} className="yc back">
-                  <span>{y.note}</span>
-                </li>
-              ),
-            )}
-          </ol>
-        </div>
       </section>
 
       <Loves onAsk={openChat} />

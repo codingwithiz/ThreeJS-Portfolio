@@ -7,9 +7,10 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
 | Place | What it is | File |
 |---|---|---|
 | Home | The street. My name is the sign on the middle shop. | `src/scenes/Street.jsx` |
-| Work, Writing, About | The shops beside it. Clicking one walks in. Its page opens with that shop next to the heading. | `src/scenes/ShopHead.jsx` |
-| Experience | A terrace, one shop per job or study, oldest first. The last one is to let. | `src/scenes/Terrace.jsx` |
-| Things I love | Inside the kopitiam. Each thing on or around the table opens a card. | `src/scenes/Kopitiam.jsx`, `things.jsx` |
+| Work, Writing, About | The shops beside it. Clicking one walks in, and its page opens with the room inside: a workshop, a press room, a photo studio. | `src/scenes/Rooms.jsx`, `ShopHead.jsx` |
+| Experience, leadership, education | One building each. The home page has a short terrace of them, oldest first, with the last one to let. About has them all. | `src/scenes/Terrace.jsx` |
+| Things I love | Inside the kopitiam. Each thing on or around the table opens a card, and the radio plays the playlist. | `src/scenes/Kopitiam.jsx`, `things.jsx` |
+| Me | One character, drawn once, who does different things in different places. | `src/scenes/Iz.jsx` |
 | A project | A picture of what it does, the same one everywhere it appears. | `src/scenes/Posters.jsx` |
 | Its demo | A stall on the project's own page. The shutter rolls up when the demo is ready. | `src/scenes/Stall.jsx` |
 | The assistant | Oyen, the orange cat who already sat on the street. | `src/oyen/` |
@@ -24,6 +25,24 @@ them stays small, plain and in one column, so the page is easy to scan and easy 
   coordinates, so it always sits on the thing it belongs to. Never put a click handler on the SVG.
 - Words in a drawing are scenery. Anything a visitor has to read is HTML.
 
+- A picture that sits beside a heading is a whole scene at a fixed 3:2 (`Rooms.jsx`, `NotFound.jsx`), so nothing is cut off at any
+  width. Only the edge-to-edge scenes crop, and everything you can press stays inside the part a phone shows.
+
+## Me
+- `Iz.jsx` has one function per pose. It says where the hands, head and eyes are at a moment in time, and the arms follow. A
+  new pose is one more function and a name.
+- `usePastime(list)` picks what I am doing, at random, and changes it every few seconds. In the kopitiam that is coffee,
+  reading, the gym, music or a wave. On the home page I mostly work.
+- Pointing at a thing makes me pick up the matching one, and pressing me moves on to the next.
+
+## Sound
+- `src/sound/sound.js` makes every effect from tones and noise, so there are no audio files. `play('shutter')` is all a
+  component needs.
+- Sound is off until the visitor turns it on, from the street or the footer, and it is remembered on their device. Only things
+  that open or get pressed make a sound. Nothing sounds on hover or on scroll, apart from a shutter that rolls up.
+- The radio (`radio.js`, `RadioDock.jsx`) is Spotify's own player. Nothing is loaded from Spotify until somebody presses the
+  radio. While it plays, I put my headphones on, in every room. To change the playlist, change `PLAYLIST` in `radio.js`.
+
 ## Light
 Day, dusk and night follow the clock in Kuala Lumpur (`phase.js`). The clock on the shop turns it by hand. `index.html`
 has the same few lines, so the first paint already has the right sky.
@@ -31,7 +50,7 @@ has the same few lines, so the first paint already has the right sky.
 ## Motion
 - A drawing puts itself up once, back to front, the first time it is seen.
 - Loops are small (steam, a tail, a lantern) and only run while the drawing is on screen (`.live`).
-- `Pause motion` stops every loop. It is on the street and in the footer (`still.js`).
+- `Pause motion` stops every loop, me included. It is on the street and in the footer (`still.js`).
 - With reduced motion nothing loops, nothing flies and pages open directly.
 
 ## The demos
@@ -61,7 +80,7 @@ the selected work with a black card for Oyen. The fan works out its angles from 
 | Token | Hex | Use |
 |---|---|---|
 | `bg` | `#F6F7F9` | the page |
-| `surface` | `#FFFFFF` | fields, year cards, tabs |
+| `surface` | `#FFFFFF` | fields, tabs |
 | `edge` | `#DBDFE6` | hairlines |
 | `ink` | `#15171C` | text |
 | `ink-muted` / `--sky` | `#545B68` | secondary text |
@@ -88,17 +107,17 @@ same token names read light-on-dark values, so a component does not need two ver
 
 ## Adding something
 - **A job:** add it to `src/constants/index.js`. With `shop: { sign, art }` it also gets a shop on the terrace; `art` names a
-  doorway in `Terrace.jsx`. `/about` shows the job beside its shop.
+  doorway in `Terrace.jsx`, or a whole building from `PLACES`. Leadership and education entries always need one. Only
+  entries with a `brief` are on the home page.
 - **A project:** add it to `src/live/projects.js` and `src/content/systems.js`, draw its picture in `Posters.jsx`, and add
   its address to `public/sitemap.xml`. Its demo is a file in `src/live/`, listed in `LOAD` in `core.js`.
 - **A thing I love:** fill in a pick in `src/content/loves.js`. A pick needs only a title. A new kind of thing also needs a
   drawing in `things.jsx` and a place in `Kopitiam.jsx`.
-- **A moment:** one entry in `src/content/year2026.js`. An entry without a title is a card still face down.
-- **A page:** open it with `ShopHead`, and give it a shop on the street.
+- **A page:** give it a shop on the street and a room in `Rooms.jsx`, and open it with `ShopHead`.
 
 ## Content rules
 - Copy is first person and plain. Facts come from the repos, the résumé or the paper.
 - In `src/constants/index.js`, `brief` is the short version on the home page. `/about` and the chat get `story` (how it
   felt) and `points` (what got done). The figures match the résumé, so change both together.
-- Blank picks and face-down cards must be filled or removed before launch.
+- Blank picks must be filled or removed before launch.
 - The Maxis page shows the shape of the system only: no internal names, prompts, screenshots or data.

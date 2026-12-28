@@ -4,6 +4,8 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Corner from '../oyen/Corner.jsx';
 import Navbar from '../sections/Navbar.jsx';
 import Footer from '../sections/Footer.jsx';
+import RadioDock from '../sound/RadioDock.jsx';
+import { play } from '../sound/sound.js';
 
 // Loaded on first open, so the chat costs nothing until someone asks.
 const Chat = lazy(() => import('../oyen/Chat.jsx'));
@@ -39,6 +41,7 @@ const Layout = () => {
 
   // Any cat on the site opens the chat, and gets the focus back when it closes.
   const openChat = (e) => {
+    play('meow');
     opener.current = e.currentTarget;
     setChat(opener.current.getBoundingClientRect());
   };
@@ -65,6 +68,7 @@ const Layout = () => {
         <Footer />
       </div>
 
+      <RadioDock />
       <Corner hidden={Boolean(chat)} onAsk={openChat} />
       {chat && (
         <Suspense fallback={null}>
