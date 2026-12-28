@@ -9,14 +9,14 @@ export const systems = [
     title: 'Document agents and a bot control tower',
     kicker: 'Maxis · 2026 · production',
     summary:
-      'Five specialised agents on AWS Lambda, orchestrated by a master agent on Step Functions, read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API and update the case in Salesforce. Plus a control tower that routes jobs to idle VMs and schedules 20+ bots.',
+      'Five agents and a master agent read business documents such as SSM profiles and letters of authorisation, compare them with the data logged through the API and update Salesforce. Plus a control tower for 20+ bots.',
     metric: '~30 → ~5 min per case',
     card: {
       name: 'Maxis agents',
       big: '30→5',
       cap: 'minutes per case',
       color: '#ff6b3d',
-      usp: 'Five specialised agents on AWS Lambda, run by a master agent on Step Functions. They read the SSM profile and letter of authorisation on a case, compare them with the data logged through the API, then update Salesforce.',
+      usp: 'Five agents and a master agent read the SSM profile and authorisation letter on a case, compare them with the data logged through the API, then update Salesforce.',
     },
     stack: ['Amazon Bedrock (Claude)', 'AWS Step Functions', 'AWS Lambda', 'Salesforce', 'UiPath'],
     links: [],
