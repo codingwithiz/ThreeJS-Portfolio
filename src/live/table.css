@@ -60,7 +60,7 @@
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .hero-cta a{text-decoration:none}
 
-/* ---------- the hand: the one playful thing on the page, so the only thing that tilts, overlaps or moves.
+/* ---------- the hand: the first playful thing on the page (the other is the shelf, sections/loves.css).
    Each card is turned about a point below the hand; the angles come from the number of cards (--n). ---------- */
 .hand{margin-top:28px}
 .deck{--w:98px;--h:138px;--mid:calc((var(--n) - 1) / 2);--turn:calc(52deg / (var(--n) - 1));position:relative;height:212px;isolation:isolate}

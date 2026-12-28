@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 
+import Loves from '../sections/Loves.jsx';
 import Writing from '../sections/Writing.jsx';
 import { education, leadershipExperience, profile, technicalExperience } from '../constants/index.js';
 import { year2026 } from '../content/year2026.js';
@@ -220,6 +221,7 @@ const Home = () => {
             )}
           </ol>
         </div>
+        <Loves />
       </section>
 
       <div className="sec duo">
